@@ -1,0 +1,721 @@
+
+{% extends "base.html" %}
+
+{% block title %}Reviews & Testimonials | Home Entertainments{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* =========================================
+   PAGE
+========================================= */
+
+body {
+    background: #000;
+    color: #fff;
+}
+
+.reviews-page {
+    min-height: 100vh;
+    padding: 65px 15px;
+}
+
+:root {
+    --review-gold: #ffc107;
+    --review-bg: #111;
+    --review-border: rgba(255, 193, 7, 0.25);
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.reviews-hero {
+    text-align: center;
+    max-width: 850px;
+    margin: 20px auto 55px;
+}
+
+.reviews-subtitle {
+    color: var(--review-gold);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.reviews-hero h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin: 18px 0;
+}
+
+.reviews-hero h1 span {
+    color: var(--review-gold);
+}
+
+.reviews-hero p {
+    color: #aaa;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+/* =========================================
+   GOLD DIVIDER
+========================================= */
+
+.review-divider {
+    width: 75px;
+    height: 3px;
+    background: var(--review-gold);
+    margin: 20px auto;
+    border-radius: 5px;
+}
+
+/* =========================================
+   RATING SUMMARY
+========================================= */
+
+.rating-summary {
+    max-width: 800px;
+    margin: 0 auto 50px;
+    padding: 30px;
+    background: linear-gradient(145deg, #171717, #090909);
+    border: 1px solid var(--review-border);
+    border-radius: 18px;
+    text-align: center;
+}
+
+.rating-summary h2 {
+    color: var(--review-gold);
+    font-size: 2.8rem;
+    font-weight: 900;
+    margin-bottom: 5px;
+}
+
+.rating-stars {
+    color: var(--review-gold);
+    font-size: 25px;
+    letter-spacing: 5px;
+}
+
+.rating-summary p {
+    color: #aaa;
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.review-section-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.review-section-title h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.review-section-title h2 span {
+    color: var(--review-gold);
+}
+
+.review-section-title p {
+    color: #999;
+    font-size: 14px;
+}
+
+/* =========================================
+   REVIEW FORM
+========================================= */
+
+.review-form-card {
+    max-width: 800px;
+    margin: 0 auto 75px;
+    padding: 35px;
+    background: #111;
+    border: 1px solid var(--review-border);
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.5);
+}
+
+.review-form-card label {
+    display: block;
+    color: #ddd;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.review-form-card .form-control {
+    background: #080808;
+    border: 1px solid #333;
+    color: #fff;
+    padding: 13px 15px;
+    border-radius: 8px;
+}
+
+.review-form-card .form-control:focus {
+    background: #080808;
+    color: #fff;
+    border-color: var(--review-gold);
+    box-shadow: 0 0 0 0.15rem rgba(255,193,7,0.12);
+}
+
+.review-form-card .form-control::placeholder {
+    color: #777;
+}
+
+.review-form-card textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+/* =========================================
+   STAR RATING INPUT
+========================================= */
+
+.star-rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 10px 0 25px;
+}
+
+.star-rating input {
+    display: none;
+}
+
+.star-rating label {
+    font-size: 35px;
+    color: #555;
+    cursor: pointer;
+    transition: 0.2s;
+    margin: 0;
+}
+
+.star-rating label:hover,
+.star-rating label:hover ~ label,
+.star-rating input:checked ~ label {
+    color: var(--review-gold);
+}
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+.submit-review-btn {
+    display: block;
+    width: 100%;
+    background: var(--review-gold);
+    color: #000;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.submit-review-btn:hover {
+    background: #e0a800;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(255,193,7,0.2);
+}
+
+/* =========================================
+   CUSTOMER REVIEWS
+========================================= */
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.review-card {
+    background: linear-gradient(145deg, #171717, #0c0c0c);
+    border: 1px solid var(--review-border);
+    border-radius: 15px;
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--review-gold);
+}
+
+.review-card-stars {
+    color: var(--review-gold);
+    font-size: 18px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.review-card h4 {
+    font-size: 17px;
+    font-weight: 750;
+    color: #fff;
+    margin-bottom: 12px;
+}
+
+.review-card .review-message {
+    color: #bbb;
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.review-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #292929;
+    padding-top: 15px;
+    margin-top: 20px;
+}
+
+.review-card-footer strong {
+    color: var(--review-gold);
+    font-size: 13px;
+}
+
+.review-card-footer small {
+    color: #777;
+    font-size: 11px;
+}
+
+/* =========================================
+   EMPTY REVIEWS
+========================================= */
+
+.no-reviews {
+    text-align: center;
+    background: #111;
+    border: 1px dashed #444;
+    border-radius: 15px;
+    padding: 45px 20px;
+}
+
+.no-reviews i {
+    font-size: 40px;
+    color: var(--review-gold);
+    margin-bottom: 15px;
+}
+
+.no-reviews h4 {
+    font-weight: 800;
+}
+
+.no-reviews p {
+    color: #999;
+    margin-bottom: 0;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .reviews-page {
+        padding: 35px 12px;
+    }
+
+    .reviews-hero {
+        margin-bottom: 35px;
+    }
+
+    .reviews-hero h1 {
+        font-size: 2rem;
+    }
+
+    .reviews-subtitle {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .rating-summary {
+        padding: 25px 15px;
+    }
+
+    .rating-summary h2 {
+        font-size: 2.3rem;
+    }
+
+    .review-form-card {
+        padding: 23px 18px;
+    }
+
+    .reviews-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .review-section-title h2 {
+        font-size: 1.5rem;
+    }
+
+}
+
+</style>
+
+
+<div class="reviews-page">
+
+    <div class="container">
+
+        <!-- =====================================
+             HERO
+        ====================================== -->
+
+        <section class="reviews-hero">
+
+            <div class="reviews-subtitle">
+                Home Entertainments
+            </div>
+
+            <h1>
+                Your Voice. <span>Our Inspiration.</span>
+            </h1>
+
+            <div class="review-divider"></div>
+
+            <p>
+                Every story begins with a connection.
+                Your thoughts, experiences and feedback
+                inspire us to create more meaningful
+                entertainment.
+            </p>
+
+        </section>
+
+
+        <!-- =====================================
+             OVERALL RATING
+        ====================================== -->
+
+        <section class="rating-summary">
+
+            <h2>
+                {{ "%.1f"|format(average_rating|default(0)) }}
+                <span style="font-size: 20px;">/ 5</span>
+            </h2>
+
+            <div class="rating-stars">
+                ★★★★★
+            </div>
+
+            <p>
+                Based on {{ total_reviews|default(0) }} customer reviews
+            </p>
+
+        </section>
+
+
+        <!-- =====================================
+             SUBMIT REVIEW FORM
+        ====================================== -->
+
+        <section id="write-review">
+
+            <div class="review-section-title">
+
+                <h2>
+                    SHARE YOUR <span>EXPERIENCE</span>
+                </h2>
+
+                <p>
+                    We'd love to know what you think about us.
+                </p>
+
+                <div class="review-divider"></div>
+
+            </div>
+
+
+            <div class="review-form-card">
+
+                <form method="POST"
+                      action="{{ url_for('reviews') }}">
+
+                    <!-- NAME -->
+
+                    <div class="mb-4">
+
+                        <label for="name">
+                            Your Name
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your name"
+                            maxlength="100"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="mb-4">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            class="form-control"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            maxlength="254"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- STAR RATING -->
+
+                    <div class="mb-4">
+
+                        <label>
+                            Your Rating
+                        </label>
+
+                        <div class="star-rating">
+
+                            <input
+                                type="radio"
+                                name="rating"
+                                id="star5"
+                                value="5"
+                                required
+                            >
+
+                            <label for="star5" title="5 stars">
+                                ★
+                            </label>
+
+
+                            <input
+                                type="radio"
+                                name="rating"
+                                id="star4"
+                                value="4"
+                            >
+
+                            <label for="star4" title="4 stars">
+                                ★
+                            </label>
+
+
+                            <input
+                                type="radio"
+                                name="rating"
+                                id="star3"
+                                value="3"
+                            >
+
+                            <label for="star3" title="3 stars">
+                                ★
+                            </label>
+
+
+                            <input
+                                type="radio"
+                                name="rating"
+                                id="star2"
+                                value="2"
+                            >
+
+                            <label for="star2" title="2 stars">
+                                ★
+                            </label>
+
+
+                            <input
+                                type="radio"
+                                name="rating"
+                                id="star1"
+                                value="1"
+                            >
+
+                            <label for="star1" title="1 star">
+                                ★
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FEEDBACK -->
+
+                    <div class="mb-4">
+
+                        <label for="feedback">
+                            Your Feedback
+                        </label>
+
+                        <textarea
+                            class="form-control"
+                            id="feedback"
+                            name="feedback"
+                            placeholder="Share your experience with Home Entertainments..."
+                            maxlength="2000"
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- SUBMIT -->
+
+                    <button
+                        type="submit"
+                        class="submit-review-btn"
+                    >
+
+                        <i class="fas fa-paper-plane me-2"></i>
+
+                        Submit Your Review
+
+                    </button>
+
+                    <p class="text-center mt-3 mb-0"
+                       style="color:#777;font-size:12px;">
+
+                        Thank you for being part of our journey.
+
+                    </p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             CUSTOMER REVIEWS
+        ====================================== -->
+
+        <section class="customer-reviews">
+
+            <div class="review-section-title">
+
+                <h2>
+                    WHAT PEOPLE <span>SAY</span>
+                </h2>
+
+                <p>
+                    Stories and experiences from our visitors.
+                </p>
+
+                <div class="review-divider"></div>
+
+            </div>
+
+
+            {% if reviews %}
+
+                <div class="reviews-grid">
+
+                    {% for review in reviews %}
+
+                        <div class="review-card">
+
+                            <!-- STARS -->
+
+                            <div class="review-card-stars">
+
+                                {% for i in range(1, 6) %}
+
+                                    {% if i <= review.rating %}
+
+                                        ★
+
+                                    {% else %}
+
+                                        <span style="color:#444;">★</span>
+
+                                    {% endif %}
+
+                                {% endfor %}
+
+                            </div>
+
+
+                            <!-- FEEDBACK -->
+
+                            <div class="review-message">
+
+                                {{ review.feedback }}
+
+                            </div>
+
+
+                            <!-- CUSTOMER -->
+
+                            <div class="review-card-footer">
+
+                                <strong>
+                                    <i class="fas fa-user-circle me-1"></i>
+
+                                    {{ review.name }}
+                                </strong>
+
+                                <small>
+                                    {{ review.created_at }}
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="no-reviews">
+
+                    <i class="far fa-comment-dots"></i>
+
+                    <h4>Be the First to Review!</h4>
+
+                    <p>
+                        Your feedback could be the first story
+                        shared on our reviews page.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}

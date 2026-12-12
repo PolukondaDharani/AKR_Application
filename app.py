@@ -4,6 +4,7 @@ import datetime
 import secrets
 import hmac
 import hashlib
+import re
 from decimal import Decimal, ROUND_HALF_UP
 from functools import wraps
 from contextlib import contextmanager
@@ -343,6 +344,10 @@ SEO_DATA = {
             "Meet the creative team behind Home Entertainments "
             "and its entertainment projects."
         )
+    },
+    "reviews": {
+        "title": "Reviews & Feedback | Home Entertainments",
+        "description": "Share your experience and read approved audience reviews of Home Entertainments."
     },
     "booking": {
         "title": (
@@ -926,6 +931,27 @@ def init_booking_db():
         """)
 
         # ----------------------------------------------------
+        # REVIEWS
+        # ----------------------------------------------------
+        db.execute("""
+            CREATE TABLE IF NOT EXISTS reviews (
+                id BIGSERIAL PRIMARY KEY,
+                name TEXT NOT NULL,
+                email TEXT NOT NULL,
+                rating INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
+                feedback TEXT NOT NULL,
+                status TEXT NOT NULL DEFAULT 'PENDING'
+                    CHECK (status IN ('PENDING', 'APPROVED')),
+                created_at TEXT NOT NULL
+            )
+        """)
+
+        db.execute("""
+            CREATE INDEX IF NOT EXISTS idx_reviews_status_created_at
+            ON reviews(status, created_at DESC)
+        """)
+
+        # ----------------------------------------------------
         # INDEXES
         # ----------------------------------------------------
         db.execute("""
@@ -1340,6 +1366,142 @@ def collaboration():
             flash("Unable to send your request right now.", "danger")
 
     return render_seo_template("collab.html", "collaboration", form=form, partners=partners)
+
+
+# ============================================================
+# REVIEWS
+# ============================================================
+
+@app.route("/reviews", methods=["GET", "POST"])
+def reviews():
+    if request.method == "POST":
+        name = request.form.get("name", "").strip()
+        email = request.form.get("email", "").strip().lower()
+        feedback = request.form.get("feedback", "").strip()
+        rating_raw = request.form.get("rating", "").strip()
+
+        if not name or len(name) > 100:
+            flash("Please enter your name (maximum 100 characters).", "danger")
+            return redirect(url_for("reviews"))
+
+        if (
+            not email
+            or len(email) > 254
+            or not re.fullmatch(r"[^\\s@]+@[^\\s@]+\\.[^\\s@]+", email)
+        ):
+            flash("Please enter a valid email address.", "danger")
+            return redirect(url_for("reviews"))
+
+        try:
+            rating = int(rating_raw)
+        except (TypeError, ValueError):
+            rating = 0
+
+        if rating not in range(1, 6):
+            flash("Please select a star rating from 1 to 5.", "danger")
+            return redirect(url_for("reviews"))
+
+        if not feedback or len(feedback) < 5 or len(feedback) > 2000:
+            flash("Feedback must be between 5 and 2,000 characters.", "danger")
+            return redirect(url_for("reviews"))
+
+        with get_db() as db:
+            db.execute("""
+                INSERT INTO reviews (name, email, rating, feedback, status, created_at)
+                VALUES (%s, %s, %s, %s, 'PENDING', %s)
+            """, (
+                name,
+                email,
+                rating,
+                feedback,
+                current_timestamp_string()
+            ))
+            db.commit()
+
+        flash("Thank you for sharing your feedback! It will appear after review.", "success")
+        return redirect(url_for("reviews"))
+
+    with get_db() as db:
+        public_reviews = db.execute("""
+            SELECT id, name, rating, feedback, created_at
+            FROM reviews
+            WHERE status = 'APPROVED'
+            ORDER BY created_at DESC
+        """).fetchall()
+
+        rating_summary = db.execute("""
+            SELECT
+                COUNT(*) AS total_reviews,
+                COALESCE(ROUND(AVG(rating)::numeric, 1), 0) AS average_rating
+            FROM reviews
+            WHERE status = 'APPROVED'
+        """).fetchone()
+
+    return render_seo_template(
+        "reviews.html",
+        "reviews",
+        reviews=public_reviews,
+        total_reviews=rating_summary["total_reviews"],
+        average_rating=rating_summary["average_rating"]
+    )
+
+
+# ============================================================
+# ADMIN REVIEW MODERATION
+# ============================================================
+
+@app.route("/admin/reviews")
+@admin_required
+def booking_admin_reviews():
+    with get_db() as db:
+        review_rows = db.execute("""
+            SELECT id, name, email, rating, feedback, status, created_at
+            FROM reviews
+            ORDER BY
+                CASE WHEN status = 'PENDING' THEN 0 ELSE 1 END,
+                created_at DESC
+        """).fetchall()
+
+    return render_template("reviews_admin.html", reviews=review_rows)
+
+
+@app.route("/admin/reviews/<int:review_id>/approve", methods=["POST"])
+@admin_required
+def approve_review(review_id):
+    with get_db() as db:
+        result = db.execute("""
+            UPDATE reviews
+            SET status = 'APPROVED'
+            WHERE id = %s
+            RETURNING id
+        """, (review_id,)).fetchone()
+        db.commit()
+
+    if result:
+        flash("Review approved and published.", "success")
+    else:
+        flash("Review not found.", "danger")
+
+    return redirect(url_for("booking_admin_reviews"))
+
+
+@app.route("/admin/reviews/<int:review_id>/delete", methods=["POST"])
+@admin_required
+def delete_review(review_id):
+    with get_db() as db:
+        result = db.execute("""
+            DELETE FROM reviews
+            WHERE id = %s
+            RETURNING id
+        """, (review_id,)).fetchone()
+        db.commit()
+
+    if result:
+        flash("Review deleted.", "success")
+    else:
+        flash("Review not found.", "danger")
+
+    return redirect(url_for("booking_admin_reviews"))
 
 
 # ============================================================

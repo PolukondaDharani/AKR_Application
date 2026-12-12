@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Reviews | Home Entertainments{% endblock %}
+
+{% block content %}
+<style>
+    .review-admin-page { min-height: 80vh; padding: 55px 18px; background: #000; color: #fff; }
+    .review-admin-wrap { max-width: 1100px; margin: auto; }
+    .review-admin-wrap h1 { color: #d4af37; margin-bottom: 8px; }
+    .review-admin-sub { color: #999; margin-bottom: 28px; }
+    .review-admin-card { background: #111; border: 1px solid #333; border-radius: 12px; padding: 20px; margin-bottom: 15px; }
+    .review-admin-top { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .review-admin-stars { color: #d4af37; }
+    .review-admin-meta { color: #999; font-size: 13px; margin: 6px 0 14px; }
+    .review-admin-feedback { color: #ddd; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .review-admin-actions { display: flex; gap: 10px; margin-top: 18px; }
+    .review-admin-actions form { margin: 0; }
+    .review-admin-actions button { border: 0; border-radius: 6px; padding: 9px 14px; font-weight: 700; cursor: pointer; }
+    .approve-btn { background: #d4af37; color: #000; }
+    .delete-btn { background: #7f1d1d; color: #fff; }
+    .review-admin-empty { color: #999; padding: 25px; border: 1px dashed #444; border-radius: 10px; }
+</style>
+<section class="review-admin-page">
+    <div class="review-admin-wrap">
+        <h1>Manage Reviews</h1>
+        <p class="review-admin-sub">Approve reviews to publish them on the public website, or delete unwanted submissions.</p>
+
+        {% if reviews %}
+            {% for review in reviews %}
+            <article class="review-admin-card">
+                <div class="review-admin-top">
+                    <strong>{{ review.name }}</strong>
+                    <span class="review-admin-stars">{{ "★" * review.rating }}{{ "☆" * (5 - review.rating) }}</span>
+                    <strong>{{ review.status }}</strong>
+                </div>
+                <div class="review-admin-meta">{{ review.email }} · {{ review.created_at }}</div>
+                <div class="review-admin-feedback">{{ review.feedback }}</div>
+                <div class="review-admin-actions">
+                    {% if review.status != "APPROVED" %}
+                    <form method="POST" action="{{ url_for('approve_review', review_id=review.id) }}">
+                        <button class="approve-btn" type="submit">Approve & Publish</button>
+                    </form>
+                    {% endif %}
+                    <form method="POST" action="{{ url_for('delete_review', review_id=review.id) }}" onsubmit="return confirm('Delete this review permanently?');">
+                        <button class="delete-btn" type="submit">Delete</button>
+                    </form>
+                </div>
+            </article>
+            {% endfor %}
+        {% else %}
+            <div class="review-admin-empty">There are no reviews yet.</div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
