@@ -1385,10 +1385,10 @@ def reviews():
             return redirect(url_for("reviews"))
 
         if (
-            not email
-            or len(email) > 254
-            or not re.fullmatch(r"[^\\s@]+@[^\\s@]+\\.[^\\s@]+", email)
-        ):
+    not email
+    or len(email) > 254
+    or not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email)
+):
             flash("Please enter a valid email address.", "danger")
             return redirect(url_for("reviews"))
 
@@ -1417,6 +1417,11 @@ def reviews():
                 current_timestamp_string()
             ))
             db.commit()
+            app.logger.info(
+    "New review saved successfully: name=%s, rating=%s",
+    name,
+    rating
+)
 
         flash("Thank you for sharing your feedback! It will appear after review.", "success")
         return redirect(url_for("reviews"))
