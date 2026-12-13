@@ -1362,7 +1362,7 @@ body {
                 </li>
 
 
-                <li class="nav-item">
+                <!-- <li class="nav-item">
 
                     <a
                         class="nav-link"
@@ -1371,7 +1371,7 @@ body {
                         Movies
                     </a>
 
-                </li>
+                </li> -->
 
 
                 <li class="nav-item">
@@ -1381,17 +1381,6 @@ body {
                         href="{{ url_for('music') }}"
                     >
                         Music
-                    </a>
-
-                </li>
-
-                <li class="nav-item">
-
-                    <a
-                        class="nav-link"
-                        href="{{ url_for('reviews') }}"
-                    >
-                        Reviews
                     </a>
 
                 </li>
@@ -1439,6 +1428,17 @@ body {
                         href="{{ url_for('contact') }}"
                     >
                         Contact
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link"
+                        href="{{ url_for('reviews') }}"
+                    >
+                        Reviews
                     </a>
 
                 </li>
@@ -1566,30 +1566,14 @@ body {
 
                     <li>
 
-                        <a href="{{ url_for('movies') }}">
-                            Movies
-                        </a>
-
-                    </li>
-
-
-                    <li>
-
                         <a href="{{ url_for('music') }}">
                             Music
                         </a>
 
                     </li>
 
+
                     <li>
-
-                        <a href="{{ url_for('reviews') }}">
-                            Reviews
-                        </a>
-
-                    </li>
-
-                                        <li>
 
                         <a href="{{ url_for('booking') }}">
                             Book your tickets
@@ -1619,6 +1603,14 @@ body {
 
                         <a href="{{ url_for('contact') }}">
                             Contact
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a href="{{ url_for('reviews') }}">
+                            Reviews
                         </a>
 
                     </li>

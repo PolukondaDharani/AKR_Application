@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Home Entertainments | Tickets & Music{% endblock %}
+{% block title %}Home Entertainments | Stories, Cinema & Music{% endblock %}
 
 {% block content %}
 
@@ -37,7 +37,7 @@ body {
 .ticket-music-page {
     min-height: 100vh;
     overflow: hidden;
-    padding: 0 0 55px;
+    padding: 0 0 70px;
     color: #fff;
     background:
         radial-gradient(ellipse at 50% 0%, rgba(212,175,55,.13), transparent 42%),
@@ -374,7 +374,7 @@ body {
 }
 
 @media (max-width: 700px) {
-    .ticket-music-page { padding-bottom: 85px; }
+    .ticket-music-page { padding-bottom: 55px; }
 .ticket-hero { padding: 22px 15px 22px; } /* <-- CHANGED top padding from 35px */    .ticket-hero h1 { font-size: clamp(2rem, 9vw, 2.9rem); letter-spacing: .7px; }
     .hero-description { max-width: 420px; font-size: 12px; line-height: 1.55; }
     .booking-panel { margin-top: 19px; padding: 19px 17px; border-radius: 14px; }
@@ -441,51 +441,140 @@ body {
     .song-card { flex-basis: 82%; }
     .platform-btn { font-size: 8px; gap: 6px; padding: 0 6px; }
 }
+
+
+/* Brand-led hero refinements */
+.ticket-hero {
+    position: relative;
+    max-width: 980px;
+    padding: 74px 20px 58px;
+    isolation: isolate;
+}
+.ticket-hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: min(620px, 90vw);
+    height: 300px;
+    left: 50%;
+    top: 10px;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse, rgba(212,175,55,.16), transparent 68%);
+    filter: blur(10px);
+    pointer-events: none;
+}
+.ticket-hero h1 {
+    margin-top: 24px;
+    font-size: clamp(2.7rem, 7vw, 5.4rem);
+    line-height: .98;
+    letter-spacing: 2px;
+    text-shadow: 0 8px 36px rgba(212,175,55,.10);
+}
+.hero-description {
+    max-width: 590px;
+    margin-top: 18px;
+    font-size: 15px;
+}
+.hero-eyebrow {
+    padding: 9px 16px;
+    font-size: 10px;
+    letter-spacing: 2.2px;
+    box-shadow: 0 0 30px rgba(212,175,55,.08);
+}
+.music-section {
+    margin-top: 8px;
+}
+.section-heading {
+    margin-bottom: 28px;
+}
+.section-heading .section-label {
+    letter-spacing: 3px;
+}
+.section-heading h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.65rem);
+    letter-spacing: -.5px;
+}
+.section-heading p {
+    font-size: 13px;
+}
+.song-card {
+    border-radius: 18px;
+    border-color: rgba(212,175,55,.22);
+    background: linear-gradient(145deg, rgba(31,27,17,.92), #0b0b0b 68%);
+    box-shadow: 0 20px 55px rgba(0,0,0,.48);
+}
+.song-cover {
+    background: #101010;
+}
+.song-cover img {
+    filter: saturate(.92) contrast(1.04);
+}
+.song-info {
+    padding: 24px 21px 21px;
+}
+.song-info h3, .song-info h2 {
+    letter-spacing: -.3px;
+}
+.platform-btn {
+    min-height: 42px;
+    border-color: rgba(255,255,255,.13);
+    background: rgba(255,255,255,.045);
+}
+.platform-btn:hover {
+    transform: translateY(-2px);
+}
+.page-footer {
+    padding-top: 48px;
+    letter-spacing: 2.2px;
+}
+@media (max-width: 700px) {
+    .ticket-hero {
+        padding: 52px 16px 38px;
+    }
+    .ticket-hero h1 {
+        font-size: clamp(2.45rem, 11vw, 3.55rem);
+        line-height: 1;
+    }
+    .hero-description {
+        max-width: 340px;
+        margin-top: 14px;
+        font-size: 12px;
+    }
+    .music-section {
+        margin-top: 0;
+    }
+    .section-heading {
+        margin-bottom: 20px;
+    }
+    .song-info {
+        padding: 17px 15px 17px;
+    }
+}
+
 </style>
 
 <main class="ticket-music-page">
 
-    <!-- MAIN SCAN LANDING PAGE: TICKETS FIRST -->
+    <!-- HOME ENTERTAINMENTS BRAND HERO -->
     <section class="ticket-hero">
         <div class="hero-eyebrow">
             <i class="fa-solid fa-star"></i>
-            Welcome to Home Entertainments
+            THE WORLD OF HOME ENTERTAINMENTS
         </div>
 
-        <h1>YOUR NEXT EXPERIENCE<br>STARTS HERE</h1>
+        <h1>STORIES THAT<br>STAY WITH YOU</h1>
 
         <p class="hero-description">
-            Find your next show. Book your tickets. Enjoy the experience.
+            Discover our films, explore original music, and step into stories made to entertain.
         </p>
-
-        <div class="booking-panel">
-            <div class="booking-panel-content">
-                <div class="booking-copy">
-                    <div class="booking-kicker">UPCOMING SHOWS</div>
-                    <h2>Your seat is waiting.</h2>
-                    <p>Choose your show and book your seats.</p>
-                </div>
-
-                <a href="{{ url_for('booking') }}" class="booking-button">
-                    <i class="fa-solid fa-ticket"></i>
-                    <span>Book Tickets</span>
-                    <i class="fa-solid fa-arrow-right"></i>
-                </a>
-            </div>
-
-            <div class="booking-trust">
-                <span><i class="fa-solid fa-lock"></i> Simple booking</span>
-                <span><i class="fa-solid fa-ticket"></i> Instant access to shows</span>
-            </div>
-        </div>
     </section>
 
     <!-- MUSIC DISCOVERY -->
     <section class="music-section" id="our-music">
         <div class="section-heading">
-            <span class="section-label">A little more to explore</span>
+            <span class="section-label">SOUNDTRACKS & STORIES</span>
             <h2>Our Music</h2>
-            <p>Our music, wherever you listen.</p>
+            <p>Original music and moments from our productions.</p>
         </div>
 
         <div class="songs-grid" id="songsGrid">
@@ -689,20 +778,10 @@ body {
 
         </div>
 
-        <p class="music-note">Swipe to explore more music.</p>
+        <p class="music-note">Swipe to discover more. Tap any artwork to watch or listen.</p>
     </section>
 
-    <footer class="page-footer">HOME ENTERTAINMENTS · STORIES · EXPERIENCES · MUSIC</footer>
-
-    <!-- ALWAYS-VISIBLE MOBILE BOOKING ACTION -->
-    <div class="mobile-booking-bar">
-        <a href="{{ url_for('booking') }}" class="booking-button">
-            <i class="fa-solid fa-ticket"></i>
-            <span>Book Your Tickets</span>
-            <i class="fa-solid fa-arrow-right"></i>
-        </a>
-    </div>
-
+    <footer class="page-footer">HOME ENTERTAINMENTS  ·  STORIES  ·  CINEMA  ·  MUSIC</footer>
 </main>
 
 {% endblock %}
