@@ -1,478 +1,1211 @@
 {% extends "base.html" %}
-
 {% block content %}
 
 <style>
 
 /* =========================================================
-   GLOBAL PAGE RESET
+   HOME ENTERTAINMENTS — ABOUT PAGE
+   Premium cinematic / glassmorphism design
    ========================================================= */
 
-html,
-body {
-    margin: 0;
-    padding: 0 !important;
-    overflow-x: hidden;
-    background-color: #000;
+:root {
+    --gold: #f5c56d;
+    --gold-light: #ffe4a8;
+    --cream: #fff7e6;
+    --black: #050505;
+    --panel: rgba(255,255,255,.055);
+    --panel-strong: rgba(255,255,255,.085);
+    --line: rgba(245,197,109,.22);
+    --muted: rgba(255,255,255,.62);
 }
 
-* {
-    box-sizing: border-box;
-}
-
-.poster-video {
+.about-section {
     position: relative;
-    width: 100%;
-    aspect-ratio: 9 / 16; /* Matches vertical/shorts video format */
-    background: #000;
+    min-height: 100vh;
+    margin-top: -110px !important;
+    padding: 105px 0 100px !important;
     overflow: hidden;
-    border-radius: 12px;
+    color: #fff;
+    background: #030303;
 }
-
-.poster-video img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* Play button overlay */
-.youtube-play-overlay {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0, 0, 0, 0.2);
-    transition: background 0.2s ease;
-}
-
-.poster-video-link:hover .youtube-play-overlay {
-    background: rgba(0, 0, 0, 0.4);
-}
-
-.youtube-play-icon {
-    width: 68px;
-    height: 48px;
-    background-color: #ff0000 !important;
-    border-radius: 12px;
-    color: #ffffff !important;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    padding-left: 2px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-    transition: transform 0.2s ease, background-color 0.2s ease;
-}
-
-.poster-video-link:hover .youtube-play-icon {
-    background-color: #cc0000 !important;
-    transform: scale(1.1);
-}
-
-/* Instagram style play button overlay */
-.instagram-play-icon {
-    width: 58px;
-    height: 58px;
-    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
-    border-radius: 50%;
-    color: #ffffff !important;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    padding-left: 3px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-    transition: transform 0.2s ease;
-}
-
-.poster-video-link:hover .instagram-play-icon {
-    transform: scale(1.1);
-}
-
 
 /* =========================================================
-   HERO CAROUSEL
+   CINEMATIC BACKGROUND
    ========================================================= */
 
-#homeCarousel {
-    position: relative;
-    width: 100%;
-    height: 100vh;
-    height: 100svh;
-    height: 100dvh;
-    min-height: 600px;
-    overflow: hidden;
-}
-
-#homeCarousel .carousel-inner,
-#homeCarousel .carousel-item {
-    width: 100%;
-    height: 100%;
-}
-
-#homeCarousel .carousel-item {
-    position: relative;
-    overflow: hidden;
-}
-
-.bg-video {
+.about-section::before {
+    content: "";
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center center;
-    z-index: 1;
-}
-
-.video-overlay {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    background:
-        linear-gradient(
-            to bottom,
-            rgba(0, 0, 0, 0.30) 0%,
-            rgba(0, 0, 0, 0.20) 35%,
-            rgba(0, 0, 0, 0.55) 100%
-        );
-    z-index: 2;
     pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 50% 8%,
+            rgba(245,197,109,.025),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 10% 45%,
+            rgba(245,197,109,.015),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 90% 75%,
+            rgba(245,197,109,.015),
+            transparent 28%
+        );
 }
 
-.custom-caption {
-    position: absolute;
-    z-index: 3;
-    left: clamp(1.25rem, 7vw, 7rem);
-    right: clamp(1.25rem, 7vw, 7rem);
-    bottom: clamp(3rem, 10vh, 7rem);
-    max-width: 650px;
-    padding: 0;
-    text-align: left;
-}
-
-.custom-caption h1,
-.custom-caption p {
-    text-shadow: 2px 4px 20px rgba(0, 0, 0, 0.9);
-}
-
-.custom-caption h1 {
-    font-size: clamp(2rem, 5vw, 4rem);
-    line-height: 1.1;
-    margin-bottom: 1rem;
-}
-
-.custom-caption p {
-    font-size: clamp(0.95rem, 1.8vw, 1.25rem);
-    line-height: 1.6;
-}
-
-.watch-now-btn {
-    background: #ffc107;
-    border: none;
-    padding: clamp(0.6rem, 1.2vw, 0.8rem) clamp(1.5rem, 3vw, 2.2rem);
-    border-radius: 50px;
-    font-weight: 700;
-    font-size: clamp(0.75rem, 1.2vw, 1rem);
-    color: #000;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: transform 0.3s ease, background 0.3s ease;
-}
-
-.watch-now-btn:hover {
-    background: #e0a800;
-    transform: scale(1.05);
-}
-
-#homeCarousel .carousel-indicators {
-    z-index: 5;
-    bottom: 15px;
-}
-
-#homeCarousel .carousel-indicators button {
-    width: 45px;
-    height: 3px;
-    margin: 0 5px;
-}
-
-
-/* =========================================================
-   VISION & MISSION
-   ========================================================= */
-
-.vision-mission-section {
-    padding-block: clamp(2rem, 5vw, 4rem);
-    background: #000;
-}
-
-.vision-mission-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(1rem, 3vw, 2rem);
-}
-
-.info-card {
-    position: relative;
-    min-height: clamp(170px, 20vw, 220px);
-    background: linear-gradient(135deg, #151515, #080808);
-    border: 1px solid rgba(255, 193, 7, 0.18);
-    border-radius: clamp(12px, 2vw, 18px);
-    overflow: hidden;
-    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.info-card::before {
+.about-section::after {
     content: "";
     position: absolute;
     left: 0;
-    top: 0;
+    right: 0;
     bottom: 0;
-    width: 3px;
-    background: #ffc107;
-    transform: scaleY(0);
-    transform-origin: bottom;
-    transition: transform 0.35s ease;
+    height: 220px;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            to bottom,
+            transparent,
+            #030303
+        );
 }
 
-.info-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(255, 193, 7, 0.5);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
-}
-
-.info-card:hover::before {
-    transform: scaleY(1);
-}
-
-.info-card-content {
-    height: 100%;
-    padding: clamp(1.25rem, 3vw, 2rem);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.info-card-number {
-    color: #ffc107;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 0.5rem;
-    opacity: 0.8;
-}
-
-.info-card h3 {
-    margin: 0;
-    color: #ffc107;
-    font-weight: 800;
-    font-size: clamp(1.1rem, 2vw, 1.5rem);
-    letter-spacing: 1px;
-}
-
-.info-line {
-    width: 35px;
-    height: 2px;
-    background: #ffc107;
-    margin: 0.7rem 0 0.9rem;
-}
-
-.info-card p {
-    margin: 0;
-    color: rgba(255, 255, 255, 0.7);
-    line-height: 1.6;
-    font-size: clamp(0.8rem, 1.3vw, 0.95rem);
-    max-width: 550px;
+.content-wrapper {
+    position: relative;
+    z-index: 2;
 }
 
 
 /* =========================================================
-   CONTENT SECTIONS
+   HERO / INTRO
    ========================================================= */
 
-.content-section {
-    padding-bottom: clamp(2rem, 5vw, 4rem);
-    background: #000;
-}
-
-.section-title {
-    font-size: clamp(1.5rem, 4vw, 2.5rem);
-    font-weight: 800;
-    color: #ffc107;
-    margin-bottom: clamp(1rem, 3vw, 1.75rem);
+.about-hero {
+    max-width: 900px;
+    margin: 0 auto 72px;
     text-align: center;
 }
 
-
-/* =========================================================
-   FILTER BUTTONS
-   ========================================================= */
-
-.filter-container {
-    display: flex;
-    justify-content: center;
+.eyebrow {
+    display: inline-flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: clamp(0.5rem, 2vw, 1rem);
-    margin-bottom: clamp(1rem, 3vw, 2rem);
-}
+    gap: 10px;
 
-.filter-btn {
-    background-color: #ffc107;
-    color: #000;
-    border: 1px solid #ffc107;
-    padding: clamp(0.4rem, 1vw, 0.65rem) clamp(0.9rem, 2vw, 1.5rem);
-    border-radius: 5px;
+    margin-bottom: 18px;
+
+    color: var(--gold);
+
+    font-size: .68rem;
     font-weight: 700;
-    font-size: clamp(0.7rem, 1.2vw, 0.9rem);
-    cursor: pointer;
-    transition: background 0.3s ease, transform 0.3s ease;
+
+    letter-spacing: 4px;
+    text-transform: uppercase;
 }
 
-.filter-btn:hover {
-    background-color: #e0a800;
-    border-color: #e0a800;
-    transform: translateY(-2px);
+.eyebrow::before,
+.eyebrow::after {
+    content: "";
+
+    width: 30px;
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--gold)
+        );
 }
 
-.filter-btn.active {
-    background-color: #fff;
-    color: #000;
-    border-color: #fff;
+.eyebrow::after {
+    background:
+        linear-gradient(
+            90deg,
+            var(--gold),
+            transparent
+        );
+}
+
+.hero-title {
+    margin: 0;
+
+    font-size: clamp(3.2rem, 7vw, 6.8rem);
+
+    line-height: .95;
+
+    font-weight: 900;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #fffbd4 0%,
+            #f9d783 35%,
+            #f5c56d 62%,
+            #9a7227 100%
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    filter:
+        drop-shadow(
+            0 0 20px
+            rgba(245,197,109,.18)
+        );
+}
+
+.hero-subtitle {
+    max-width: 680px;
+
+    margin: 22px auto 0;
+
+    color: rgba(255,255,255,.68);
+
+    font-size: 1rem;
+
+    line-height: 1.8;
 }
 
 
 /* =========================================================
-   POSTER SLIDER
+   ABOUT DESCRIPTION
    ========================================================= */
 
-.poster-slider {
-    display: flex;
-    gap: clamp(0.75rem, 2vw, 1.25rem);
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: 0.25rem 0.25rem 1rem;
-    scroll-snap-type: x proximity;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
+.about-description {
+    position: relative;
+
+    max-width: 800px;
+
+    margin: 0 auto;
+
+    padding: 36px 42px;
+
+    border:
+        1px solid
+        var(--line);
+
+    border-radius: 24px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.075),
+            rgba(255,255,255,.025)
+        );
+
+    box-shadow:
+        0 25px 80px rgba(0,0,0,.38),
+        inset 0 1px 0 rgba(255,255,255,.08);
+
+    backdrop-filter: blur(14px);
 }
 
-.poster-slider + .poster-slider {
-    margin-top: clamp(1.25rem, 3vw, 2rem);
+.about-description::before {
+    content: "“";
+
+    position: absolute;
+
+    top: -25px;
+    left: 28px;
+
+    color:
+        rgba(245,197,109,.18);
+
+    font-family: Georgia, serif;
+
+    font-size: 7rem;
+
+    line-height: 1;
 }
 
-.poster-slider::-webkit-scrollbar {
-    height: 6px;
+.about-description p {
+    position: relative;
+
+    margin: 0 0 17px;
+
+    color:
+        rgba(255,255,255,.74);
+
+    font-size: .96rem;
+
+    line-height: 1.9;
 }
 
-.poster-slider::-webkit-scrollbar-thumb {
-    background: #ffc107;
-    border-radius: 10px;
+.about-description p:last-child {
+    margin-bottom: 0;
 }
 
-.poster-slider::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-
-/* =========================================================
-   POSTER CARD
-   ========================================================= */
-
-.poster-card {
-    flex: 0 0 clamp(170px, 22vw, 280px);
-    background: #151515;
-    border-radius: clamp(6px, 1vw, 10px);
-    padding: clamp(0.5rem, 1vw, 0.75rem);
-    border: 1px solid #222;
-    scroll-snap-align: start;
-    transition: transform 0.3s ease, border-color 0.3s ease;
-    min-width: 0;
-}
-
-.poster-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(255, 193, 7, 0.5);
-}
-
-.poster-card img,
-.poster-img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 2 / 3;
-    object-fit: cover;
-    object-position: center;
-    border-radius: 6px;
-}
-
-.poster-video img {
-    aspect-ratio: 9 / 16;
-    border-radius: 12px;
-}
-
-.poster-title {
+.about-description strong {
     color: #fff;
-    font-weight: 700;
-    font-size: clamp(0.75rem, 1.3vw, 1rem);
-    margin-top: 0.7rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
 }
 
-.poster-year {
-    color: #aaa;
-    font-size: clamp(0.65rem, 1vw, 0.8rem);
-    margin-top: 0.25rem;
+.about-ending {
+    padding-top: 12px;
+
+    color:
+        var(--gold) !important;
+
+    font-size: 1.05rem !important;
+
+    line-height: 1.65 !important;
+
+    letter-spacing: .5px;
 }
 
 
 /* =========================================================
-   YOUTUBE SHORTS / VERTICAL VIDEO
+   FOUNDER
    ========================================================= */
 
-.poster-video iframe {
+.founder-section {
+    margin: 42px auto 0;
+
+    text-align: center;
+}
+
+.founder-line {
+    width: 55px;
+    height: 1px;
+
+    margin: 0 auto 13px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--gold),
+            transparent
+        );
+}
+
+.founder-label {
+    margin: 0 0 12px;
+
+    color: #777;
+
+    font-size: .62rem;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+}
+
+.founder-logo {
+    width: 200px;
+    height: 200px;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(
+            0 8px 20px
+            rgba(245,197,109,.14)
+        );
+
+    transition:
+        transform .35s ease;
+}
+
+.founder-logo:hover {
+    transform:
+        translateY(-5px)
+        scale(1.04);
+}
+
+
+/* =========================================================
+   SECTION TITLES
+   ========================================================= */
+
+.section-block {
+    margin-top: 82px;
+}
+
+.section-heading {
+    text-align: center;
+
+    margin-bottom: 27px;
+}
+
+.section-kicker {
+    margin-bottom: 8px;
+
+    color: var(--gold);
+
+    font-size: .58rem;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+}
+
+.section-title {
+    position: relative;
+
+    display: inline-block;
+
+    margin: 0;
+
+    color: #fff;
+
+    font-size: 1.65rem;
+
+    font-weight: 750;
+
+    letter-spacing: 1px;
+}
+
+.section-title::after {
+    content: "";
+
+    display: block;
+
+    width: 42px;
+    height: 2px;
+
+    margin: 11px auto 0;
+
+    background: var(--gold);
+
+    box-shadow:
+        0 0 12px
+        rgba(245,197,109,.4);
+}
+
+
+/* =========================================================
+   TEAM
+   ========================================================= */
+
+.team-shell {
+    position: relative;
+}
+
+.team-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(220px, 1fr)
+        );
+
+    gap: 20px;
+
+    max-width: 1120px;
+
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   TEAM CARD
+   ========================================================= */
+
+.team-card {
+    height: 330px;
+
+    perspective: 1400px;
+
+    cursor: pointer;
+
+    outline: none;
+}
+
+.card-inner {
+    position: relative;
+
     width: 100%;
     height: 100%;
-    border: none;
-    display: block;
-}
 
-.shorts-card {
-    flex-basis: clamp(170px, 20vw, 240px);
+    transform-style: preserve-3d;
+
+    transition:
+        transform
+        .75s
+        cubic-bezier(.2,.75,.2,1);
+
+    border-radius: 22px;
 }
 
 
 /* =========================================================
-   SECTION DIVIDER
+   FLIPPED STATE
    ========================================================= */
 
-.section-divider {
-    border: 0;
-    border-top: 1px solid rgba(255, 193, 7, 0.2);
-    margin: clamp(1.5rem, 4vw, 3rem) 0;
+.team-card.flipped .card-inner {
+    transform: rotateY(180deg);
 }
 
 
 /* =========================================================
-   TABLETS
+   FRONT + BACK
+   ========================================================= */
+
+.card-front,
+.card-back {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    border-radius: 22px;
+
+    backface-visibility: hidden;
+
+    -webkit-backface-visibility: hidden;
+
+    border:
+        1px solid
+        rgba(245,197,109,.22);
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.45),
+        inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+
+/* =========================================================
+   FRONT
+   ========================================================= */
+
+.card-front {
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: flex-start;
+
+    padding: 0;
+
+    background: #080808;
+
+    transform: rotateY(0deg);
+}
+
+
+/* =========================================================
+   FULL IMAGE
+   ========================================================= */
+
+.card-front img {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+
+    border: none;
+
+    border-radius: 0;
+
+    object-fit: cover;
+
+    transition:
+        transform .6s ease,
+        filter .6s ease;
+}
+
+
+/* =========================================================
+   CINEMATIC IMAGE OVERLAY
+   ========================================================= */
+
+.card-front::before {
+    content: "";
+
+    position: absolute;
+
+    z-index: 2;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(0,0,0,.95) 0%,
+            rgba(0,0,0,.65) 22%,
+            rgba(0,0,0,.18) 55%,
+            rgba(0,0,0,.02) 78%
+        );
+}
+
+
+/* =========================================================
+   GOLD INNER FRAME
+   ========================================================= */
+
+.card-front::after {
+    content: "";
+
+    position: absolute;
+
+    z-index: 4;
+
+    inset: 9px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.12);
+
+    border-radius: 16px;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   FRONT INFORMATION
+   ========================================================= */
+
+.team-front-info {
+    position: relative;
+
+    z-index: 5;
+
+    width: 100%;
+
+    padding:
+        25px
+        22px
+        22px;
+
+    text-align: left;
+}
+
+.team-front-info h5 {
+    margin: 0 0 6px;
+
+    color: #fff;
+
+    font-size: 1.15rem;
+
+    font-weight: 800;
+
+    letter-spacing: .4px;
+
+    text-shadow:
+        0 2px 10px
+        rgba(0,0,0,.7);
+}
+
+.team-front-info p {
+    margin: 0;
+
+    color: var(--gold);
+
+    font-size: .64rem;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   FLIP ICON
+   ========================================================= */
+
+.flip-hint {
+    position: absolute;
+
+    right: 20px;
+    bottom: 21px;
+
+    z-index: 6;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+
+    border:
+        1px solid
+        rgba(245,197,109,.35);
+
+    border-radius: 50%;
+
+    background:
+        rgba(0,0,0,.45);
+
+    color: var(--gold);
+
+    font-size: .7rem;
+
+    backdrop-filter: blur(8px);
+}
+
+
+/* =========================================================
+   FRONT HOVER IMAGE EFFECT
+   ========================================================= */
+
+.team-card:hover .card-front img {
+    transform: scale(1.045);
+}
+
+
+/* =========================================================
+   BACK
+   ========================================================= */
+
+.card-back {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 30px 25px;
+
+    text-align: center;
+
+    color: #080808;
+
+    transform: rotateY(180deg);
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(255,255,255,.5),
+            transparent 42%
+        ),
+        linear-gradient(
+            145deg,
+            #fff0c5,
+            #f5c56d 50%,
+            #b7832f
+        );
+
+    border-color:
+        rgba(255,255,255,.3);
+}
+
+
+/* =========================================================
+   BACK DECORATION
+   ========================================================= */
+
+.card-back::before {
+    content: "";
+
+    position: absolute;
+
+    width: 170px;
+    height: 170px;
+
+    top: -85px;
+    right: -65px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,255,255,.15);
+}
+
+
+/* =========================================================
+   BACK NAME
+   ========================================================= */
+
+.card-back h4 {
+    position: relative;
+
+    z-index: 2;
+
+    margin: 0 0 4px;
+
+    font-size: 1.3rem;
+
+    font-weight: 900;
+}
+
+
+/* =========================================================
+   BACK ROLE
+   ========================================================= */
+
+.card-back .back-role {
+    position: relative;
+
+    z-index: 2;
+
+    margin-bottom: 18px;
+
+    font-size: .65rem;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    opacity: .7;
+}
+
+
+/* =========================================================
+   BIO
+   ========================================================= */
+
+.card-back .back-bio {
+    position: relative;
+
+    z-index: 2;
+
+    margin: 0;
+
+    max-width: 280px;
+
+    font-size: .78rem;
+
+    line-height: 1.7;
+
+    opacity: .78;
+}
+
+
+/* =========================================================
+   SOCIAL LINKS
+   ========================================================= */
+
+.team-social {
+    position: relative;
+
+    z-index: 5;
+
+    display: flex;
+
+    gap: 9px;
+
+    margin-top: 20px;
+}
+
+.team-social a {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    border:
+        1px solid
+        rgba(0,0,0,.2);
+
+    border-radius: 50%;
+
+    color: #080808;
+
+    text-decoration: none;
+
+    transition:
+        transform .25s ease,
+        background .25s ease,
+        color .25s ease;
+}
+
+.team-social a:hover {
+    transform: translateY(-3px);
+
+    background: #080808;
+
+    color: var(--gold);
+}
+
+
+/* =========================================================
+   BACK BUTTON
+   ========================================================= */
+
+.flip-back {
+    position: absolute;
+
+    top: 17px;
+    right: 17px;
+
+    z-index: 10;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    border:
+        1px solid
+        rgba(0,0,0,.2);
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,255,255,.18);
+
+    color: #080808;
+
+    cursor: pointer;
+
+    transition:
+        transform .25s ease,
+        background .25s ease;
+}
+
+.flip-back:hover {
+    transform: rotate(-90deg);
+
+    background:
+        rgba(255,255,255,.35);
+}
+
+
+/* =========================================================
+   MOBILE ARROWS
+   ========================================================= */
+
+.nav-arrow {
+    position: absolute;
+
+    top: 50%;
+
+    z-index: 20;
+
+    width: 38px;
+    height: 38px;
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    transform:
+        translateY(-50%);
+
+    border:
+        1px solid
+        rgba(245,197,109,.35);
+
+    border-radius: 50%;
+
+    background:
+        rgba(8,8,8,.78);
+
+    color: var(--gold);
+
+    box-shadow:
+        0 8px 25px
+        rgba(0,0,0,.4);
+
+    cursor: pointer;
+}
+
+.left-arrow {
+    left: -4px;
+}
+
+.right-arrow {
+    right: -4px;
+}
+
+
+/* =========================================================
+   CHANNELS / BTS / PROJECTS
+   ========================================================= */
+
+.feature-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 15px;
+}
+
+.two-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0,1fr));
+
+    gap: 15px;
+
+    max-width: 760px;
+
+    margin: 0 auto;
+    
+    justify-content: center;
+}
+
+/* Center single items inside two-grid (e.g., Projects) */
+.two-grid > :only-child {
+    grid-column: 1 / -1;
+    max-width: 370px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.glass-card-link {
+    text-decoration: none;
+    display: block;
+    width: 100%;
+}
+
+/* =========================================================
+   GLASS CARDS
+   ========================================================= */
+
+.glass-card,
+.bts-box {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 125px;
+
+    padding: 25px 15px;
+
+    overflow: hidden;
+
+    border:
+        1px solid
+        rgba(255,255,255,.09);
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.065),
+            rgba(255,255,255,.018)
+        );
+
+    box-shadow:
+        0 16px 40px rgba(0,0,0,.22),
+        inset 0 1px 0
+        rgba(255,255,255,.055);
+
+    text-align: center;
+
+    backdrop-filter: blur(12px);
+
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
+}
+
+.glass-card::before,
+.bts-box::before {
+    content: "";
+
+    position: absolute;
+
+    width: 100px;
+    height: 100px;
+
+    top: -55px;
+    right: -35px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(245,197,109,.08);
+
+    filter: blur(2px);
+}
+
+.glass-card:hover,
+.bts-box:hover {
+    transform:
+        translateY(-6px);
+
+    border-color:
+        rgba(245,197,109,.35);
+
+    box-shadow:
+        0 22px 55px
+        rgba(0,0,0,.35);
+}
+
+.glass-card i,
+.bts-box i {
+    position: relative;
+
+    z-index: 1;
+
+    margin-bottom: 12px;
+
+    color:
+        var(--gold) !important;
+
+    font-size: 1.55rem;
+}
+
+.glass-card h4,
+.bts-box h5,
+.bts-box .coming-soon {
+    position: relative;
+
+    z-index: 1;
+
+    margin: 0;
+
+    color: #fff;
+
+    font-size: .74rem;
+
+    font-weight: 700;
+
+    letter-spacing: 1.7px;
+}
+
+
+/* =========================================================
+   PROJECT IMAGE
+   ========================================================= */
+
+.project-img {
+    height: 82px;
+
+    width: 100%;
+
+    margin-bottom: 14px;
+
+    border:
+        1px solid
+        rgba(245,197,109,.12);
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(245,197,109,.09),
+            rgba(255,255,255,.025)
+        );
+
+    color:
+        rgba(255,255,255,.72);
+
+    font-size: .68rem;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   REVEAL ANIMATION
+   ========================================================= */
+
+.reveal {
+    opacity: 0;
+
+    transform:
+        translateY(28px);
+
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+
+/* =========================================================
+   RESPONSIVE — TABLET / MOBILE
    ========================================================= */
 
 @media (max-width: 991px) {
-    #homeCarousel {
-        min-height: 550px;
+
+    .about-section {
+        margin-top: -115px !important;
+
+        padding-top: 105px !important;
     }
 
-    .custom-caption {
-        left: 5%;
-        right: 5%;
-        bottom: 8%;
+    /* Horizontal team slider */
+
+    .team-grid {
+        display: flex;
+
+        overflow-x: auto;
+
+        gap: 15px;
+
+        padding:
+            10px
+            18px
+            22px;
+
+        scroll-snap-type:
+            x mandatory;
+
+        scrollbar-width: none;
+
+        scroll-behavior: smooth;
     }
 
-    .poster-card {
-        flex-basis: clamp(180px, 28vw, 240px);
+    .team-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .team-card {
+        min-width: 235px;
+
+        flex: 0 0 235px;
+
+        height: 330px;
+
+        scroll-snap-align: center;
+    }
+
+    .nav-arrow {
+        display: flex;
     }
 }
 
@@ -482,789 +1215,846 @@ body {
    ========================================================= */
 
 @media (max-width: 768px) {
-    #homeCarousel {
-        height: 72vh;
-        height: 72svh;
-        height: 72dvh;
-        min-height: 460px;
-        max-height: 620px;
+
+    .about-section {
+        padding-bottom: 70px !important;
     }
 
-    .vision-mission-grid {
-        grid-template-columns: 1fr;
-        gap: 1rem;
+    .about-hero {
+        margin-bottom: 50px;
     }
 
-    .info-card {
-        min-height: 160px;
-        border-radius: 12px;
+    .hero-title {
+        font-size:
+            clamp(
+                2.25rem,
+                13vw,
+                4rem
+            );
+
+        letter-spacing: -1.5px;
     }
 
-    .info-card:hover {
-        transform: none;
+    .hero-subtitle {
+        padding: 0 15px;
+
+        font-size: .86rem;
     }
 
-    .info-card-content {
-        padding: 1.25rem;
+    .about-description {
+        padding: 30px 22px;
+
+        border-radius: 20px;
     }
 
-    .custom-caption {
-        left: 1.25rem;
-        right: 1.25rem;
-        bottom: 3rem;
-        max-width: none;
-        padding: 0;
-        text-align: left;
+    .about-description p {
+        font-size: .87rem;
+
+        line-height: 1.8;
     }
 
-    .custom-caption h1 {
-        font-size: clamp(1.8rem, 8vw, 2.8rem);
-        line-height: 1.15;
-    }
-
-    .custom-caption p {
-        font-size: clamp(0.9rem, 4vw, 1.1rem);
-        line-height: 1.5;
-    }
-
-    .watch-now-btn {
-        width: auto;
-        min-width: 120px;
-    }
-
-    .poster-card {
-        flex-basis: min(72vw, 220px);
-    }
-
-    .shorts-card {
-        flex-basis: min(62vw, 200px);
+    .section-block {
+        margin-top: 62px;
     }
 
     .section-title {
-        font-size: clamp(1.25rem, 6vw, 1.75rem);
+        font-size: 1.25rem;
     }
 
-    .poster-slider {
-        padding-bottom: 0.75rem;
-    }
-
-    .filter-container {
+    .feature-grid {
         gap: 8px;
-        margin-bottom: 15px;
+
+        padding: 0 5px;
     }
 
-    .filter-btn {
-        padding: 6px 15px;
-        font-size: 0.75rem;
+    .glass-card {
+        min-height: 92px;
+
+        padding: 17px 5px;
+
+        border-radius: 14px;
+    }
+
+    .glass-card i {
+        font-size: 1.15rem;
+
+        margin-bottom: 8px;
+    }
+
+    .glass-card h4 {
+        font-size: .58rem;
+
+        letter-spacing: 1px;
+    }
+
+    .two-grid {
+        gap: 10px;
+
+        padding: 0 5px;
+    }
+
+    .bts-box {
+        min-height: 105px;
+
+        padding: 18px 8px;
+    }
+
+    .bts-box i {
+        font-size: 1.25rem;
+    }
+
+    .bts-box h5,
+    .bts-box .coming-soon {
+        font-size: .62rem;
     }
 }
 
 
 /* =========================================================
-   VERY SMALL PHONES
+   SMALL PHONES
    ========================================================= */
 
-@media (max-width: 360px) {
-    #homeCarousel {
-        height: 68vh;
-        height: 68svh;
-        height: 68dvh;
-        min-height: 420px;
-        max-height: 520px;
+@media (max-width: 480px) {
+
+    .about-section {
+        margin-top: -110px !important;
+
+        padding-top: 90px !important;
     }
 
-    .custom-caption {
-        bottom: 2.5rem;
+    .eyebrow {
+        font-size: .55rem;
+
+        letter-spacing: 2.5px;
     }
 
-    .poster-card {
-        flex-basis: 75vw;
+    .eyebrow::before,
+    .eyebrow::after {
+        width: 18px;
     }
 
-    .shorts-card {
-        flex-basis: 68vw;
+    .about-description {
+        padding: 27px 18px;
+    }
+
+    .about-description::before {
+        font-size: 5rem;
+
+        top: -16px;
+    }
+
+    .team-card {
+        min-width: 205px;
+
+        flex-basis: 205px;
+
+        height: 290px;
+    }
+
+    .team-front-info {
+        padding:
+            21px
+            18px;
+    }
+
+    .team-front-info h5 {
+        font-size: 1rem;
+    }
+
+    .team-front-info p {
+        font-size: .58rem;
+    }
+
+    .card-back {
+        padding: 25px 18px;
+    }
+
+    .card-back h4 {
+        font-size: 1.1rem;
+    }
+
+    .card-back .back-bio {
+        font-size: .72rem;
+    }
+
+    .left-arrow {
+        left: -2px;
+    }
+
+    .right-arrow {
+        right: -2px;
+    }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .card-inner,
+    .card-front img,
+    .reveal,
+    .glass-card,
+    .bts-box {
+        transition: none !important;
     }
 }
 
 </style>
 
 
-<!-- =========================================================
-     HERO
-     ========================================================= -->
+<section class="about-section">
 
-<section
-    id="homeCarousel"
-    class="carousel slide carousel-fade"
-    data-bs-ride="carousel"
-    data-bs-interval="7000"
->
-    <div class="carousel-inner">
-        <div class="carousel-item active">
-            <video
-                class="bg-video"
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="auto"
-            >
-                <source
-                    src="/static/images/motion_poster.mp4"
-                    type="video/mp4"
+    <div class="container content-wrapper">
+
+
+        <!-- =================================================
+             HERO
+             ================================================= -->
+
+        <div class="about-hero reveal slide-up">
+
+            <div class="eyebrow">
+                Home Entertainments
+            </div>
+
+            <h1 class="hero-title">
+                Stories That<br>
+                Stay With You
+            </h1>
+
+            <p class="hero-subtitle">
+                A creative home where ideas become stories,
+                stories become cinema, and every frame is
+                made to be felt.
+            </p>
+
+        </div>
+
+
+        <!-- =================================================
+             INTRODUCTION
+             ================================================= -->
+
+        <div class="row align-items-center justify-content-center text-center">
+
+            <div class="col-lg-9">
+
+                <div class="about-description reveal slide-up">
+
+                    <p>
+                        At <strong>Home Entertainments</strong>,
+                        we see a production house as more than
+                        a place to create films. It is a home for
+                        ideas, a space where people come together,
+                        and a universe where imagination finds
+                        its voice.
+                    </p>
+
+                    <p>
+                        We believe every great story starts with
+                        a feeling. From that feeling comes an idea,
+                        from an idea comes a story, and from a
+                        story comes cinema.
+                    </p>
+
+                    <p>
+                        We create with honesty, collaborate with
+                        passion, and strive to turn every story
+                        into an experience worth remembering.
+                    </p>
+
+                    <p class="about-ending">
+
+                        <strong>
+                            Because cinema isn't just watched.
+                        </strong>
+
+                        <br>
+
+                        <strong>
+                            It is felt.
+                        </strong>
+
+                    </p>
+
+                </div>
+
+
+                <!-- =================================================
+                     FOUNDER
+                     ================================================= -->
+
+                <div
+                    class="founder-section reveal slide-up"
+                    style="transition-delay:.15s;"
                 >
-                Your browser does not support the video tag.
-            </video>
 
-            <div class="video-overlay"></div>
+                    <div class="founder-line"></div>
 
-            <div class="custom-caption">
-                <!--
-                <h1>
-                    Dream. Craft. Showcase.
-                </h1>
+                    <p class="founder-label">
+                        Created By
+                    </p>
 
-                <p>
-                    Empowering filmmakers to dream big.
-                </p>
+                    <img
+                        src="/static/images/akr_logo.png"
+                        class="founder-logo"
+                        alt="Founder"
+                    >
 
-                <p>
-                    Dil Raju Dreams provides a vibrant
-                    platform for emerging talent to
-                    unleash their creativity and innovation.
-                </p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             TEAM
+             ================================================= -->
+
+        <div class="section-block">
+
+            <div class="section-heading reveal slide-up">
+
+                <div class="section-kicker">
+                    The people behind the frame
+                </div>
+
+                <h2 class="section-title">
+                    Meet Our Team
+                </h2>
+
+            </div>
+
+
+            <div class="team-shell">
+
+
+                <!-- =================================================
+                     MOBILE PREVIOUS BUTTON
+                     ================================================= -->
 
                 <button
-                    class="watch-now-btn"
-                    onclick="openVideo(
-                        'https://www.youtube.com/watch?v=kzBoieupnV4'
-                    )"
+                    class="nav-arrow left-arrow"
+                    onclick="slideTeam('left')"
+                    aria-label="Previous team members"
+                    type="button"
                 >
-                    ▶ Watch
+
+                    <i class="fas fa-chevron-left"></i>
+
                 </button>
-                -->
-            </div>
-        </div>
-    </div>
-</section>
 
 
-<!-- =========================================================
-     VISION / MISSION
-     ========================================================= -->
+                <!-- =================================================
+                     MOBILE NEXT BUTTON
+                     ================================================= -->
 
-<section class="vision-mission-section text-light">
-    <div class="container">
-        <div class="vision-mission-grid">
-
-            <!-- VISION -->
-            <div class="info-card">
-                <div class="info-card-content">
-                    <h3>OUR VISION</h3>
-                    <div class="info-line"></div>
-                    <p>
-                        Inspiring storytellers through bold
-                        visuals and innovative techniques.
-                    </p>
-                </div>
-            </div>
-
-            <!-- MISSION -->
-            <div class="info-card">
-                <div class="info-card-content">
-                    <h3>OUR MISSION</h3>
-                    <div class="info-line"></div>
-                    <p>
-                        Transforming passion into impact
-                        by creating high-quality cinema.
-                    </p>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-
-<!-- =========================================================
-     MOVIES / PORTFOLIO
-     ========================================================= -->
-
-<section class="content-section">
-    <div class="container">
-
-        <!-- FILTER -->
-        <div class="filter-container">
-            <button
-                class="filter-btn"
-                onclick="filterSelection('upcoming', this)"
-            >
-                Upcoming
-            </button>
-
-            <button
-                class="filter-btn"
-                onclick="filterSelection('released', this)"
-            >
-                Released
-            </button>
-        </div>
-
-        <!-- POSTERS -->
-        <div class="poster-slider" id="portfolioSlider">
-
-            <!-- POSTER 0--TRAILER -->
-            <div class="poster-card released">
-                <a href="https://www.youtube.com/watch?v=hD5gQwgFGJA" target="_blank" rel="noopener noreferrer">
-                    <img
-                        src="/static/images/trailer1.jpeg"
-                        alt="Official Trailer"
-                        class="poster-img"
-                        loading="lazy"
-                    >
-                </a>
-                <div class="poster-title">OFFICIAL TRAILER</div>
-                <div class="poster-year">Released</div>
-            </div>
-
-            <!-- POSTER 1 -->
-            <div class="poster-card released">
-                <a href="https://www.youtube.com/watch?v=e9l3cRJWJyk" target="_blank" rel="noopener noreferrer">
-                    <img
-                        src="/static/images/songposter.jpeg"
-                        alt="Oh My Friend Lyrical Video"
-                        class="poster-img"
-                        loading="lazy"
-                    >
-                </a>
-                <div class="poster-title">OH MY FRIEND LYRICAL VIDEO</div>
-                <div class="poster-year">Released</div>
-            </div>
-
-            <!-- POSTER 2 -->
-            <div class="poster-card released">
-                <a href="https://www.youtube.com/watch?v=e9l3cRJWJyk" target="_blank" rel="noopener noreferrer">
-                    <img
-                        src="/static/images/muridhamanusagalu.jpeg"
-                        alt="Second Song"
-                        class="poster-img"
-                        loading="lazy"
-                    >
-                </a>
-                <div class="poster-title">MURIDHA MANASUGALU LYRICAL VIDEO</div>
-                <div class="poster-year">Released</div>
-            </div>
-
-            <!-- POSTER 3 -->
-            <div class="poster-card upcoming">
-                <img
-                    src="/static/images/webseries poster.jpeg"
-                    alt="Web Series"
-                    class="poster-img"
-                    loading="lazy"
+                <button
+                    class="nav-arrow right-arrow"
+                    onclick="slideTeam('right')"
+                    aria-label="Next team members"
+                    type="button"
                 >
-                <div class="poster-title">Web Series - C&C</div>
-                <div class="poster-year">Coming Soon</div>
-            </div>
 
-            <!-- POSTER 4 -->
-            <div class="poster-card released">
-                <a href="https://www.youtube.com/watch?v=BYcDpDtxGqY" target="_blank" rel="noopener noreferrer">
-                    <img
-                        src="/static/images/glimpse.jpeg"
-                        alt="Glimpse"
-                        class="poster-img"
-                        loading="lazy"
+                    <i class="fas fa-chevron-right"></i>
+
+                </button>
+
+
+                <!-- =================================================
+                     TEAM GRID
+                     ================================================= -->
+
+                <div
+                    class="team-grid"
+                    id="teamGrid"
+                >
+
+                    {% for member in team_members %}
+
+                    <div
+                        class="team-card reveal slide-up"
+                        onclick="flipTeamCard(this)"
+                        tabindex="0"
+                        role="button"
+                        aria-label="View details of {{ member.name }}"
                     >
-                </a>
-                <div class="poster-title">Oh My Friend First Single Glimpse</div>
-                <div class="poster-year">Released</div>
-            </div>
 
-            <!-- POSTER 5 -->
-            <div class="poster-card released">
-                <a href="https://www.youtube.com/watch?v=xH6Oh2ZP894" target="_blank" rel="noopener noreferrer">
-                    <img
-                        src="/static/images/friendship.jpeg"
-                        alt="Friendship"
-                        class="poster-img"
-                        loading="lazy"
-                    >
-                </a>
-                <div class="poster-title">Friendship Day Glimpse</div>
-                <div class="poster-year">Released</div>
-            </div>
-
-        </div>
-    </div>
-</section>
+                        <div class="card-inner">
 
 
-<!-- =========================================================
-     SECTION DIVIDER
-     ========================================================= -->
+                            <!-- =====================================
+                                 FRONT — FULL IMAGE
+                                 ===================================== -->
 
-<hr class="section-divider">
+                            <div class="card-front">
+
+                                <img
+                                    src="{{ url_for('static', filename='images/' + member.image) }}"
+                                    alt="{{ member.name }}"
+                                    loading="lazy"
+                                >
 
 
-<!-- =========================================================
-     NEWS & EVENTS (YOUTUBE SLIDER + INSTAGRAM REELS SLIDER)
-     ========================================================= -->
+                                <div class="team-front-info">
 
-<section class="content-section">
-    <div class="container">
+                                    <h5>
+                                        {{ member.name }}
+                                    </h5>
 
-        <h2 class="section-title">
-            NEWS & EVENTS
-        </h2>
+                                    <p>
+                                        {{ member.role }}
+                                    </p>
 
-        <!-- ROW 1: YOUTUBE VIDEOS ONLY -->
-        <div class="poster-slider">
+                                </div>
 
-            <!-- =================================================
-                 EVENT 1 (YouTube)
-                 ================================================= -->
-            <div class="poster-card">
-                <a href="https://www.youtube.com/watch?v=PiP_4C0J_Bo" target="_blank" rel="noopener noreferrer" class="poster-video-link">
-                    <div class="poster-video">
-                        <img src="https://img.youtube.com/vi/PiP_4C0J_Bo/hqdefault.jpg" alt="C&C WEBSERIES – CHIRU & CHARU | COLLEGE STUDENTS PROMOTION" loading="lazy">
-                        <div class="youtube-play-overlay">
-                            <div class="youtube-play-icon">▶</div>
+
+                                <!-- Flip icon -->
+
+                                <div class="flip-hint">
+
+                                    <i class="fas fa-expand"></i>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- =====================================
+                                 BACK — DETAILS
+                                 ===================================== -->
+
+                            <div class="card-back">
+
+
+                                <!-- Back button -->
+
+                                <button
+                                    type="button"
+                                    class="flip-back"
+                                    onclick="
+                                        event.stopPropagation();
+                                        flipTeamCard(
+                                            this.closest('.team-card')
+                                        );
+                                    "
+                                    aria-label="Back to photo"
+                                >
+
+                                    <i class="fas fa-rotate-left"></i>
+
+                                </button>
+
+
+                                <!-- Name -->
+
+                                <h4>
+                                    {{ member.name }}
+                                </h4>
+
+
+                                <!-- Role -->
+
+                                <div class="back-role">
+                                    {{ member.role }}
+                                </div>
+
+
+                                <!-- Bio -->
+
+                                {% if member.bio %}
+
+                                <p class="back-bio">
+                                    {{ member.bio }}
+                                </p>
+
+                                {% else %}
+
+                                <p class="back-bio">
+                                    A passionate member of the
+                                    Home Entertainments creative
+                                    team, contributing talent and
+                                    dedication to every story we create.
+                                </p>
+
+                                {% endif %}
+
+
+                                <!-- =================================
+                                     SOCIAL LINKS
+                                     ================================= -->
+
+                                {% if member.social %}
+
+                                <div class="team-social">
+
+
+                                    <!-- Instagram -->
+
+                                    {% if member.social.instagram
+                                          and member.social.instagram != "#" %}
+
+                                    <a
+                                        href="{{ member.social.instagram }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        onclick="event.stopPropagation();"
+                                        aria-label="Instagram"
+                                    >
+
+                                        <i class="fab fa-instagram"></i>
+
+                                    </a>
+
+                                    {% endif %}
+
+
+                                    <!-- Twitter -->
+
+                                    {% if member.social.twitter
+                                          and member.social.twitter != "#" %}
+
+                                    <a
+                                        href="{{ member.social.twitter }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        onclick="event.stopPropagation();"
+                                        aria-label="Twitter"
+                                    >
+
+                                        <i class="fab fa-twitter"></i>
+
+                                    </a>
+
+                                    {% endif %}
+
+
+                                    <!-- LinkedIn -->
+
+                                    {% if member.social.linkedin
+                                          and member.social.linkedin != "#" %}
+
+                                    <a
+                                        href="{{ member.social.linkedin }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        onclick="event.stopPropagation();"
+                                        aria-label="LinkedIn"
+                                    >
+
+                                        <i class="fab fa-linkedin-in"></i>
+
+                                    </a>
+
+                                    {% endif %}
+
+
+                                </div>
+
+                                {% endif %}
+
+                            </div>
+
                         </div>
+
                     </div>
-                </a>
-                <div class="poster-title">
-                    C&C WEBSERIES – CHIRU & CHARU | COLLEGE STUDENTS PROMOTION
-                </div>
-                <div class="poster-year">
-                    Event - 2026
-                </div>
-            </div>
 
-            <!-- =================================================
-                 EVENT 2 (YouTube)
-                 ================================================= -->
-            <div class="poster-card">
-                <a href="https://www.youtube.com/watch?v=S4-51Cbc028" target="_blank" rel="noopener noreferrer" class="poster-video-link">
-                    <div class="poster-video">
-                        <img src="https://img.youtube.com/vi/S4-51Cbc028/hqdefault.jpg" alt="C&C Webseries Promotion | HMT Ground banglore" loading="lazy">
-                        <div class="youtube-play-overlay">
-                            <div class="youtube-play-icon">▶</div>
-                        </div>
-                    </div>
-                </a>
-                <div class="poster-title">
-                    C&C Webseries Promotion | HMT Ground banglore
-                </div>
-                <div class="poster-year">
-                    Event - 2026
-                </div>
-            </div>
+                    {% endfor %}
 
-            <!-- =================================================
-                 EVENT 3 (YouTube)
-                 ================================================= -->
-            <div class="poster-card">
-                <a href="https://www.youtube.com/watch?v=oclxmQIHYOc" target="_blank" rel="noopener noreferrer" class="poster-video-link">
-                    <div class="poster-video">
-                        <img src="https://img.youtube.com/vi/oclxmQIHYOc/hqdefault.jpg" alt="C&C Webseries Promotion | Charvi's Special Vlog!" loading="lazy">
-                        <div class="youtube-play-overlay">
-                            <div class="youtube-play-icon">▶</div>
-                        </div>
-                    </div>
-                </a>
-                <div class="poster-title">
-                    C&C Webseries Promotion | Charvi's Special Vlog!
                 </div>
-                <div class="poster-year">
-                    Event - 2026
-                </div>
-            </div>
 
-            <!-- =================================================
-                 EVENT 4 (YouTube)
-                 ================================================= -->
-            <div class="poster-card">
-                <a href="https://www.youtube.com/watch?v=yMMaYjJpL1Y" target="_blank" rel="noopener noreferrer" class="poster-video-link">
-                    <div class="poster-video">
-                        <img src="https://img.youtube.com/vi/yMMaYjJpL1Y/hqdefault.jpg" alt="C&C Web Series Ticket Booking Event at Ramaiah University" loading="lazy">
-                        <div class="youtube-play-overlay">
-                            <div class="youtube-play-icon">▶</div>
-                        </div>
-                    </div>
-                </a>
-                <div class="poster-title">
-                    C&C Web Series Ticket Booking Event at Ramaiah University
-                </div>
-                <div class="poster-year">
-                    Event - 2026
-                </div>
-            </div>
-
-            <!-- =================================================
-                 EVENT 5 (YouTube)
-                 ================================================= -->
-            <div class="poster-card">
-                <a href="https://www.youtube.com/watch?v=3fmcuLT0Zp0" target="_blank" rel="noopener noreferrer" class="poster-video-link">
-                    <div class="poster-video">
-                        <img src="https://img.youtube.com/vi/3fmcuLT0Zp0/hqdefault.jpg" alt="Dasara Event Glimpse" loading="lazy">
-                        <div class="youtube-play-overlay">
-                            <div class="youtube-play-icon">▶</div>
-                        </div>
-                    </div>
-                </a>
-                <div class="poster-title">
-                    Dasara Event Glimpse
-                </div>
-                <div class="poster-year">
-                    Event - 2026
-                </div>
-            </div>
-
-            <!-- =================================================
-                 EVENT 6 (YouTube)
-                 ================================================= -->
-            <div class="poster-card">
-                <a href="https://www.youtube.com/watch?v=7s0qqwjN3Mg" target="_blank" rel="noopener noreferrer" class="poster-video-link">
-                    <div class="poster-video">
-                        <img src="https://img.youtube.com/vi/7s0qqwjN3Mg/hqdefault.jpg" alt="Promotion - Anjanadri Betta" loading="lazy">
-                        <div class="youtube-play-overlay">
-                            <div class="youtube-play-icon">▶</div>
-                        </div>
-                    </div>
-                </a>
-                <div class="poster-title">
-                    Promotion - Anjanadri Betta
-                </div>
-                <div class="poster-year">
-                    Event - 2026
-                </div>
-            </div>
-
-            <!-- =================================================
-                 EVENT 7 (YouTube)
-                 ================================================= -->
-            <div class="poster-card">
-                <div class="poster-video">
-                    <iframe
-                        src="https://www.youtube.com/embed/kf1Zn_y61xw"
-                        title="Ramaiah College Promotion"
-                        loading="lazy"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen
-                    >
-                    </iframe>
-                </div>
-                <div class="poster-title">
-                    Ramaiah College Promotion
-                </div>
-                <div class="poster-year">
-                    Event - 2026
-                </div>
-            </div>
-
-            <!-- =================================================
-                 EVENT 8 (YouTube)
-                 ================================================= -->
-            <div class="poster-card">
-                <div class="poster-video">
-                    <iframe
-                        src="https://www.youtube.com/embed/08ATLr6jF9A"
-                        title="Soundarya College Promotion"
-                        loading="lazy"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen
-                    >
-                    </iframe>
-                </div>
-                <div class="poster-title">
-                    Soundarya College Promotion
-                </div>
-                <div class="poster-year">
-                    Event - 2026
-                </div>
-            </div>
-
-            <!-- =================================================
-                 EVENT 9 (YouTube)
-                 ================================================= -->
-            <div class="poster-card">
-                <div class="poster-video">
-                    <iframe
-                        src="https://www.youtube.com/embed/FQsPA_2LXnI"
-                        title="St. Claret College Promotion"
-                        loading="lazy"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen
-                    >
-                    </iframe>
-                </div>
-                <div class="poster-title">
-                    St. Claret College Promotion
-                </div>
-                <div class="poster-year">
-                    Event - 2026
-                </div>
             </div>
 
         </div>
 
-        <!-- ROW 2: INSTAGRAM REELS ONLY -->
-        <div class="poster-slider">
 
-            <!-- =================================================
-                 EVENT 10 (Instagram Reel 1)
-                 ================================================= -->
-            <div class="poster-card">
-                <a href="https://www.instagram.com/reel/Dg489JaumzV/" target="_blank" rel="noopener noreferrer" class="poster-video-link">
-                    <div class="poster-video">
-                        <img src="/static/images/instagram1.png" alt="C&C Latest Highlight" loading="lazy">
-                        <div class="youtube-play-overlay">
-                            <div class="instagram-play-icon">▶</div>
-                        </div>
-                    </div>
-                </a>
-                <div class="poster-title">
-                    C&C Latest Highlight
+        <!-- =================================================
+             CHANNELS
+             ================================================= -->
+
+        <div class="section-block reveal">
+
+            <div class="section-heading">
+
+                <div class="section-kicker">
+                    Where our stories live
                 </div>
-                <div class="poster-year">
-                    Instagram Reel - 2026
-                </div>
+
+                <h2 class="section-title">
+                    Our Channels
+                </h2>
+
             </div>
 
-            <!-- =================================================
-                 EVENT 11 (Instagram Reel 2)
-                 ================================================= -->
-            <div class="poster-card">
-                <a href="https://www.instagram.com/reel/Dg2Trb0sDtS/" target="_blank" rel="noopener noreferrer" class="poster-video-link">
-                    <div class="poster-video">
-                        <img src="/static/images/instagram2.png" alt="C&C Special Feature" loading="lazy">
-                        <div class="youtube-play-overlay">
-                            <div class="instagram-play-icon">▶</div>
-                        </div>
-                    </div>
-                </a>
-                <div class="poster-title">
-                    C&C Special Feature
-                </div>
-                <div class="poster-year">
-                    Instagram Reel - 2026
-                </div>
-            </div>
 
-            <!-- =================================================
-                 EVENT 12 (Instagram Reel 3)
-                 ================================================= -->
-            <div class="poster-card">
-                <a href="https://www.instagram.com/reel/DgsEvisOx3_/" target="_blank" rel="noopener noreferrer" class="poster-video-link">
-                    <div class="poster-video">
-                        <img src="/static/images/instagram3.png" alt="C&C Audience Moments" loading="lazy">
-                        <div class="youtube-play-overlay">
-                            <div class="instagram-play-icon">▶</div>
-                        </div>
-                    </div>
-                </a>
-                <div class="poster-title">
-                    C&C Audience Moments
-                </div>
-                <div class="poster-year">
-                    Instagram Reel - 2026
-                </div>
-            </div>
+            <div class="two-grid">
 
-            <!-- =================================================
-                 EVENT 13 (Instagram Reel 4)
-                 ================================================= -->
-            <div class="poster-card">
-                <a href="https://www.instagram.com/reel/DghtoBPOhzw/" target="_blank" rel="noopener noreferrer" class="poster-video-link">
-                    <div class="poster-video">
-                        <img src="/static/images/instagram4.png" alt="C&C Event Spotlight" loading="lazy">
-                        <div class="youtube-play-overlay">
-                            <div class="instagram-play-icon">▶</div>
-                        </div>
-                    </div>
-                </a>
-                <div class="poster-title">
-                    C&C Event Spotlight
-                </div>
-                <div class="poster-year">
-                    Instagram Reel - 2026
-                </div>
-            </div>
+                <a href="https://www.youtube.com/channel/UCGDM4hcT7Gq0B4mjT8pPE-g"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="glass-card-link">
 
-            <!-- =================================================
-                 EVENT 14 (Instagram Reel 5)
-                 ================================================= -->
-            <div class="poster-card">
-                <a href="https://www.instagram.com/reel/Dgcix-6TZeX/" target="_blank" rel="noopener noreferrer" class="poster-video-link">
-                    <div class="poster-video">
-                        <img src="/static/images/instagram5.png" alt="C&C Screening Buzz" loading="lazy">
-                        <div class="youtube-play-overlay">
-                            <div class="instagram-play-icon">▶</div>
-                        </div>
-                    </div>
-                </a>
-                <div class="poster-title">
-                    C&C Screening Buzz
-                </div>
-                <div class="poster-year">
-                    Instagram Reel - 2026
-                </div>
-            </div>
+                    <div class="glass-card">
 
-            <!-- =================================================
-                 EVENT 15 (Instagram Reel 6)
-                 ================================================= -->
-            <div class="poster-card">
-                <a href="https://www.instagram.com/reel/DgVIJUwT6NW/" target="_blank" rel="noopener noreferrer" class="poster-video-link">
-                    <div class="poster-video">
-                        <img src="/static/images/instagram6.png" alt="Bhargavi – C&C Feature" loading="lazy">
-                        <div class="youtube-play-overlay">
-                            <div class="instagram-play-icon">▶</div>
-                        </div>
-                    </div>
-                </a>
-                <div class="poster-title">
-                    Bhargavi – C&C Feature
-                </div>
-                <div class="poster-year">
-                    Instagram Reel - 2026
-                </div>
-            </div>
+                        <i class="fas fa-broadcast-tower"></i>
 
-            <!-- =================================================
-                 EVENT 16 (Instagram Reel 7)
-                 ================================================= -->
-            <div class="poster-card">
-                <a href="https://www.instagram.com/reel/DgIFhWROqas/" target="_blank" rel="noopener noreferrer" class="poster-video-link">
-                    <div class="poster-video">
-                        <img src="/static/images/instagram7.png" alt="C&C Team Promo" loading="lazy">
-                        <div class="youtube-play-overlay">
-                            <div class="instagram-play-icon">▶</div>
-                        </div>
-                    </div>
-                </a>
-                <div class="poster-title">
-                    C&C Team Promo
-                </div>
-                <div class="poster-year">
-                    Instagram Reel - 2026
-                </div>
-            </div>
+                        <h4>
+                            FILMS
+                        </h4>
 
-            <!-- =================================================
-                 EVENT 17 (Instagram Reel 8)
-                 ================================================= -->
-            <div class="poster-card">
-                <a href="https://www.instagram.com/reel/DgC7D5oO5As/" target="_blank" rel="noopener noreferrer" class="poster-video-link">
-                    <div class="poster-video">
-                        <img src="/static/images/instagram8.png" alt="C&C Exclusive Clip" loading="lazy">
-                        <div class="youtube-play-overlay">
-                            <div class="instagram-play-icon">▶</div>
-                        </div>
                     </div>
-                </a>
-                <div class="poster-title">
-                    C&C Exclusive Clip
-                </div>
-                <div class="poster-year">
-                    Instagram Reel - 2026
-                </div>
-            </div>
 
-            <!-- =================================================
-                 EVENT 18 (Instagram Reel 9)
-                 ================================================= -->
-            <div class="poster-card">
-                <a href="https://www.instagram.com/reel/DemDuDbzz_0/" target="_blank" rel="noopener noreferrer" class="poster-video-link">
-                    <div class="poster-video">
-                        <img src="/static/images/instagram9.png" alt="Bhargavi – C&C Series Promo" loading="lazy">
-                        <div class="youtube-play-overlay">
-                            <div class="instagram-play-icon">▶</div>
-                        </div>
-                    </div>
                 </a>
-                <div class="poster-title">
-                    Bhargavi – C&C Series Promo
-                </div>
-                <div class="poster-year">
-                    Instagram Reel - 2026
-                </div>
+
+                <a href="https://www.youtube.com/channel/UCTNuEQxXgsPR5WeyLk9GsGA"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="glass-card-link">
+
+                    <div class="glass-card">
+
+                        <i class="fas fa-broadcast-tower"></i>
+
+                        <h4>
+                            MEDIA
+                        </h4>
+
+                    </div>
+
+                </a>
+
             </div>
 
         </div>
+
+
+        <!-- =================================================
+             BTS
+             ================================================= -->
+
+        <div class="section-block reveal">
+
+            <div class="section-heading">
+
+                <div class="section-kicker">
+                    Behind the scenes
+                </div>
+
+                <h2 class="section-title">
+                    BTS of Work
+                </h2>
+
+            </div>
+
+
+            <div class="two-grid">
+
+                <!-- PHOTOS -->
+                <div class="bts-box coming-soon-box">
+
+                    <i class="fas fa-camera-retro"></i>
+
+                    <span class="coming-soon">
+                        Coming Soon
+                    </span>
+
+                </div>
+
+
+                <!-- VIDEOS -->
+                <div class="bts-box coming-soon-box">
+
+                    <i class="fas fa-video"></i>
+
+                    <span class="coming-soon">
+                        Coming Soon
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             PROJECTS
+             ================================================= -->
+
+        <div class="section-block reveal">
+
+            <div class="section-heading">
+
+                <div class="section-kicker">
+                    What we're creating
+                </div>
+
+                <h2 class="section-title">
+                    Projects
+                </h2>
+
+            </div>
+
+
+            <div class="two-grid">
+
+                <div class="glass-card">
+
+                    <div
+                        class="project-img d-flex align-items-center justify-content-center"
+                    >
+                        C&C Web Series
+                    </div>
+
+                    <h4>
+                        Coming Soon
+                    </h4>
+
+                </div>
+
+            </div>
+
+        </div>
+
 
     </div>
+
 </section>
 
-
-<!-- =========================================================
-     JAVASCRIPT
-     ========================================================= -->
 
 <script>
 
 /* =========================================================
-   FILTER
+   REVEAL ANIMATIONS
    ========================================================= */
 
-function filterSelection(category, clickedButton) {
-    const cards = document.querySelectorAll("#portfolioSlider .poster-card");
-    const buttons = document.querySelectorAll(".filter-btn");
+function reveal() {
 
-    buttons.forEach(function(button) {
-        button.classList.remove("active");
-    });
+    const reveals =
+        document.querySelectorAll(".reveal");
 
-    if (clickedButton) {
-        clickedButton.classList.add("active");
-    }
+    reveals.forEach(function(el) {
 
-    cards.forEach(function(card) {
-        if (card.classList.contains(category)) {
-            card.style.display = "";
-        } else {
-            card.style.display = "none";
+        const windowHeight =
+            window.innerHeight;
+
+        const elementTop =
+            el.getBoundingClientRect().top;
+
+        if (elementTop < windowHeight - 50) {
+
+            el.classList.add("active");
+
         }
+
     });
+
 }
 
 
 /* =========================================================
-   OPEN VIDEO
+   TEAM CARD — CLICK TO FLIP
    ========================================================= */
 
-function openVideo(videoUrl) {
-    const frame = document.getElementById("videoFrame");
+function flipTeamCard(card) {
 
-    if (frame) {
-        const separator = videoUrl.includes("?") ? "&" : "?";
-        frame.src = videoUrl + separator + "autoplay=1";
-
-        const modalElement = document.getElementById("videoModal");
-        if (modalElement) {
-            const modal = new bootstrap.Modal(modalElement);
-            modal.show();
-        }
-    } else {
-        window.open(videoUrl, "_blank");
+    if (!card) {
+        return;
     }
+
+    card.classList.toggle("flipped");
+
 }
 
 
 /* =========================================================
-   VIDEO MODAL CLEANUP
+   TEAM SLIDER
    ========================================================= */
 
-const videoModal = document.getElementById("videoModal");
+function slideTeam(direction) {
 
-if (videoModal) {
-    videoModal.addEventListener("hidden.bs.modal", function() {
-        const frame = document.getElementById("videoFrame");
-        if (frame) {
-            frame.src = "";
-        }
+    const grid =
+        document.getElementById("teamGrid");
+
+    if (!grid) {
+        return;
+    }
+
+    const amount =
+        Math.min(
+            240,
+            grid.clientWidth * .72
+        );
+
+    grid.scrollBy({
+
+        left:
+            direction === "left"
+                ? -amount
+                : amount,
+
+        behavior: "smooth"
+
     });
+
 }
+
+
+/* =========================================================
+   KEYBOARD ACCESSIBILITY
+   ========================================================= */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        const card =
+            document.activeElement;
+
+        if (
+            card &&
+            card.classList.contains("team-card") &&
+            (
+                event.key === "Enter" ||
+                event.key === " "
+            )
+        ) {
+
+            event.preventDefault();
+
+            flipTeamCard(card);
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   EVENTS
+   ========================================================= */
+
+window.addEventListener(
+    "scroll",
+    reveal,
+    { passive: true }
+);
+
+window.addEventListener(
+    "resize",
+    reveal
+);
+
+document.addEventListener(
+    "DOMContentLoaded",
+    reveal
+);
 
 </script>
+
+
+{% endblock %}

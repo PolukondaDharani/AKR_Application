@@ -8,10 +8,16 @@
 :root {
     --gold: #f5c518;
     --gold-light: #ffe58a;
-    --black: #080808;
-    --panel: #121212;
-    --muted: #999;
-    --line: rgba(255,255,255,.09);
+    --gold-dim: rgba(245, 197, 24, 0.14);
+    --black: #070707;
+    --surface: #111111;
+    --surface-elevated: #171717;
+    --muted: #999999;
+    --line: rgba(255, 255, 255, 0.08);
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -19,60 +25,51 @@ body {
     color: #fff;
 }
 
-/* =====================================
-   CINEMATIC HERO
-===================================== */
-
 .reviews-page {
-    overflow: hidden;
-    padding-bottom: 90px;
+    overflow-x: hidden;
+    padding-bottom: 70px;
 }
 
+/* =====================================
+   COMPACT CINEMATIC HERO
+===================================== */
 .cinema-hero {
     position: relative;
-    min-height: 470px;
-    display: flex;
-    align-items: center;
-    padding: 65px 0;
+    padding: 46px 0 42px;
     background:
-        radial-gradient(ellipse at 75% 50%, rgba(245,197,24,.17), transparent 36%),
-        linear-gradient(110deg,#050505 35%,#15120a 100%);
-    border-bottom: 1px solid rgba(245,197,24,.2);
+        radial-gradient(ellipse at 80% 45%, rgba(245, 197, 24, 0.17), transparent 45%),
+        linear-gradient(120deg, #050505 40%, #141108 100%);
+    border-bottom: 1px solid rgba(245, 197, 24, 0.2);
 }
 
-.cinema-hero:before {
-    content: "REVIEWS";
+.cinema-hero::before {
+    content: "VERDICT";
     position: absolute;
-    font-size: clamp(100px,19vw,260px);
+    font-size: clamp(90px, 16vw, 220px);
     font-weight: 1000;
-    letter-spacing: -12px;
-    color: rgba(255,255,255,.018);
-    right: -20px;
-    bottom: -35px;
-    white-space: nowrap;
+    letter-spacing: -10px;
+    color: rgba(255, 255, 255, 0.018);
+    right: -10px;
+    bottom: -30px;
     pointer-events: none;
-}
-
-.hero-content {
-    position: relative;
-    z-index: 2;
 }
 
 .hero-label {
     color: var(--gold);
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 5px;
-    margin-bottom: 22px;
+    letter-spacing: 3.5px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
 }
 
 .hero-title {
-    font-size: clamp(42px,6vw,78px);
+    font-size: clamp(32px, 5vw, 60px);
     font-weight: 1000;
-    line-height: .98;
-    letter-spacing: -3px;
+    line-height: 1.02;
+    letter-spacing: -1.8px;
     text-transform: uppercase;
-    margin-bottom: 25px;
+    margin-bottom: 12px;
 }
 
 .hero-title span {
@@ -81,149 +78,145 @@ body {
 }
 
 .hero-description {
-    color: #aaa;
-    font-size: 15px;
-    line-height: 1.9;
+    color: #b5b5b5;
+    font-size: 13.5px;
+    line-height: 1.65;
     max-width: 520px;
+    margin-bottom: 20px;
 }
 
 .hero-actions {
     display: flex;
-    gap: 15px;
-    margin-top: 30px;
+    gap: 9px;
     flex-wrap: wrap;
+    align-items: center;
 }
 
 .hero-btn {
     text-decoration: none;
-    padding: 14px 24px;
-    border-radius: 5px;
-    font-size: 12px;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-size: 11px;
     font-weight: 900;
-    letter-spacing: 1px;
-    transition: .3s;
+    letter-spacing: 0.7px;
+    transition: all 0.22s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
 }
 
 .hero-btn-primary {
-    background: var(--gold);
+    background: linear-gradient(100deg, var(--gold), var(--gold-light));
     color: #000;
+    box-shadow: 0 6px 22px rgba(245, 197, 24, 0.28);
 }
 
 .hero-btn-primary:hover {
-    background: white;
+    background: #fff;
     color: #000;
-    transform: translateY(-3px);
+    transform: translateY(-2px);
 }
 
 .hero-btn-secondary {
-    border: 1px solid #555;
-    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #eee;
+    background: rgba(255, 255, 255, 0.03);
 }
 
 .hero-btn-secondary:hover {
     border-color: var(--gold);
     color: var(--gold);
+    background: rgba(245, 197, 24, 0.06);
 }
 
-/* HERO RATING */
-
+/* HERO RATING BADGE */
 .hero-rating-card {
-    position: relative;
-    z-index: 2;
-    max-width: 340px;
+    max-width: 310px;
     margin-left: auto;
-    padding: 35px 25px;
+    padding: 22px 20px;
     text-align: center;
-    background: linear-gradient(145deg,rgba(35,31,19,.96),rgba(10,10,10,.97));
-    border: 1px solid rgba(245,197,24,.35);
-    border-radius: 18px;
-    box-shadow: 0 20px 80px rgba(0,0,0,.6);
+    background: linear-gradient(155deg, rgba(32, 28, 16, 0.96), rgba(12, 12, 12, 0.98));
+    border: 1px solid rgba(245, 197, 24, 0.35);
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
 }
 
 .rating-overline {
     font-size: 10px;
-    color: #aaa;
+    color: var(--gold);
     letter-spacing: 3px;
     font-weight: 800;
 }
 
 .hero-score {
-    font-size: 90px;
+    font-size: 56px;
     font-weight: 1000;
-    line-height: 1.1;
-    color: var(--gold);
-    margin: 15px 0 0;
-    letter-spacing: -5px;
+    line-height: 1;
+    color: #fff;
+    margin: 10px 0 6px;
+    letter-spacing: -2.5px;
 }
 
 .hero-score small {
-    font-size: 24px;
-    color: #aaa;
+    font-size: 18px;
+    color: #888;
     letter-spacing: 0;
 }
 
 .hero-stars {
     color: var(--gold);
-    font-size: 24px;
-    letter-spacing: 5px;
-    margin: 12px 0;
+    font-size: 17px;
+    letter-spacing: 3px;
+    margin-bottom: 6px;
 }
 
 .hero-total {
     color: #aaa;
-    font-size: 13px;
+    font-size: 12px;
 }
 
 .hero-total strong {
-    color: white;
-}
-
-.rating-separator {
-    height: 1px;
-    background: var(--line);
-    margin: 25px 0;
-}
-
-.hero-card-footer {
-    display: flex;
-    justify-content: space-around;
-}
-
-.hero-card-footer strong {
-    display: block;
-    font-size: 20px;
-    color: white;
-}
-
-.hero-card-footer span {
-    font-size: 10px;
-    color: #888;
-    letter-spacing: 1px;
+    color: #fff;
 }
 
 /* =====================================
-   PAGE CONTAINER
+   MAIN CONTAINER & SECTION HEADERS
 ===================================== */
-
 .main-content {
     max-width: 1200px;
     margin: auto;
-    padding: 65px 20px;
+    padding: 36px 18px 0;
+}
+
+.section-block {
+    margin-bottom: 52px;
+    scroll-margin-top: 85px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 14px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
 }
 
 .section-kicker {
     color: var(--gold);
     font-size: 10px;
-    letter-spacing: 4px;
+    letter-spacing: 3.5px;
     font-weight: 900;
+    text-transform: uppercase;
 }
 
 .section-title {
-    font-size: 32px;
+    font-size: clamp(22px, 3vw, 30px);
     font-weight: 950;
     text-transform: uppercase;
-    margin: 10px 0;
-    letter-spacing: -1px;
+    margin: 4px 0 3px;
+    letter-spacing: -0.7px;
 }
 
 .section-title span {
@@ -232,53 +225,91 @@ body {
 
 .section-description {
     color: #888;
-    font-size: 13px;
+    font-size: 12.5px;
+    margin: 0;
+}
+
+/* SHARED HORIZONTAL SCROLL TRACK & CONTROLS */
+.carousel-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.scroll-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: var(--surface-elevated);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.scroll-btn:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #000;
+}
+
+.h-scroll-track {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding-bottom: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(245, 197, 24, 0.45) #141414;
+}
+
+.h-scroll-track::-webkit-scrollbar {
+    height: 6px;
+}
+
+.h-scroll-track::-webkit-scrollbar-track {
+    background: #141414;
+    border-radius: 10px;
+}
+
+.h-scroll-track::-webkit-scrollbar-thumb {
+    background: rgba(245, 197, 24, 0.45);
+    border-radius: 10px;
+}
+
+.h-scroll-track::-webkit-scrollbar-thumb:hover {
+    background: var(--gold);
 }
 
 /* =====================================
-   MY WORK SHOWCASE (TRAILER & SONGS)
+   1. OUR WORK HORIZONTAL SHOWCASE
 ===================================== */
-
-.work-showcase {
-    margin-bottom: 85px;
-}
-
-.work-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    gap: 15px;
-    margin-bottom: 28px;
-    flex-wrap: wrap;
-}
-
-.work-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-}
-
 .work-card {
-    background: linear-gradient(145deg, #171717, #0c0c0c);
-    border: 1px solid #292929;
+    flex: 0 0 360px;
+    scroll-snap-align: start;
+    background: var(--surface);
+    border: 1px solid var(--line);
     border-radius: 14px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition: .3s;
+    transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
 .work-card:hover {
-    border-color: rgba(245,197,24,.55);
-    transform: translateY(-4px);
-    box-shadow: 0 15px 35px rgba(0,0,0,.35);
+    border-color: rgba(245, 197, 24, 0.55);
+    transform: translateY(-3px);
 }
 
 .work-video-box {
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
-    background: #050505;
+    background: #000;
 }
 
 .work-video-box iframe {
@@ -290,385 +321,76 @@ body {
 }
 
 .work-card-body {
-    padding: 18px 20px 20px;
+    padding: 14px 16px;
     display: flex;
-    flex-direction: column;
     justify-content: space-between;
-    flex: 1;
+    align-items: center;
+    gap: 10px;
 }
 
 .work-tag {
     display: inline-block;
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 800;
     letter-spacing: 1px;
     text-transform: uppercase;
     color: var(--gold);
-    background: rgba(245,197,24,.1);
-    border: 1px solid rgba(245,197,24,.25);
-    padding: 4px 9px;
-    border-radius: 20px;
-    margin-bottom: 10px;
+    background: var(--gold-dim);
+    padding: 3px 7px;
+    border-radius: 4px;
+    margin-bottom: 4px;
 }
 
 .work-title {
-    font-size: 16px;
+    font-size: 14.5px;
     font-weight: 850;
     color: #fff;
-    margin: 0 0 8px;
-    line-height: 1.35;
-}
-
-.work-subtitle {
-    color: #999;
-    font-size: 12px;
-    margin: 0 0 14px;
+    margin: 0;
+    line-height: 1.25;
 }
 
 .work-link {
     text-decoration: none;
-    color: var(--gold);
+    color: #bbb;
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: .5px;
+    white-space: nowrap;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    transition: 0.2s;
 }
 
 .work-link:hover {
-    color: #fff;
+    background: var(--gold);
+    color: #000;
 }
 
 /* =====================================
-   RATING INSIGHTS
+   2. HORIZONTAL YOUTUBE SHORTS CAROUSEL
 ===================================== */
-
-.insights-panel {
-    display: grid;
-    grid-template-columns: 1fr 1.5fr;
-    gap: 45px;
-    padding: 35px;
-    background: linear-gradient(120deg,#171717,#0e0e0e);
+.yt-short-card {
+    flex: 0 0 225px;
+    scroll-snap-align: start;
+    background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 15px;
-    margin-bottom: 85px;
+    border-radius: 12px;
+    padding: 10px;
+    transition: border-color 0.25s ease, transform 0.25s ease;
 }
 
-.insights-intro {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.insights-intro h3 {
-    font-size: 25px;
-    font-weight: 900;
-}
-
-.insights-intro p {
-    color: #888;
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-.rating-bars-title {
-    font-size: 15px;
-    font-weight: 800;
-    margin-bottom: 25px;
-}
-
-.rating-bar-row {
-    display: grid;
-    grid-template-columns: 35px 1fr 35px;
-    align-items: center;
-    gap: 13px;
-    margin-bottom: 16px;
-    font-size: 12px;
-    color: #bbb;
-}
-
-.rating-bar {
-    height: 9px;
-    background: #303030;
-    border-radius: 20px;
-    overflow: hidden;
-}
-
-.rating-bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg,#c99b00,var(--gold-light));
-    border-radius: 20px;
-    transition: width .8s ease;
-}
-
-/* =====================================
-   WRITE REVIEW SECTION
-===================================== */
-
-.review-layout {
-    display: grid;
-    grid-template-columns: .85fr 1.15fr;
-    gap: 35px;
-    align-items: start;
-    margin-bottom: 90px;
-}
-
-.write-panel {
-    position: relative;
-    background:
-        radial-gradient(circle at 100% 0%,rgba(245,197,24,.1),transparent 45%),
-        #151515;
-    border: 1px solid rgba(245,197,24,.24);
-    border-radius: 16px;
-    padding: 32px;
-    overflow: hidden;
-}
-
-.write-panel:after {
-    content: "★";
-    position: absolute;
-    right: 15px;
-    top: 0;
-    font-size: 120px;
-    color: rgba(245,197,24,.035);
-    pointer-events: none;
-}
-
-.write-panel > * {
-    position: relative;
-    z-index: 1;
-}
-
-.write-panel h3 {
-    font-size: 27px;
-    font-weight: 950;
-    line-height: 1.2;
-    margin: 12px 0;
-}
-
-.write-panel h3 span {
-    color: var(--gold);
-}
-
-.write-panel > p {
-    color: #999;
-    font-size: 13px;
-    line-height: 1.8;
-    margin-bottom: 28px;
-}
-
-.review-form label {
-    display: block;
-    color: #ddd;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    margin-bottom: 9px;
-}
-
-.review-form .form-control {
-    background: #090909;
-    color: white;
-    border: 1px solid #353535;
-    padding: 13px 14px;
-    border-radius: 6px;
-    font-size: 13px;
-}
-
-.review-form .form-control:focus {
-    background: #090909;
-    color: white;
-    border-color: var(--gold);
-    box-shadow: 0 0 0 3px rgba(245,197,24,.09);
-}
-
-.review-form .form-control::placeholder {
-    color: #666;
-}
-
-.review-form textarea {
-    min-height: 125px;
-    resize: vertical;
-}
-
-/* STAR SELECTOR */
-
-.rating-select {
-    display: flex;
-    flex-direction: row-reverse;
-    justify-content: flex-end;
-    gap: 8px;
-    margin: 12px 0 25px;
-}
-
-.rating-select input {
-    display: none;
-}
-
-.rating-select label {
-    font-size: 36px;
-    color: #454545;
-    cursor: pointer;
-    transition: .2s;
-    margin: 0;
-}
-
-.rating-select label:hover,
-.rating-select label:hover ~ label,
-.rating-select input:checked ~ label {
-    color: var(--gold);
-    transform: scale(1.12);
-}
-
-.submit-review {
-    width: 100%;
-    border: none;
-    background: linear-gradient(100deg,#d6a900,#ffe17a);
-    color: #080808;
-    font-weight: 950;
-    font-size: 12px;
-    letter-spacing: 1.5px;
-    padding: 16px;
-    border-radius: 6px;
-    transition: .3s;
-}
-
-.submit-review:hover {
-    background: white;
+.yt-short-card:hover {
+    border-color: rgba(245, 197, 24, 0.55);
     transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(245,197,24,.15);
-}
-
-.form-note {
-    text-align: center;
-    font-size: 10px;
-    color: #777;
-    margin-top: 15px;
-}
-
-/* =====================================
-   REVIEW HIGHLIGHTS
-===================================== */
-
-.community-panel {
-    padding: 10px 0;
-}
-
-.community-heading {
-    margin-bottom: 25px;
-}
-
-.community-heading h3 {
-    font-size: 27px;
-    font-weight: 950;
-}
-
-.community-heading h3 span {
-    color: var(--gold);
-}
-
-.community-heading p {
-    font-size: 13px;
-    color: #888;
-}
-
-.community-feature {
-    padding: 28px;
-    background: linear-gradient(140deg,#1b1b1b,#101010);
-    border: 1px solid #292929;
-    border-radius: 12px;
-    margin-bottom: 18px;
-}
-
-.feature-symbol {
-    color: var(--gold);
-    font-size: 30px;
-    margin-bottom: 20px;
-}
-
-.community-feature h4 {
-    font-size: 20px;
-    font-weight: 850;
-    line-height: 1.4;
-}
-
-.community-feature p {
-    color: #999;
-    font-size: 13px;
-    line-height: 1.9;
-}
-
-.feature-bottom {
-    border-top: 1px solid var(--line);
-    padding-top: 18px;
-    margin-top: 20px;
-    color: var(--gold);
-    font-size: 11px;
-    letter-spacing: 1px;
-    font-weight: 800;
-}
-
-.community-stat {
-    padding: 23px;
-    border: 1px solid #292929;
-    border-radius: 10px;
-    background: #111;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.community-stat i {
-    color: var(--gold);
-    font-size: 30px;
-}
-
-.community-stat strong {
-    display: block;
-    font-size: 22px;
-}
-
-.community-stat span {
-    color: #888;
-    font-size: 11px;
-}
-
-/* =====================================
-   YOUTUBE VIDEO REVIEWS + AUDIENCE WALL
-===================================== */
-
-.video-reviews-section {
-    margin-bottom: 85px;
-}
-
-.video-reviews-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.yt-review-card {
-    background: linear-gradient(145deg, #191919, #0d0d0d);
-    border: 1px solid #292929;
-    border-radius: 12px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: .3s;
-}
-
-.yt-review-card:hover {
-    border-color: rgba(245,197,24,.55);
-    transform: translateY(-4px);
-    box-shadow: 0 15px 35px rgba(0,0,0,.3);
 }
 
 .yt-short-frame {
     position: relative;
     width: 100%;
     aspect-ratio: 9 / 16;
-    border-radius: 10px;
+    border-radius: 8px;
     overflow: hidden;
-    background: #050505;
+    background: #000;
 }
 
 .yt-short-frame iframe {
@@ -679,1058 +401,982 @@ body {
     border: 0;
 }
 
-.yt-review-footer {
+.yt-short-meta {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px solid var(--line);
+    margin-top: 9px;
+    padding: 0 2px;
 }
 
-.yt-review-label {
-    font-size: 11px;
+.yt-short-tag {
+    font-size: 10px;
     font-weight: 800;
     color: var(--gold);
-    letter-spacing: .5px;
+    letter-spacing: 0.5px;
 }
 
-.yt-review-link {
+.yt-short-ext {
     text-decoration: none;
-    color: #ddd;
+    color: #999;
     font-size: 11px;
     font-weight: 700;
 }
 
-.yt-review-link:hover {
-    color: var(--gold);
+.yt-short-ext:hover {
+    color: #fff;
 }
 
-.review-wall {
-    margin-top: 10px;
-}
-
-.review-wall-heading {
+/* =====================================
+   3. HIGHLIGHTED GIVE REVIEW BANNER + HUB
+===================================== */
+.give-review-spotlight {
     display: flex;
     justify-content: space-between;
-    align-items: end;
-    gap: 15px;
-    margin-bottom: 30px;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: linear-gradient(95deg, rgba(245, 197, 24, 0.16), rgba(245, 197, 24, 0.04));
+    border: 1px solid rgba(245, 197, 24, 0.45);
+    border-left: 5px solid var(--gold);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
 }
 
-.review-wall-heading h2 {
-    font-size: 35px;
+.spotlight-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: #000;
+    font-size: 10px;
     font-weight: 950;
-    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 5px;
 }
 
-.review-wall-heading h2 span {
+.give-review-spotlight h3 {
+    font-size: 19px;
+    font-weight: 950;
+    margin: 0 0 3px;
+}
+
+.give-review-spotlight p {
+    font-size: 12.5px;
+    color: #ccc;
+    margin: 0;
+}
+
+.review-hub {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 24px;
+    align-items: stretch;
+}
+
+.write-panel {
+    background:
+        radial-gradient(circle at 100% 0%, rgba(245, 197, 24, 0.14), transparent 55%),
+        var(--surface);
+    border: 1.5px solid rgba(245, 197, 24, 0.45);
+    box-shadow: 0 12px 40px rgba(245, 197, 24, 0.08);
+    border-radius: 16px;
+    padding: 24px 26px;
+}
+
+.write-panel h3 {
+    font-size: 24px;
+    font-weight: 950;
+    margin: 6px 0 6px;
+}
+
+.write-panel h3 span {
     color: var(--gold);
 }
 
-.total-badge {
-    padding: 10px 15px;
-    border: 1px solid #383838;
-    border-radius: 5px;
-    color: #bbb;
-    font-size: 11px;
-    white-space: nowrap;
+.write-panel p {
+    color: #a5a5a5;
+    font-size: 12.5px;
+    margin-bottom: 18px;
 }
 
-.review-wall-grid {
+.form-row-split {
     display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 20px;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.review-form label {
+    display: block;
+    color: #ddd;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.review-form .form-control {
+    background: #080808;
+    color: #fff;
+    border: 1px solid #2e2e2e;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.review-form .form-control:focus {
+    background: #080808;
+    color: #fff;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(245, 197, 24, 0.12);
+}
+
+.review-form textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* 1-10 RATING PICKER */
+.rating-bar-picker {
+    background: #080808;
+    border: 1px solid rgba(245, 197, 24, 0.25);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+}
+
+.rating-picker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.rating-picker-header > span {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 0.8px;
+}
+
+.rating-selected-readout {
+    font-size: 11px;
+    font-weight: 900;
+    color: #fff;
+    background: var(--gold-dim);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.rating-scale-10 {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 5px;
+}
+
+.rating-scale-10 input {
+    display: none;
+}
+
+.rating-scale-10 label {
+    margin: 0;
+    padding: 8px 2px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 900;
+    color: #bbb;
+    background: #141414;
+    border: 1px solid #2b2b2b;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.rating-scale-10 label:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.rating-scale-10 input:checked + label {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #000;
+    transform: translateY(-1px);
+}
+
+.submit-review {
+    width: 100%;
+    border: none;
+    background: linear-gradient(100deg, #d6a900, #ffe17a);
+    color: #080808;
+    font-weight: 950;
+    font-size: 12px;
+    letter-spacing: 1.4px;
+    padding: 14px;
+    border-radius: 7px;
+    margin-top: 12px;
+    box-shadow: 0 6px 22px rgba(245, 197, 24, 0.25);
+    transition: 0.25s;
+}
+
+.submit-review:hover {
+    background: #fff;
+    transform: translateY(-2px);
+}
+
+/* INSIGHTS SIDEBAR CARD */
+.insights-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.insights-card h4 {
+    font-size: 18px;
+    font-weight: 900;
+    margin: 4px 0 4px;
+}
+
+.insights-card p {
+    color: #888;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+
+.rating-bar-row {
+    display: grid;
+    grid-template-columns: 44px 1fr 28px;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 7px;
+    font-size: 11px;
+    color: #bbb;
+    font-weight: 700;
+}
+
+.rating-bar {
+    height: 7px;
+    background: #252525;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.rating-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #c99b00, var(--gold-light));
+    border-radius: 20px;
+}
+
+.insights-quote {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: #aaa;
+    font-style: italic;
+}
+
+.insights-quote strong {
+    display: block;
+    font-style: normal;
+    color: var(--gold);
+    font-size: 10.5px;
+    letter-spacing: 1px;
+    margin-top: 4px;
+}
+
+/* =====================================
+   4. HORIZONTAL TEXT REVIEWS (SAME BOX + SEE MORE)
+===================================== */
+.filter-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.filter-pill {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: #bbb;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.filter-pill:hover,
+.filter-pill.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #000;
 }
 
 .audience-card {
-    position: relative;
-    background: linear-gradient(145deg,#191919,#0d0d0d);
-    border: 1px solid #292929;
+    flex: 0 0 320px;
+    height: 265px;
+    scroll-snap-align: start;
+    background: var(--surface);
+    border: 1px solid var(--line);
     border-radius: 12px;
-    padding: 26px;
-    transition: .3s;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+    overflow: hidden;
+}
+
+.audience-card.expanded {
+    height: auto;
+    min-height: 265px;
 }
 
 .audience-card:hover {
-    border-color: rgba(245,197,24,.55);
-    transform: translateY(-5px);
-    box-shadow: 0 15px 35px rgba(0,0,0,.3);
+    border-color: rgba(245, 197, 24, 0.45);
+    transform: translateY(-3px);
+}
+
+.card-body-wrap {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
 }
 
 .card-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 22px;
+    margin-bottom: 10px;
+    flex-shrink: 0;
 }
 
 .card-stars {
     color: var(--gold);
-    letter-spacing: 2px;
-    font-size: 15px;
+    font-size: 12px;
+    font-weight: 800;
 }
 
 .card-score {
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 900;
-    background: rgba(245,197,24,.12);
+    background: var(--gold-dim);
     color: var(--gold);
-    padding: 7px 10px;
+    padding: 3px 8px;
     border-radius: 4px;
 }
 
-.card-quote {
-    font-family: Georgia,serif;
-    color: rgba(245,197,24,.4);
-    font-size: 40px;
-    line-height: .8;
-    margin-bottom: 15px;
-}
-
-.card-review-title {
-    font-size: 17px;
-    font-weight: 850;
-    margin-bottom: 12px;
-}
-
 .card-feedback {
-    color: #aaa;
+    color: #d4d4d4;
     font-size: 13px;
-    line-height: 1.9;
+    line-height: 1.55;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    min-height: 90px;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.audience-card.expanded .card-feedback {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+}
+
+.see-more-btn {
+    background: none;
+    border: none;
+    padding: 4px 0 0;
+    color: var(--gold);
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+.see-more-btn:hover {
+    color: var(--gold-light);
+    text-decoration: underline;
 }
 
 .card-footer {
     border-top: 1px solid var(--line);
-    padding-top: 17px;
-    margin-top: 22px;
+    padding-top: 11px;
+    margin-top: 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
+    flex-shrink: 0;
 }
 
 .profile-info {
     display: flex;
     align-items: center;
-    gap: 11px;
+    gap: 9px;
     min-width: 0;
 }
 
 .profile-avatar {
-    width: 38px;
-    height: 38px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
-    background: linear-gradient(145deg,#f5c518,#9a7410);
+    background: linear-gradient(145deg, #f5c518, #9a7410);
     display: flex;
     justify-content: center;
     align-items: center;
     color: #080808;
     font-weight: 950;
-    font-size: 15px;
+    font-size: 12.5px;
     flex-shrink: 0;
 }
 
 .profile-name {
-    color: white;
+    color: #fff;
     font-size: 12px;
     font-weight: 800;
-    overflow-wrap: anywhere;
-}
-
-.profile-label {
-    color: #777;
-    font-size: 10px;
-    margin-top: 3px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .card-date {
     font-size: 10px;
     color: #777;
-    text-align: right;
     flex-shrink: 0;
 }
 
-/* EMPTY */
-
+/* EMPTY STATE */
 .empty-reviews {
     text-align: center;
-    padding: 75px 20px;
-    background:
-        radial-gradient(ellipse at center,rgba(245,197,24,.08),transparent 65%),
-        #111;
-    border: 1px dashed #444;
-    border-radius: 15px;
+    padding: 48px 20px;
+    background: var(--surface);
+    border: 1px dashed #333;
+    border-radius: 14px;
 }
 
 .empty-reviews i {
-    font-size: 50px;
+    font-size: 36px;
     color: var(--gold);
-    margin-bottom: 20px;
-}
-
-.empty-reviews h3 {
-    font-size: 25px;
-    font-weight: 900;
-}
-
-.empty-reviews p {
-    color: #999;
-    font-size: 13px;
-}
-
-/* BOTTOM BANNER */
-
-.closing-banner {
-    margin-top: 85px;
-    padding: 55px 25px;
-    text-align: center;
-    background:
-        radial-gradient(ellipse at center,rgba(245,197,24,.14),transparent 65%),
-        #121212;
-    border: 1px solid rgba(245,197,24,.2);
-    border-radius: 15px;
-}
-
-.closing-banner h2 {
-    font-size: clamp(25px,4vw,40px);
-    font-weight: 950;
-    text-transform: uppercase;
-}
-
-.closing-banner h2 span {
-    color: var(--gold);
-}
-
-.closing-banner p {
-    color: #999;
-    font-size: 13px;
-    margin: 15px auto 0;
+    margin-bottom: 12px;
 }
 
 /* =====================================
-   RESPONSIVE
+   RESPONSIVE + MOBILE PADDING FIX
 ===================================== */
-
-@media(max-width:991px) {
+@media (max-width: 991px) {
     .hero-rating-card {
-        margin: 35px auto 0;
+        margin: 22px auto 0;
     }
 
-    .review-layout {
+    .review-hub {
         grid-template-columns: 1fr;
-    }
-
-    .work-grid,
-    .video-reviews-grid,
-    .review-wall-grid {
-        grid-template-columns: repeat(2,1fr);
     }
 }
 
-@media(max-width:600px) {
-
+@media (max-width: 768px) {
     body {
-        padding-top: 50px !important;
-    }
-
-    .reviews-page {
-        margin-top: -8px;
+        padding-top: 0 !important;
     }
 
     .cinema-hero {
-        padding: 16px 12px 24px;
+        padding: 72px 14px 26px;
         text-align: center;
     }
 
     .hero-label {
-        margin-bottom: 12px;
+        font-size: 10.5px;
+        letter-spacing: 2.5px;
+        margin-bottom: 8px;
     }
 
     .hero-title {
-        margin-bottom: 14px;
-    }
-
-    .main-content {
-        padding: 24px 14px;
+        font-size: 32px;
+        margin-bottom: 10px;
     }
 
     .hero-description {
-        margin: auto;
+        font-size: 13px;
+        margin: 0 auto 18px;
+        padding: 0 4px;
     }
 
     .hero-actions {
         justify-content: center;
+        gap: 8px;
     }
 
-    .hero-title {
-        letter-spacing: -2px;
+    .hero-btn {
+        padding: 9px 12px;
+        font-size: 10.5px;
     }
 
     .hero-rating-card {
-        max-width: 100%;
-        padding: 28px 15px;
+        max-width: 270px;
+        padding: 18px 16px;
+        margin-top: 20px;
     }
 
     .hero-score {
-        font-size: 75px;
+        font-size: 48px;
     }
 
     .main-content {
-        padding: 45px 14px;
+        padding: 26px 12px 0;
     }
 
-    .insights-panel {
-        grid-template-columns: 1fr;
-        gap: 25px;
-        padding: 24px 18px;
-        margin-bottom: 60px;
+    .section-block {
+        margin-bottom: 42px;
     }
 
-    .section-title {
-        font-size: 26px;
+    .work-card {
+        flex: 0 0 295px;
     }
 
-    .write-panel {
-        padding: 25px 19px;
+    .yt-short-card {
+        flex: 0 0 205px;
     }
 
-    .review-wall-heading {
-        align-items: flex-start;
-        flex-direction: column;
+    .audience-card {
+        flex: 0 0 285px;
+        height: 255px;
+        padding: 16px;
     }
 
-    .review-wall-heading h2 {
-        font-size: 28px;
+    .write-panel,
+    .insights-card,
+    .give-review-spotlight {
+        padding: 18px 16px;
     }
 
-    .work-grid,
-    .video-reviews-grid,
-    .review-wall-grid {
+    .form-row-split {
         grid-template-columns: 1fr;
     }
 
-    .card-feedback {
-        min-height: auto;
+    .rating-scale-10 {
+        gap: 3px;
     }
 
-    .closing-banner {
-        margin-top: 60px;
+    .rating-scale-10 label {
+        padding: 7px 1px;
+        font-size: 11px;
     }
 }
 </style>
 
-
-<div class="reviews-page">
-
-<!-- =====================================
-     HERO
-===================================== -->
-
-<section class="cinema-hero">
-
-    <div class="container">
-
-        <div class="row align-items-center">
-
-            <div class="col-lg-7 hero-content">
-
-                <div class="hero-label">
-                    <i class="fas fa-film me-2"></i>
-                    HOME ENTERTAINMENTS
-                </div>
-
-                <h1 class="hero-title">
-                    EVERY STORY.
-                    <span>EVERY VOICE.</span>
-                    EVERY REVIEW.
-                </h1>
-
-                <p class="hero-description">
-                    Entertainment is nothing without the people
-                    who experience it. Watch our work, explore
-                    YouTube reactions and share your own review.
-                </p>
-
-                <div class="hero-actions">
-
-                    <a href="#youtube-reviews"
-                       class="hero-btn hero-btn-primary">
-                        EXPLORE REVIEWS
-                        <i class="fas fa-arrow-right ms-2"></i>
-                    </a>
-
-                    <a href="#write-review"
-                       class="hero-btn hero-btn-secondary">
-                        WRITE A REVIEW
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <div class="col-lg-5">
-
-                <div class="hero-rating-card">
-
-                    <div class="rating-overline">
-                        AUDIENCE VERDICT
-                    </div>
-
-                    <div class="hero-score">
-                        {{ "%.1f"|format(average_rating|default(0)) }}
-                        <small>/5</small>
-                    </div>
-
-                    <div class="hero-stars">
-                        ★★★★★
-                    </div>
-
-                    <div class="hero-total">
-                        Based on <strong>{{ total_reviews|default(0) }}</strong>
-                        audience reviews
-                    </div>
-
-                    <div class="rating-separator"></div>
-
-                    <div class="hero-card-footer">
-
-                        <div>
-                            <strong>{{ total_reviews|default(0) }}</strong>
-                            <span>TOTAL REVIEWS</span>
-                        </div>
-
-                        <div>
-                            <strong>★</strong>
-                            <span>YOUR VOICE MATTERS</span>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<div class="main-content">
-
-
-<!-- =====================================
-     MY WORK (TRAILER & SONGS)
-===================================== -->
-
-<section class="work-showcase" id="my-work">
-
-    <div class="work-header">
-
-        <div>
-
-            <div class="section-kicker">
-                WATCH BEFORE YOU REVIEW
-            </div>
-
-            <h2 class="section-title">
-                MY <span>WORK</span>
-            </h2>
-
-            <p class="section-description">
-                Catch our official trailer and songs from Home Entertainments.
-            </p>
-
-        </div>
-
-    </div>
-
-    <div class="work-grid">
-
-        <div class="work-card">
-            <div class="work-video-box">
-                <iframe
-                    src="https://www.youtube.com/embed/hD5gQwgFGJA"
-                    title="Official Trailer"
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen
-                ></iframe>
-            </div>
-            <div class="work-card-body">
-                <div>
-                    <span class="work-tag">Trailer</span>
-                    <h3 class="work-title">Official Trailer</h3>
-                    <p class="work-subtitle">Home Entertainments</p>
-                </div>
-                <a href="https://www.youtube.com/watch?v=hD5gQwgFGJA"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="work-link">
-                    WATCH ON YOUTUBE ↗
-                </a>
-            </div>
-        </div>
-
-        <div class="work-card">
-            <div class="work-video-box">
-                <iframe
-                    src="https://www.youtube.com/embed/e9l3cRJWJyk"
-                    title="OH MY FRIEND – C&C Web Series"
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen
-                ></iframe>
-            </div>
-            <div class="work-card-body">
-                <div>
-                    <span class="work-tag">Song · C&C Web Series</span>
-                    <h3 class="work-title">OH MY FRIEND – C&C Web Series</h3>
-                    <p class="work-subtitle">Home Entertainments</p>
-                </div>
-                <a href="https://www.youtube.com/watch?v=e9l3cRJWJyk"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="work-link">
-                    WATCH ON YOUTUBE ↗
-                </a>
-            </div>
-        </div>
-
-        <div class="work-card">
-            <div class="work-video-box">
-                <iframe
-                    src="https://www.youtube.com/embed/UI5KfuKAG8U"
-                    title="MURIDHA MANASUGALU SONG"
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen
-                ></iframe>
-            </div>
-            <div class="work-card-body">
-                <div>
-                    <span class="work-tag">Song</span>
-                    <h3 class="work-title">MURIDHA MANASUGALU SONG</h3>
-                    <p class="work-subtitle">Home Entertainments</p>
-                </div>
-                <a href="https://www.youtube.com/watch?v=UI5KfuKAG8U"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="work-link">
-                    WATCH ON YOUTUBE ↗
-                </a>
-            </div>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =====================================
-     RATING INSIGHTS
-===================================== -->
-
-{% set counts = namespace(one=0,two=0,three=0,four=0,five=0) %}
-
+{% set total = total_reviews|default(0)|int %}
+{% set counts = namespace(
+    one=0, two=0, three=0, four=0, five=0,
+    six=0, seven=0, eight=0, nine=0, ten=0
+) %}
 {% if reviews %}
     {% for review in reviews %}
-        {% if review.rating == 1 %}
-            {% set counts.one = counts.one + 1 %}
-        {% elif review.rating == 2 %}
-            {% set counts.two = counts.two + 1 %}
-        {% elif review.rating == 3 %}
-            {% set counts.three = counts.three + 1 %}
-        {% elif review.rating == 4 %}
-            {% set counts.four = counts.four + 1 %}
-        {% elif review.rating == 5 %}
-            {% set counts.five = counts.five + 1 %}
+        {% set r = review.rating|int %}
+        {% if r == 1 %}{% set counts.one = counts.one + 1 %}
+        {% elif r == 2 %}{% set counts.two = counts.two + 1 %}
+        {% elif r == 3 %}{% set counts.three = counts.three + 1 %}
+        {% elif r == 4 %}{% set counts.four = counts.four + 1 %}
+        {% elif r == 5 %}{% set counts.five = counts.five + 1 %}
+        {% elif r == 6 %}{% set counts.six = counts.six + 1 %}
+        {% elif r == 7 %}{% set counts.seven = counts.seven + 1 %}
+        {% elif r == 8 %}{% set counts.eight = counts.eight + 1 %}
+        {% elif r == 9 %}{% set counts.nine = counts.nine + 1 %}
+        {% elif r >= 10 %}{% set counts.ten = counts.ten + 1 %}
         {% endif %}
     {% endfor %}
 {% endif %}
 
-{% set total = total_reviews|default(0)|int %}
+<div class="reviews-page">
 
-<section class="insights-panel">
-
-    <div class="insights-intro">
-
-        <div class="section-kicker">
-            THE NUMBERS SPEAK
-        </div>
-
-        <h3>Audience Rating Breakdown</h3>
-
-        <p>
-            Every star represents someone's experience.
-            Here's how our audience has rated Home Entertainments.
-        </p>
-
-        <div style="color:var(--gold);font-size:12px;font-weight:800;">
-            <i class="fas fa-star me-1"></i>
-            {{ total }} TOTAL RATINGS
-        </div>
-
-    </div>
-
-
-    <div>
-
-        <div class="rating-bars-title">
-            Rating Distribution
-        </div>
-
-        {% for star, count in [
-            (5,counts.five),
-            (4,counts.four),
-            (3,counts.three),
-            (2,counts.two),
-            (1,counts.one)
-        ] %}
-
-            {% set percentage = (count / total * 100) if total > 0 else 0 %}
-
-            <div class="rating-bar-row">
-
-                <span>{{ star }} ★</span>
-
-                <div class="rating-bar">
-
-                    <div class="rating-bar-fill"
-                         style="width:{{ percentage }}%">
+    <!-- =====================================
+         HERO
+    ===================================== -->
+    <section class="cinema-hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <div class="hero-label">
+                        <i class="fas fa-film me-1"></i>HOME ENTERTAINMENTS
                     </div>
-
+                    <h1 class="hero-title">
+                        WATCH OUR WORK.
+                        <span>SHARE YOUR VERDICT.</span>
+                    </h1>
+                    <p class="hero-description">
+                        Watch our originals, explore video reactions, read written reviews, or rate us on a 1 to 10 scale.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#write-review" class="hero-btn hero-btn-primary">
+                            <i class="fas fa-star"></i> GIVE A REVIEW
+                        </a>
+                        <a href="#our-work" class="hero-btn hero-btn-secondary">
+                            <i class="fas fa-play"></i> WATCH ORIGINALS
+                        </a>
+                        <a href="#youtube-reviews" class="hero-btn hero-btn-secondary">
+                            <i class="fab fa-youtube"></i> VIDEO REVIEWS
+                        </a>
+                        <a href="#audience-reviews" class="hero-btn hero-btn-secondary">
+                            <i class="fas fa-comment-dots"></i> TEXT REVIEWS
+                        </a>
+                    </div>
                 </div>
 
-                <span>{{ count }}</span>
-
-            </div>
-
-        {% endfor %}
-
-    </div>
-
-</section>
-
-
-<!-- =====================================
-     WRITE REVIEW + COMMUNITY
-===================================== -->
-
-<section class="review-layout">
-
-    <!-- FORM -->
-
-    <div class="write-panel" id="write-review">
-
-        <div class="section-kicker">
-            YOUR MOMENT. YOUR WORDS.
-        </div>
-
-        <h3>
-            BE PART OF<br>
-            <span>THE STORY.</span>
-        </h3>
-
-        <p>
-            Watched our trailer, songs or shows from Home Entertainments?
-            Tell us what you loved, what inspired you
-            and what we can do better.
-        </p>
-
-
-        <form method="POST"
-              action="{{ url_for('reviews') }}"
-              class="review-form">
-
-            <div class="mb-4">
-
-                <label for="name">YOUR NAME</label>
-
-                <input type="text"
-                       class="form-control"
-                       id="name"
-                       name="name"
-                       placeholder="How should we call you?"
-                       maxlength="100"
-                       required>
-
-            </div>
-
-
-            <div class="mb-4">
-
-                <label for="email">EMAIL ADDRESS</label>
-
-                <input type="email"
-                       class="form-control"
-                       id="email"
-                       name="email"
-                       placeholder="Enter your email"
-                       maxlength="254"
-                       required>
-
-            </div>
-
-
-            <div class="mb-4">
-
-                <label>GIVE US YOUR RATING</label>
-
-                <div class="rating-select">
-
-                    {% for star in range(5,0,-1) %}
-
-                        <input type="radio"
-                               name="rating"
-                               id="star{{ star }}"
-                               value="{{ star }}"
-                               required>
-
-                        <label for="star{{ star }}">★</label>
-
-                    {% endfor %}
-
-                </div>
-
-            </div>
-
-
-            <div class="mb-4">
-
-                <label for="feedback">YOUR EXPERIENCE</label>
-
-                <textarea class="form-control"
-                          id="feedback"
-                          name="feedback"
-                          placeholder="Share your thoughts with us..."
-                          maxlength="2000"
-                          required></textarea>
-
-            </div>
-
-
-            <button type="submit" class="submit-review">
-
-                <i class="fas fa-paper-plane me-2"></i>
-                PUBLISH MY REVIEW
-
-            </button>
-
-            <div class="form-note">
-                Thank you for being a part of our journey.
-            </div>
-
-        </form>
-
-    </div>
-
-
-    <!-- COMMUNITY SIDE -->
-
-    <div class="community-panel">
-
-        <div class="community-heading">
-
-            <div class="section-kicker">
-                BUILT ON CONNECTIONS
-            </div>
-
-            <h3>
-                MORE THAN<br>
-                <span>ENTERTAINMENT.</span>
-            </h3>
-
-            <p>
-                Every review inspires another story.
-            </p>
-
-        </div>
-
-
-        <div class="community-feature">
-
-            <div class="feature-symbol">
-                <i class="fas fa-quote-left"></i>
-            </div>
-
-            <h4>
-                "Stories become special when they connect with people."
-            </h4>
-
-            <p>
-                From friendships and emotions to unforgettable
-                moments, our goal is to create entertainment
-                that stays with you long after the screen fades.
-            </p>
-
-            <div class="feature-bottom">
-                HOME ENTERTAINMENTS
-            </div>
-
-        </div>
-
-
-        <div class="community-stat">
-
-            <i class="fas fa-users"></i>
-
-            <div>
-                <strong>{{ total }}</strong>
-                <span>PEOPLE SHARED THEIR EXPERIENCE</span>
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =====================================
-     YOUTUBE VIDEO REVIEWS
-===================================== -->
-
-<section class="video-reviews-section" id="youtube-reviews">
-
-    <div class="review-wall-heading">
-
-        <div>
-
-            <div class="section-kicker">
-                YOUTUBE SHORTS REACTIONS
-            </div>
-
-            <h2>
-                VIDEO <span>REVIEWS</span>
-            </h2>
-
-            <p class="section-description">
-                Audience reactions and video reviews shared on YouTube.
-            </p>
-
-        </div>
-
-        <div class="total-badge">
-
-            <i class="fab fa-youtube me-2"></i>
-            9 VIDEO REVIEWS
-
-        </div>
-
-    </div>
-
-    <div class="video-reviews-grid">
-
-        {% set yt_reviews = [
-            "eMXcOpk7r-4",
-            "nzFZLFQZeu4",
-            "1u-YChufJf0",
-            "pICuxRBSoHA",
-            "AT0KvUG4Yng",
-            "RYjo7cWGFmY",
-            "yp5hYyv2nXo",
-            "JEQRPqoCC_M",
-            "Y7yy8n1qubE"
-        ] %}
-
-        {% for vid in yt_reviews %}
-
-            <div class="yt-review-card">
-                <div class="yt-short-frame">
-                    <iframe
-                        src="https://www.youtube.com/embed/{{ vid }}"
-                        title="YouTube Review {{ loop.index }}"
-                        loading="lazy"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen
-                    ></iframe>
-                </div>
-                <div class="yt-review-footer">
-                    <span class="yt-review-label">YOUTUBE SHORT #{{ loop.index }}</span>
-                    <a href="https://www.youtube.com/shorts/{{ vid }}"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="yt-review-link">
-                        Open Short ↗
-                    </a>
-                </div>
-            </div>
-
-        {% endfor %}
-
-    </div>
-
-</section>
-
-
-<!-- =====================================
-     AUDIENCE REVIEW WALL
-===================================== -->
-
-<section class="review-wall" id="audience-reviews">
-
-    <div class="review-wall-heading">
-
-        <div>
-
-            <div class="section-kicker">
-                STRAIGHT FROM THE AUDIENCE
-            </div>
-
-            <h2>
-                THE <span>REVIEW</span> WALL
-            </h2>
-
-            <p class="section-description">
-                Real opinions. Honest experiences. Shared stories.
-            </p>
-
-        </div>
-
-        <div class="total-badge">
-
-            <i class="fas fa-comments me-2"></i>
-            {{ total }} REVIEWS
-
-        </div>
-
-    </div>
-
-
-    {% if reviews %}
-
-        <div class="review-wall-grid">
-
-            {% for review in reviews %}
-
-                <article class="audience-card">
-
-                    <div class="card-top">
-
-                        <div class="card-stars">
-
-                            {% for i in range(1,6) %}
-
-                                {% if i <= review.rating %}
-                                    ★
-                                {% else %}
-                                    <span style="color:#444">★</span>
-                                {% endif %}
-
-                            {% endfor %}
-
+                <div class="col-lg-5">
+                    <div class="hero-rating-card">
+                        <div class="rating-overline">AUDIENCE VERDICT</div>
+                        <div class="hero-score">
+                            {{ "%.1f"|format(average_rating|default(0)) }}<small>/10</small>
                         </div>
-
-                        <div class="card-score">
-                            {{ review.rating }}/5
+                        <div class="hero-stars">★ 1 – 10 RATING SCALE</div>
+                        <div class="hero-total">
+                            Rated across <strong>{{ total }}</strong> audience reviews
                         </div>
-
                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <div class="main-content">
 
-                    <div class="card-quote">“</div>
+        <!-- =====================================
+             1. OUR WORK (HORIZONTAL SCROLL)
+        ===================================== -->
+        <section class="section-block" id="our-work">
+            <div class="section-header">
+                <div>
+                    <div class="section-kicker">FEATURED PRODUCTIONS</div>
+                    <h2 class="section-title">WATCH <span>ORIGINALS</span></h2>
+                    <p class="section-description">Scroll horizontally to watch our official trailer and songs.</p>
+                </div>
 
-                    <h3 class="card-review-title">
-                        Audience Experience
-                    </h3>
+                <div class="carousel-controls">
+                    <button type="button" class="scroll-btn" data-target="workTrack" data-dir="-1" aria-label="Scroll Work Left">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button type="button" class="scroll-btn" data-target="workTrack" data-dir="1" aria-label="Scroll Work Right">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
 
-                    <div class="card-feedback">
-                        {{ review.feedback }}
+            <div class="h-scroll-track" id="workTrack">
+                <div class="work-card">
+                    <div class="work-video-box">
+                        <iframe src="https://www.youtube.com/embed/hD5gQwgFGJA" title="Official Trailer" loading="lazy" allowfullscreen></iframe>
                     </div>
+                    <div class="work-card-body">
+                        <div>
+                            <span class="work-tag">Official Trailer</span>
+                            <h3 class="work-title">C&C – Chiru & Charu</h3>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=hD5gQwgFGJA" target="_blank" rel="noopener noreferrer" class="work-link">YouTube ↗</a>
+                    </div>
+                </div>
 
+                <div class="work-card">
+                    <div class="work-video-box">
+                        <iframe src="https://www.youtube.com/embed/e9l3cRJWJyk" title="OH MY FRIEND – C&C Web Series" loading="lazy" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-card-body">
+                        <div>
+                            <span class="work-tag">Original Song</span>
+                            <h3 class="work-title">OH MY FRIEND – C&C</h3>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=e9l3cRJWJyk" target="_blank" rel="noopener noreferrer" class="work-link">YouTube ↗</a>
+                    </div>
+                </div>
 
-                    <div class="card-footer">
+                <div class="work-card">
+                    <div class="work-video-box">
+                        <iframe src="https://www.youtube.com/embed/UI5KfuKAG8U" title="MURIDHA MANASUGALU SONG" loading="lazy" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-card-body">
+                        <div>
+                            <span class="work-tag">Original Song</span>
+                            <h3 class="work-title">MURIDHA MANASUGALU</h3>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=UI5KfuKAG8U" target="_blank" rel="noopener noreferrer" class="work-link">YouTube ↗</a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-                        <div class="profile-info">
+        <!-- =====================================
+             2. HORIZONTAL YOUTUBE SHORTS CAROUSEL
+        ===================================== -->
+        <section class="section-block" id="youtube-reviews">
+            <div class="section-header">
+                <div>
+                    <div class="section-kicker">PUBLIC REACTIONS</div>
+                    <h2 class="section-title">VIDEO <span>REVIEWS</span></h2>
+                    <p class="section-description">Swipe or scroll horizontally to watch audience feedback videos.</p>
+                </div>
 
-                            <div class="profile-avatar">
-                                {{ review.name[0]|upper }}
-                            </div>
+                <div class="carousel-controls">
+                    <button type="button" class="scroll-btn" data-target="shortsTrack" data-dir="-1" aria-label="Scroll Shorts Left">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button type="button" class="scroll-btn" data-target="shortsTrack" data-dir="1" aria-label="Scroll Shorts Right">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
 
+            {% set yt_reviews = [
+                "eMXcOpk7r-4", "nzFZLFQZeu4", "1u-YChufJf0",
+                "pICuxRBSoHA", "AT0KvUG4Yng", "RYjo7cWGFmY",
+                "yp5hYyv2nXo", "JEQRPqoCC_M", "Y7yy8n1qubE"
+            ] %}
+
+            <div class="h-scroll-track" id="shortsTrack">
+                {% for vid in yt_reviews %}
+                <div class="yt-short-card">
+                    <div class="yt-short-frame">
+                        <iframe src="https://www.youtube.com/embed/{{ vid }}" title="Audience Video Review {{ loop.index }}" loading="lazy" allowfullscreen></iframe>
+                    </div>
+                    <div class="yt-short-meta">
+                        <span class="yt-short-tag"><i class="fab fa-youtube me-1"></i>VIDEO #{{ loop.index }}</span>
+                        <a href="https://www.youtube.com/shorts/{{ vid }}" target="_blank" rel="noopener noreferrer" class="yt-short-ext">Open ↗</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- =====================================
+             3. HIGHLIGHTED GIVE REVIEW + INSIGHTS
+        ===================================== -->
+        <section class="section-block" id="write-review">
+            <div class="give-review-spotlight">
+                <div>
+                    <span class="spotlight-badge"><i class="fas fa-bolt me-1"></i>YOUR TURN</span>
+                    <h3>Enjoyed What You Watched? Give Your Review!</h3>
+                    <p>Rate us out of 10 and share your honest feedback to help shape upcoming stories.</p>
+                </div>
+                <a href="#review-form-box" class="hero-btn hero-btn-primary">
+                    <i class="fas fa-pen-fancy"></i> GIVE REVIEW NOW
+                </a>
+            </div>
+
+            <div class="review-hub">
+                <div class="write-panel" id="review-form-box">
+                    <div class="section-kicker">WE VALUE YOUR FEEDBACK</div>
+                    <h3>GIVE A <span>REVIEW</span></h3>
+                    <p>Pick a score from 1 to 10 and tell us what you loved about our trailer, songs, or shows.</p>
+
+                    <form method="POST" action="{{ url_for('reviews') }}" class="review-form">
+                        <div class="form-row-split">
                             <div>
-
-                                <div class="profile-name">
-                                    {{ review.name }}
-                                </div>
-
-                                <div class="profile-label">
-                                    AUDIENCE MEMBER
-                                </div>
-
+                                <label for="name">YOUR NAME</label>
+                                <input type="text" class="form-control" id="name" name="name" placeholder="Enter your name" maxlength="100" required>
                             </div>
-
+                            <div>
+                                <label for="email">EMAIL ADDRESS</label>
+                                <input type="email" class="form-control" id="email" name="email" placeholder="you@example.com" maxlength="254" required>
+                            </div>
                         </div>
 
-                        <div class="card-date">
-                            {{ review.created_at }}
+                        <div class="rating-bar-picker">
+                            <div class="rating-picker-header">
+                                <span>RATING (1 – 10)</span>
+                                <span class="rating-selected-readout" id="selectedRatingLabel">Select score</span>
+                            </div>
+                            <div class="rating-scale-10">
+                                {% for score in range(1, 11) %}
+                                    <input type="radio" name="rating" id="score{{ score }}" value="{{ score }}" required>
+                                    <label for="score{{ score }}" title="{{ score }} out of 10">{{ score }}</label>
+                                {% endfor %}
+                            </div>
                         </div>
 
+                        <div>
+                            <label for="feedback">YOUR REVIEW</label>
+                            <textarea class="form-control" id="feedback" name="feedback" placeholder="Share your thoughts with us..." maxlength="2000" required></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-review">
+                            <i class="fas fa-paper-plane me-2"></i>SUBMIT MY REVIEW
+                        </button>
+                    </form>
+                </div>
+
+                <div class="insights-card">
+                    <div>
+                        <div class="section-kicker">THE NUMBERS SPEAK</div>
+                        <h4>Rating Breakdown (1–10)</h4>
+                        <p>Based on <strong>{{ total }}</strong> audience submissions.</p>
+
+                        {% for score, count in [
+                            (10, counts.ten),
+                            (9, counts.nine),
+                            (8, counts.eight),
+                            (7, counts.seven),
+                            (6, counts.six),
+                            (5, counts.five),
+                            (4, counts.four),
+                            (3, counts.three),
+                            (2, counts.two),
+                            (1, counts.one)
+                        ] %}
+                            {% set percentage = (count / total * 100) if total > 0 else 0 %}
+                            <div class="rating-bar-row">
+                                <span>{{ score }}/10</span>
+                                <div class="rating-bar">
+                                    <div class="rating-bar-fill" style="width: {{ percentage }}%"></div>
+                                </div>
+                                <span>{{ count }}</span>
+                            </div>
+                        {% endfor %}
                     </div>
 
-                </article>
+                    <div class="insights-quote">
+                        "Stories become unforgettable when they connect with people. Thank you for being part of our journey."
+                        <strong>— HOME ENTERTAINMENTS</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-            {% endfor %}
+        <!-- =====================================
+             4. HORIZONTAL TEXT REVIEWS WALL
+        ===================================== -->
+        <section id="audience-reviews">
+            <div class="section-header">
+                <div>
+                    <div class="section-kicker">WRITTEN FEEDBACK</div>
+                    <h2 class="section-title">TEXT <span>REVIEWS</span> ({{ total }})</h2>
+                </div>
 
-        </div>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    {% if reviews %}
+                    <div class="filter-pills" id="reviewFilters">
+                        <button type="button" class="filter-pill active" data-filter="all">All</button>
+                        <button type="button" class="filter-pill" data-filter="9-10">9–10</button>
+                        <button type="button" class="filter-pill" data-filter="7-8">7–8</button>
+                        <button type="button" class="filter-pill" data-filter="1-6">1–6</button>
+                    </div>
+                    <div class="carousel-controls">
+                        <button type="button" class="scroll-btn" data-target="reviewWallTrack" data-dir="-1" aria-label="Scroll Reviews Left">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button type="button" class="scroll-btn" data-target="reviewWallTrack" data-dir="1" aria-label="Scroll Reviews Right">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
 
-    {% else %}
+            {% if reviews %}
+                <div class="h-scroll-track" id="reviewWallTrack">
+                    {% for review in reviews %}
+                        {% set r_val = review.rating|int %}
+                        <article class="audience-card" data-rating="{{ r_val }}">
+                            <div class="card-body-wrap">
+                                <div class="card-top">
+                                    <div class="card-stars">★ {{ r_val }} / 10</div>
+                                    <span class="card-score">{{ r_val }}/10</span>
+                                </div>
+                                <div class="card-feedback">{{ review.feedback }}</div>
+                                <button type="button" class="see-more-btn d-none">See more ...</button>
+                            </div>
 
-        <div class="empty-reviews">
+                            <div class="card-footer">
+                                <div class="profile-info">
+                                    <div class="profile-avatar">{{ review.name[0]|upper }}</div>
+                                    <div class="profile-name">{{ review.name }}</div>
+                                </div>
+                                <div class="card-date">{{ review.created_at }}</div>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-reviews">
+                    <i class="fas fa-film"></i>
+                    <h4>BE THE FIRST TO GIVE A REVIEW</h4>
+                    <p class="text-muted mb-3">Watch our trailer above and share the very first audience verdict.</p>
+                    <a href="#write-review" class="hero-btn hero-btn-primary">GIVE A REVIEW</a>
+                </div>
+            {% endif %}
+        </section>
 
-            <i class="fas fa-film"></i>
-
-            <h3>THE FIRST REVIEW IS YOURS.</h3>
-
-            <p>
-                Every great story starts somewhere.
-                Be the first to share your experience.
-            </p>
-
-            <a href="#write-review"
-               class="hero-btn hero-btn-primary d-inline-block mt-3">
-
-                WRITE YOUR REVIEW
-
-            </a>
-
-        </div>
-
-    {% endif %}
-
-</section>
-
-
-<!-- =====================================
-     CLOSING BANNER
-===================================== -->
-
-<section class="closing-banner">
-
-    <div class="section-kicker">
-        THE STORY DOESN'T END HERE
     </div>
-
-    <h2>
-        WATCH. EXPERIENCE. <span>SHARE.</span>
-    </h2>
-
-    <p>
-        Thank you for making Home Entertainments a part of your story.
-    </p>
-
-</section>
-
-
 </div>
 
-</div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    // Reusable horizontal scroll buttons for Originals, Shorts, and Text Reviews
+    document.querySelectorAll(".scroll-btn[data-target]").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const track = document.getElementById(btn.getAttribute("data-target"));
+            const dir = parseInt(btn.getAttribute("data-dir"), 10) || 1;
+            if (track) {
+                track.scrollBy({ left: dir * 360, behavior: "smooth" });
+            }
+        });
+    });
+
+    // Live readout for selected 1-10 rating
+    const readout = document.getElementById("selectedRatingLabel");
+    document.querySelectorAll('.rating-scale-10 input[name="rating"]').forEach(radio => {
+        radio.addEventListener("change", () => {
+            if (readout) {
+                readout.textContent = `${radio.value} / 10`;
+            }
+        });
+    });
+
+    // Show "See more ..." only on cards whose text actually overflows 4 lines
+    document.querySelectorAll("#reviewWallTrack .audience-card").forEach(card => {
+        const feedbackEl = card.querySelector(".card-feedback");
+        const toggleBtn = card.querySelector(".see-more-btn");
+        if (feedbackEl && toggleBtn && feedbackEl.scrollHeight > feedbackEl.clientHeight + 2) {
+            toggleBtn.classList.remove("d-none");
+            toggleBtn.addEventListener("click", () => {
+                const isExpanded = card.classList.toggle("expanded");
+                toggleBtn.textContent = isExpanded ? "See less" : "See more ...";
+            });
+        }
+    });
+
+    // Review Wall 1-10 Range Filter
+    const filterButtons = document.querySelectorAll("#reviewFilters .filter-pill");
+    const reviewCards = document.querySelectorAll("#reviewWallTrack .audience-card");
+
+    filterButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+            filterButtons.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+
+            const filter = btn.getAttribute("data-filter");
+            reviewCards.forEach(card => {
+                const rating = parseInt(card.getAttribute("data-rating"), 10) || 0;
+                if (filter === "all") {
+                    card.style.display = "flex";
+                } else if (filter === "9-10") {
+                    card.style.display = rating >= 9 ? "flex" : "none";
+                } else if (filter === "7-8") {
+                    card.style.display = (rating >= 7 && rating <= 8) ? "flex" : "none";
+                } else if (filter === "1-6") {
+                    card.style.display = rating <= 6 ? "flex" : "none";
+                }
+            });
+        });
+    });
+});
+</script>
 
 {% endblock %}
