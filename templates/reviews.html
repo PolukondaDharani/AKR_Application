@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}Audience Verdict | Home Entertainments{% endblock %}
@@ -234,6 +233,108 @@ body {
 .section-description {
     color: #888;
     font-size: 13px;
+}
+
+/* =====================================
+   MY WORK SHOWCASE (TRAILER & SONGS)
+===================================== */
+
+.work-showcase {
+    margin-bottom: 85px;
+}
+
+.work-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 15px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+
+.work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.work-card {
+    background: linear-gradient(145deg, #171717, #0c0c0c);
+    border: 1px solid #292929;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: .3s;
+}
+
+.work-card:hover {
+    border-color: rgba(245,197,24,.55);
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(0,0,0,.35);
+}
+
+.work-video-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #050505;
+}
+
+.work-video-box iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.work-card-body {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+}
+
+.work-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(245,197,24,.1);
+    border: 1px solid rgba(245,197,24,.25);
+    padding: 4px 9px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+.work-title {
+    font-size: 16px;
+    font-weight: 850;
+    color: #fff;
+    margin: 0 0 8px;
+    line-height: 1.35;
+}
+
+.work-subtitle {
+    color: #999;
+    font-size: 12px;
+    margin: 0 0 14px;
+}
+
+.work-link {
+    text-decoration: none;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+.work-link:hover {
+    color: #fff;
 }
 
 /* =====================================
@@ -531,8 +632,80 @@ body {
 }
 
 /* =====================================
-   AUDIENCE REVIEW WALL
+   YOUTUBE VIDEO REVIEWS + AUDIENCE WALL
 ===================================== */
+
+.video-reviews-section {
+    margin-bottom: 85px;
+}
+
+.video-reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.yt-review-card {
+    background: linear-gradient(145deg, #191919, #0d0d0d);
+    border: 1px solid #292929;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: .3s;
+}
+
+.yt-review-card:hover {
+    border-color: rgba(245,197,24,.55);
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(0,0,0,.3);
+}
+
+.yt-short-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #050505;
+}
+
+.yt-short-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.yt-review-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+}
+
+.yt-review-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: .5px;
+}
+
+.yt-review-link {
+    text-decoration: none;
+    color: #ddd;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.yt-review-link:hover {
+    color: var(--gold);
+}
 
 .review-wall {
     margin-top: 10px;
@@ -752,6 +925,8 @@ body {
         grid-template-columns: 1fr;
     }
 
+    .work-grid,
+    .video-reviews-grid,
     .review-wall-grid {
         grid-template-columns: repeat(2,1fr);
     }
@@ -759,9 +934,29 @@ body {
 
 @media(max-width:600px) {
 
+    body {
+        padding-top: 50px !important;
+    }
+
+    .reviews-page {
+        margin-top: -8px;
+    }
+
     .cinema-hero {
-        padding: 55px 10px;
+        padding: 16px 12px 24px;
         text-align: center;
+    }
+
+    .hero-label {
+        margin-bottom: 12px;
+    }
+
+    .hero-title {
+        margin-bottom: 14px;
+    }
+
+    .main-content {
+        padding: 24px 14px;
     }
 
     .hero-description {
@@ -813,6 +1008,8 @@ body {
         font-size: 28px;
     }
 
+    .work-grid,
+    .video-reviews-grid,
     .review-wall-grid {
         grid-template-columns: 1fr;
     }
@@ -855,14 +1052,13 @@ body {
 
                 <p class="hero-description">
                     Entertainment is nothing without the people
-                    who experience it. Discover what our audience
-                    thinks, share your experience and become
-                    part of our storytelling journey.
+                    who experience it. Watch our work, explore
+                    YouTube reactions and share your own review.
                 </p>
 
                 <div class="hero-actions">
 
-                    <a href="#audience-reviews"
+                    <a href="#youtube-reviews"
                        class="hero-btn hero-btn-primary">
                         EXPLORE REVIEWS
                         <i class="fas fa-arrow-right ms-2"></i>
@@ -928,6 +1124,114 @@ body {
 
 
 <div class="main-content">
+
+
+<!-- =====================================
+     MY WORK (TRAILER & SONGS)
+===================================== -->
+
+<section class="work-showcase" id="my-work">
+
+    <div class="work-header">
+
+        <div>
+
+            <div class="section-kicker">
+                WATCH BEFORE YOU REVIEW
+            </div>
+
+            <h2 class="section-title">
+                MY <span>WORK</span>
+            </h2>
+
+            <p class="section-description">
+                Catch our official trailer and songs from Home Entertainments.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="work-grid">
+
+        <div class="work-card">
+            <div class="work-video-box">
+                <iframe
+                    src="https://www.youtube.com/embed/hD5gQwgFGJA"
+                    title="Official Trailer"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen
+                ></iframe>
+            </div>
+            <div class="work-card-body">
+                <div>
+                    <span class="work-tag">Trailer</span>
+                    <h3 class="work-title">Official Trailer</h3>
+                    <p class="work-subtitle">Home Entertainments</p>
+                </div>
+                <a href="https://www.youtube.com/watch?v=hD5gQwgFGJA"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="work-link">
+                    WATCH ON YOUTUBE ↗
+                </a>
+            </div>
+        </div>
+
+        <div class="work-card">
+            <div class="work-video-box">
+                <iframe
+                    src="https://www.youtube.com/embed/e9l3cRJWJyk"
+                    title="OH MY FRIEND – C&C Web Series"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen
+                ></iframe>
+            </div>
+            <div class="work-card-body">
+                <div>
+                    <span class="work-tag">Song · C&C Web Series</span>
+                    <h3 class="work-title">OH MY FRIEND – C&C Web Series</h3>
+                    <p class="work-subtitle">Home Entertainments</p>
+                </div>
+                <a href="https://www.youtube.com/watch?v=e9l3cRJWJyk"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="work-link">
+                    WATCH ON YOUTUBE ↗
+                </a>
+            </div>
+        </div>
+
+        <div class="work-card">
+            <div class="work-video-box">
+                <iframe
+                    src="https://www.youtube.com/embed/UI5KfuKAG8U"
+                    title="MURIDHA MANASUGALU SONG"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen
+                ></iframe>
+            </div>
+            <div class="work-card-body">
+                <div>
+                    <span class="work-tag">Song</span>
+                    <h3 class="work-title">MURIDHA MANASUGALU SONG</h3>
+                    <p class="work-subtitle">Home Entertainments</p>
+                </div>
+                <a href="https://www.youtube.com/watch?v=UI5KfuKAG8U"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="work-link">
+                    WATCH ON YOUTUBE ↗
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
 
 
 <!-- =====================================
@@ -1036,7 +1340,7 @@ body {
         </h3>
 
         <p>
-            Watched something from Home Entertainments?
+            Watched our trailer, songs or shows from Home Entertainments?
             Tell us what you loved, what inspired you
             and what we can do better.
         </p>
@@ -1082,7 +1386,7 @@ body {
 
                 <div class="rating-select">
 
-                    {% for star in range(10,0,-1) %}
+                    {% for star in range(5,0,-1) %}
 
                         <input type="radio"
                                name="rating"
@@ -1184,6 +1488,83 @@ body {
             </div>
 
         </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     YOUTUBE VIDEO REVIEWS
+===================================== -->
+
+<section class="video-reviews-section" id="youtube-reviews">
+
+    <div class="review-wall-heading">
+
+        <div>
+
+            <div class="section-kicker">
+                YOUTUBE SHORTS REACTIONS
+            </div>
+
+            <h2>
+                VIDEO <span>REVIEWS</span>
+            </h2>
+
+            <p class="section-description">
+                Audience reactions and video reviews shared on YouTube.
+            </p>
+
+        </div>
+
+        <div class="total-badge">
+
+            <i class="fab fa-youtube me-2"></i>
+            9 VIDEO REVIEWS
+
+        </div>
+
+    </div>
+
+    <div class="video-reviews-grid">
+
+        {% set yt_reviews = [
+            "eMXcOpk7r-4",
+            "nzFZLFQZeu4",
+            "1u-YChufJf0",
+            "pICuxRBSoHA",
+            "AT0KvUG4Yng",
+            "RYjo7cWGFmY",
+            "yp5hYyv2nXo",
+            "JEQRPqoCC_M",
+            "Y7yy8n1qubE"
+        ] %}
+
+        {% for vid in yt_reviews %}
+
+            <div class="yt-review-card">
+                <div class="yt-short-frame">
+                    <iframe
+                        src="https://www.youtube.com/embed/{{ vid }}"
+                        title="YouTube Review {{ loop.index }}"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen
+                    ></iframe>
+                </div>
+                <div class="yt-review-footer">
+                    <span class="yt-review-label">YOUTUBE SHORT #{{ loop.index }}</span>
+                    <a href="https://www.youtube.com/shorts/{{ vid }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="yt-review-link">
+                        Open Short ↗
+                    </a>
+                </div>
+            </div>
+
+        {% endfor %}
 
     </div>
 
