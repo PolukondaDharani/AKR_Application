@@ -3,24 +3,97 @@
 {% block content %}
 
 <style>
-/* =========================================
-   GLOBAL RESET
-   ========================================= */
 
-html, body {
+/* =========================================================
+   GLOBAL PAGE RESET
+   ========================================================= */
+
+html,
+body {
     margin: 0;
     padding: 0 !important;
     overflow-x: hidden;
-    background: #000;
+    background-color: #000;
 }
 
 * {
     box-sizing: border-box;
 }
 
-/* =========================================
+.poster-video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 16; /* Matches vertical/shorts video format */
+    background: #000;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.poster-video img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Play button overlay */
+.youtube-play-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.2);
+    transition: background 0.2s ease;
+}
+
+.poster-video-link:hover .youtube-play-overlay {
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.youtube-play-icon {
+    width: 68px;
+    height: 48px;
+    background-color: #ff0000 !important;
+    border-radius: 12px;
+    color: #ffffff !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    padding-left: 2px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.poster-video-link:hover .youtube-play-icon {
+    background-color: #cc0000 !important;
+    transform: scale(1.1);
+}
+
+/* Instagram style play button overlay */
+.instagram-play-icon {
+    width: 58px;
+    height: 58px;
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+    border-radius: 50%;
+    color: #ffffff !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    padding-left: 3px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s ease;
+}
+
+.poster-video-link:hover .instagram-play-icon {
+    transform: scale(1.1);
+}
+
+
+/* =========================================================
    HERO CAROUSEL
-   ========================================= */
+   ========================================================= */
 
 #homeCarousel {
     position: relative;
@@ -49,19 +122,22 @@ html, body {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
+    object-position: center center;
     z-index: 1;
 }
 
 .video-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        to bottom,
-        rgba(0,0,0,.30) 0%,
-        rgba(0,0,0,.20) 35%,
-        rgba(0,0,0,.55) 100%
-    );
+    width: 100%;
+    height: 100%;
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.30) 0%,
+            rgba(0, 0, 0, 0.20) 35%,
+            rgba(0, 0, 0, 0.55) 100%
+        );
     z-index: 2;
     pointer-events: none;
 }
@@ -73,12 +149,13 @@ html, body {
     right: clamp(1.25rem, 7vw, 7rem);
     bottom: clamp(3rem, 10vh, 7rem);
     max-width: 650px;
+    padding: 0;
     text-align: left;
 }
 
 .custom-caption h1,
 .custom-caption p {
-    text-shadow: 2px 4px 20px rgba(0,0,0,.9);
+    text-shadow: 2px 4px 20px rgba(0, 0, 0, 0.9);
 }
 
 .custom-caption h1 {
@@ -88,19 +165,21 @@ html, body {
 }
 
 .custom-caption p {
-    font-size: clamp(.95rem, 1.8vw, 1.25rem);
+    font-size: clamp(0.95rem, 1.8vw, 1.25rem);
     line-height: 1.6;
 }
 
 .watch-now-btn {
     background: #ffc107;
     border: none;
-    padding: .8rem 2rem;
+    padding: clamp(0.6rem, 1.2vw, 0.8rem) clamp(1.5rem, 3vw, 2.2rem);
     border-radius: 50px;
     font-weight: 700;
+    font-size: clamp(0.75rem, 1.2vw, 1rem);
     color: #000;
+    text-transform: uppercase;
     cursor: pointer;
-    transition: .3s;
+    transition: transform 0.3s ease, background 0.3s ease;
 }
 
 .watch-now-btn:hover {
@@ -108,50 +187,88 @@ html, body {
     transform: scale(1.05);
 }
 
-/* =========================================
+#homeCarousel .carousel-indicators {
+    z-index: 5;
+    bottom: 15px;
+}
+
+#homeCarousel .carousel-indicators button {
+    width: 45px;
+    height: 3px;
+    margin: 0 5px;
+}
+
+
+/* =========================================================
    VISION & MISSION
-   ========================================= */
+   ========================================================= */
 
 .vision-mission-section {
-    padding: clamp(2rem, 5vw, 4rem) 0;
+    padding-block: clamp(2rem, 5vw, 4rem);
     background: #000;
 }
 
 .vision-mission-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0,1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(1rem, 3vw, 2rem);
 }
 
 .info-card {
     position: relative;
-    min-height: 190px;
-    background: linear-gradient(135deg,#151515,#080808);
-    border: 1px solid rgba(255,193,7,.18);
-    border-radius: 16px;
+    min-height: clamp(170px, 20vw, 220px);
+    background: linear-gradient(135deg, #151515, #080808);
+    border: 1px solid rgba(255, 193, 7, 0.18);
+    border-radius: clamp(12px, 2vw, 18px);
     overflow: hidden;
-    transition: .3s;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.info-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: #ffc107;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.35s ease;
 }
 
 .info-card:hover {
     transform: translateY(-5px);
-    border-color: rgba(255,193,7,.5);
-    box-shadow: 0 15px 40px rgba(0,0,0,.45);
+    border-color: rgba(255, 193, 7, 0.5);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+}
+
+.info-card:hover::before {
+    transform: scaleY(1);
 }
 
 .info-card-content {
     height: 100%;
-    padding: clamp(1.25rem,3vw,2rem);
+    padding: clamp(1.25rem, 3vw, 2rem);
     display: flex;
     flex-direction: column;
     justify-content: center;
+}
+
+.info-card-number {
+    color: #ffc107;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+    opacity: 0.8;
 }
 
 .info-card h3 {
     margin: 0;
     color: #ffc107;
     font-weight: 800;
-    font-size: clamp(1.1rem,2vw,1.5rem);
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
     letter-spacing: 1px;
 }
 
@@ -159,81 +276,91 @@ html, body {
     width: 35px;
     height: 2px;
     background: #ffc107;
-    margin: .8rem 0;
+    margin: 0.7rem 0 0.9rem;
 }
 
 .info-card p {
     margin: 0;
-    color: rgba(255,255,255,.75);
+    color: rgba(255, 255, 255, 0.7);
     line-height: 1.6;
-    font-size: .95rem;
+    font-size: clamp(0.8rem, 1.3vw, 0.95rem);
+    max-width: 550px;
 }
 
-/* =========================================
+
+/* =========================================================
    CONTENT SECTIONS
-   ========================================= */
+   ========================================================= */
 
 .content-section {
-    padding: 0 0 clamp(2rem,5vw,4rem);
+    padding-bottom: clamp(2rem, 5vw, 4rem);
     background: #000;
 }
 
 .section-title {
-    font-size: clamp(1.5rem,4vw,2.5rem);
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
     font-weight: 800;
     color: #ffc107;
-    margin-bottom: 1.5rem;
+    margin-bottom: clamp(1rem, 3vw, 1.75rem);
     text-align: center;
 }
 
-/* =========================================
-   PORTFOLIO FILTER
-   ========================================= */
+
+/* =========================================================
+   FILTER BUTTONS
+   ========================================================= */
 
 .filter-container {
     display: flex;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 2rem;
+    gap: clamp(0.5rem, 2vw, 1rem);
+    margin-bottom: clamp(1rem, 3vw, 2rem);
 }
 
 .filter-btn {
-    background: #ffc107;
+    background-color: #ffc107;
     color: #000;
     border: 1px solid #ffc107;
-    padding: 9px 22px;
+    padding: clamp(0.4rem, 1vw, 0.65rem) clamp(0.9rem, 2vw, 1.5rem);
     border-radius: 5px;
     font-weight: 700;
+    font-size: clamp(0.7rem, 1.2vw, 0.9rem);
     cursor: pointer;
-    transition: .3s;
+    transition: background 0.3s ease, transform 0.3s ease;
 }
 
 .filter-btn:hover {
-    background: #e0a800;
+    background-color: #e0a800;
+    border-color: #e0a800;
+    transform: translateY(-2px);
 }
 
 .filter-btn.active {
-    background: #fff;
+    background-color: #fff;
     color: #000;
     border-color: #fff;
 }
 
-/* =========================================
-   HORIZONTAL POSTER SLIDER
-   ========================================= */
+
+/* =========================================================
+   POSTER SLIDER
+   ========================================================= */
 
 .poster-slider {
     display: flex;
-    gap: 16px;
+    gap: clamp(0.75rem, 2vw, 1.25rem);
     overflow-x: auto;
     overflow-y: hidden;
-    padding: 8px 4px 16px;
+    padding: 0.25rem 0.25rem 1rem;
     scroll-snap-type: x proximity;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
-    scrollbar-color: #ffc107 transparent;
+}
+
+.poster-slider + .poster-slider {
+    margin-top: clamp(1.25rem, 3vw, 2rem);
 }
 
 .poster-slider::-webkit-scrollbar {
@@ -249,45 +376,47 @@ html, body {
     background: transparent;
 }
 
-/* =========================================
-   POSTER CARDS
-   ========================================= */
+
+/* =========================================================
+   POSTER CARD
+   ========================================================= */
 
 .poster-card {
-    flex: 0 0 clamp(170px,22vw,280px);
-    min-width: 0;
-    padding: 10px;
+    flex: 0 0 clamp(170px, 22vw, 280px);
     background: #151515;
-    border: 1px solid #292929;
-    border-radius: 12px;
+    border-radius: clamp(6px, 1vw, 10px);
+    padding: clamp(0.5rem, 1vw, 0.75rem);
+    border: 1px solid #222;
     scroll-snap-align: start;
-    transition: .3s;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    min-width: 0;
 }
 
 .poster-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(255,193,7,.5);
+    transform: translateY(-5px);
+    border-color: rgba(255, 193, 7, 0.5);
 }
 
+.poster-card img,
 .poster-img {
     display: block;
     width: 100%;
     aspect-ratio: 2 / 3;
     object-fit: cover;
     object-position: center;
-    border-radius: 8px;
+    border-radius: 6px;
 }
 
-/* =========================================
-   POSTER TEXT
-   ========================================= */
+.poster-video img {
+    aspect-ratio: 9 / 16;
+    border-radius: 12px;
+}
 
 .poster-title {
     color: #fff;
-    font-size: clamp(.8rem,1.3vw,1rem);
-    font-weight: 800;
-    line-height: 1.4;
-    margin-top: 12px;
+    font-weight: 700;
+    font-size: clamp(0.75rem, 1.3vw, 1rem);
+    margin-top: 0.7rem;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -295,293 +424,64 @@ html, body {
 
 .poster-year {
     color: #aaa;
-    font-size: .8rem;
-    margin-top: 6px;
+    font-size: clamp(0.65rem, 1vw, 0.8rem);
+    margin-top: 0.25rem;
 }
 
-/* =========================================
-   NEWS & EVENTS - PROMOTION GRID
-   ========================================= */
 
-.news-events-section {
-    position: relative;
-    padding: clamp(3rem, 6vw, 5.5rem) 0;
-    background: radial-gradient(ellipse at 50% 0%, rgba(255,193,7,.075), transparent 55%), #050505;
-}
-.news-heading-wrap { text-align:center; max-width:720px; margin:0 auto clamp(2rem,4vw,3rem); }
-.news-eyebrow { display:inline-flex; align-items:center; gap:8px; color:#ffc107; font-size:.72rem; font-weight:800; letter-spacing:3px; text-transform:uppercase; margin-bottom:12px; }
-.news-eyebrow::before,.news-eyebrow::after { content:""; width:24px; height:1px; background:#ffc107; opacity:.7; }
-.news-heading-wrap .section-title { margin:0 0 12px; font-size:clamp(1.8rem,4vw,2.7rem); letter-spacing:.5px; }
-.news-intro { color:#aaa; font-size:.98rem; line-height:1.7; margin:0; }
-.news-category-heading { display:flex; align-items:center; gap:14px; color:#fff; font-size:clamp(1.05rem,2vw,1.35rem); font-weight:800; letter-spacing:.7px; margin:2.5rem 0 1.25rem; }
-.news-category-heading::after { content:""; height:1px; flex:1; background:linear-gradient(90deg,rgba(255,193,7,.45),transparent); }
-.news-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,2vw,26px); align-items:stretch; }
-.news-card { min-width:0; overflow:hidden; background:linear-gradient(145deg,#171717,#0b0b0b); border:1px solid rgba(255,255,255,.09); border-radius:17px; box-shadow:0 12px 32px rgba(0,0,0,.28); transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease; }
-.news-card:hover { transform:translateY(-6px); border-color:rgba(255,193,7,.48); box-shadow:0 18px 42px rgba(0,0,0,.48),0 0 24px rgba(255,193,7,.06); }
-.news-card-content { padding:18px 18px 20px; }
-.news-card-meta { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px; }
-.news-type { display:inline-flex; align-items:center; padding:5px 9px; color:#ffc107; background:rgba(255,193,7,.10); border:1px solid rgba(255,193,7,.22); border-radius:30px; font-size:.65rem; font-weight:800; letter-spacing:.8px; text-transform:uppercase; }
-.news-year { color:#888; font-size:.72rem; font-weight:600; }
-.news-card-title { color:#fff; font-size:1.02rem; font-weight:800; line-height:1.45; margin:0 0 8px; }
-.news-card-description { color:#aaa; font-size:.84rem; line-height:1.65; margin:0 0 15px; }
-.news-card-link { display:inline-flex; align-items:center; gap:8px; color:#ffc107; font-size:.78rem; font-weight:800; text-decoration:none; transition:gap .2s ease,color .2s ease; }
-.news-card-link:hover { color:#fff; gap:12px; }
-.news-card-link span { font-size:1rem; }
+/* =========================================================
+   YOUTUBE SHORTS / VERTICAL VIDEO
+   ========================================================= */
 
-.instagram-news-grid { align-items:stretch; }
-.instagram-news-card { display:flex; flex-direction:column; }
-.instagram-embed-wrap {
-    position:relative;
-    width:100%;
-    height:500px;
-    overflow:hidden;
-    display:flex;
-    justify-content:center;
-    align-items:flex-start;
-    background:#050505;
-    border-bottom:1px solid rgba(255,193,7,.12);
-}
-.instagram-embed-wrap .instagram-media {
-    width:100% !important;
-    max-width:100% !important;
-    min-width:0 !important;
-    margin:0 auto !important;
-    border:0 !important;
-    border-radius:0 !important;
-    box-shadow:none !important;
-    background:#050505 !important;
-}
-.instagram-fallback {
-    height:100%;
-    min-height:500px;
-    width:100%;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    gap:12px;
-    padding:24px;
-    color:#fff;
-    text-align:center;
-    background:radial-gradient(circle at 50% 35%,rgba(255,193,7,.10),transparent 48%),#050505;
-}
-.instagram-fallback-icon { font-size:54px; line-height:1; color:#ffc107; }
-.instagram-fallback strong { font-size:1rem; }
-.instagram-fallback span:not(.instagram-fallback-icon) { color:#aaa; font-size:.85rem; }
-.instagram-fallback a { color:#ffc107; font-size:.82rem; font-weight:800; text-decoration:none; }
-.instagram-news-card .news-card-content { flex:1; display:flex; flex-direction:column; justify-content:space-between; }
-
-/* =========================================
-   YOUTUBE EVENTS GRID (AFTER INSTAGRAM REELS)
-   ========================================= */
-.youtube-events-grid {
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:clamp(16px,2vw,26px);
-    align-items:stretch;
-}
-.youtube-events-grid .poster-card {
-    flex:unset;
-    width:100%;
-    display:flex;
-    flex-direction:column;
-    justify-content:space-between;
-}
-.poster-video-link {
-    display:block;
-    text-decoration:none;
-}
-.poster-video {
-    position:relative;
-    width:100%;
-    aspect-ratio:16/9;
-    border-radius:8px;
-    overflow:hidden;
-    background:#111;
-}
-.poster-video img {
-    display:block;
-    width:100%;
-    height:100%;
-    object-fit:cover;
-}
 .poster-video iframe {
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    border:0;
-}
-.youtube-play-overlay {
-    position:absolute;
-    inset:0;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    background:rgba(0,0,0,.22);
-    transition:background .25s ease;
-}
-.poster-video:hover .youtube-play-overlay {
-    background:rgba(0,0,0,.38);
-}
-.youtube-play-icon {
-    width:58px;
-    height:42px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding-left:3px;
-    color:#fff;
-    background:#e62117;
-    border-radius:10px;
-    font-size:18px;
-    box-shadow:0 4px 16px rgba(0,0,0,.45);
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
 }
 
-/* Mobile Reel Tile (Hidden on Desktop, Shown on Mobile) */
-.ig-mobile-tile {
-    display: none;
-}
-
-@media (max-width: 991px) {
-    .news-grid,
-    .youtube-events-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-/* =========================================
-   MOBILE 3-COLUMN GRID FIX
-   ========================================= */
-@media (max-width: 767px) {
-    .news-events-section {
-        padding: 2.5rem 0;
-    }
-
-    .news-events-section .container {
-        padding-left: 6px;
-        padding-right: 6px;
-    }
-
-    .news-heading-wrap,
-    .news-category-heading {
-        padding-left: 8px;
-        padding-right: 8px;
-    }
-
-    .instagram-news-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 4px !important;
-    }
-
-    .instagram-news-card {
-        border-radius: 8px;
-        border: 1px solid rgba(255, 193, 7, 0.22);
-        background: linear-gradient(165deg, #1b170c 0%, #0e0e0e 55%, #070707 100%);
-        box-shadow: none;
-    }
-
-    .instagram-news-card:hover {
-        transform: none;
-    }
-
-    .instagram-embed-wrap,
-    .instagram-news-card .news-card-content {
-        display: none !important;
-    }
-
-    .ig-mobile-tile {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        aspect-ratio: 3 / 4.3;
-        width: 100%;
-        padding: 8px;
-        text-decoration: none;
-        background:
-            radial-gradient(circle at 50% 42%, rgba(255, 193, 7, 0.16), transparent 62%),
-            linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.88) 100%);
-    }
-
-    .ig-mobile-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 4px;
-    }
-
-    .ig-mobile-handle {
-        color: #ffc107;
-        font-size: 0.56rem;
-        font-weight: 700;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-
-    .ig-mobile-reel-badge {
-        flex-shrink: 0;
-        width: 18px;
-        height: 18px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background: #ffc107;
-        color: #000;
-        border-radius: 50%;
-        font-size: 9px;
-        font-weight: 900;
-    }
-
-    .ig-mobile-center-play {
-        align-self: center;
-        width: 32px;
-        height: 32px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding-left: 2px;
-        border-radius: 50%;
-        background: rgba(255, 193, 7, 0.18);
-        border: 1px solid rgba(255, 193, 7, 0.55);
-        color: #ffc107;
-        font-size: 12px;
-    }
-
-    .ig-mobile-tile-title {
-        color: #fff;
-        font-size: 0.64rem;
-        font-weight: 700;
-        line-height: 1.25;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-    }
-
-    .youtube-events-grid {
-        grid-template-columns: 1fr !important;
-        gap: 14px !important;
-    }
+.shorts-card {
+    flex-basis: clamp(170px, 20vw, 240px);
 }
 
 
-/* =========================================
+/* =========================================================
    SECTION DIVIDER
-   ========================================= */
+   ========================================================= */
 
 .section-divider {
     border: 0;
-    border-top: 1px solid rgba(255,193,7,.2);
-    margin: clamp(1.5rem,4vw,3rem) 0;
+    border-top: 1px solid rgba(255, 193, 7, 0.2);
+    margin: clamp(1.5rem, 4vw, 3rem) 0;
 }
 
-/* =========================================
-   MOBILE RESPONSIVE (HERO & PORTFOLIO)
-   ========================================= */
+
+/* =========================================================
+   TABLETS
+   ========================================================= */
+
+@media (max-width: 991px) {
+    #homeCarousel {
+        min-height: 550px;
+    }
+
+    .custom-caption {
+        left: 5%;
+        right: 5%;
+        bottom: 8%;
+    }
+
+    .poster-card {
+        flex-basis: clamp(180px, 28vw, 240px);
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
 
 @media (max-width: 768px) {
-
     #homeCarousel {
         height: 72vh;
         height: 72svh;
@@ -597,1108 +497,413 @@ html, body {
 
     .info-card {
         min-height: 160px;
+        border-radius: 12px;
     }
 
     .info-card:hover {
         transform: none;
     }
 
+    .info-card-content {
+        padding: 1.25rem;
+    }
+
     .custom-caption {
         left: 1.25rem;
         right: 1.25rem;
         bottom: 3rem;
+        max-width: none;
+        padding: 0;
+        text-align: left;
     }
 
     .custom-caption h1 {
-        font-size: clamp(1.8rem,8vw,2.8rem);
+        font-size: clamp(1.8rem, 8vw, 2.8rem);
+        line-height: 1.15;
     }
 
     .custom-caption p {
-        font-size: clamp(.9rem,4vw,1.1rem);
+        font-size: clamp(0.9rem, 4vw, 1.1rem);
+        line-height: 1.5;
+    }
+
+    .watch-now-btn {
+        width: auto;
+        min-width: 120px;
     }
 
     .poster-card {
-        flex-basis: 160px;
+        flex-basis: min(72vw, 220px);
+    }
+
+    .shorts-card {
+        flex-basis: min(62vw, 200px);
     }
 
     .section-title {
-        font-size: 1.6rem;
+        font-size: clamp(1.25rem, 6vw, 1.75rem);
+    }
+
+    .poster-slider {
+        padding-bottom: 0.75rem;
+    }
+
+    .filter-container {
+        gap: 8px;
+        margin-bottom: 15px;
     }
 
     .filter-btn {
-        padding: 7px 15px;
-        font-size: .75rem;
+        padding: 6px 15px;
+        font-size: 0.75rem;
     }
 }
 
-@media (max-width: 360px) {
 
+/* =========================================================
+   VERY SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 360px) {
     #homeCarousel {
         height: 68vh;
         height: 68svh;
         height: 68dvh;
         min-height: 420px;
+        max-height: 520px;
+    }
+
+    .custom-caption {
+        bottom: 2.5rem;
     }
 
     .poster-card {
         flex-basis: 75vw;
     }
-}
 
-
-
-/* =========================================================
-   HOME ENTERTAINMENTS — EDITORIAL NEWSROOM REFRESH
-   Keeps the existing content and social/video destinations.
-   ========================================================= */
-.news-events-section {
-    padding: clamp(2.8rem, 6vw, 5.25rem) 0;
-    background:
-        radial-gradient(ellipse at 12% 0%, rgba(255,193,7,.10), transparent 34%),
-        radial-gradient(ellipse at 88% 18%, rgba(255,193,7,.055), transparent 30%),
-        linear-gradient(180deg, #080807 0%, #050505 58%, #090909 100%);
-}
-.news-heading-wrap {
-    max-width: 900px;
-    margin: 0 0 clamp(2rem, 4vw, 3rem);
-    text-align: left;
-    position: relative;
-}
-.news-eyebrow {
-    letter-spacing: 2.8px;
-    font-size: .68rem;
-    color: #e9b92e;
-}
-.news-heading-wrap .section-title {
-    text-align: left;
-    margin: 0 0 .65rem;
-    color: #fff;
-    font-size: clamp(2rem, 4.2vw, 3.15rem);
-    line-height: 1.04;
-    letter-spacing: -.8px;
-}
-.news-intro {
-    max-width: 650px;
-    color: #a9a9a9;
-    font-size: clamp(.88rem, 1.2vw, 1rem);
-}
-.news-category-heading {
-    margin: clamp(2rem, 4vw, 2.8rem) 0 1.15rem;
-    font-size: clamp(1rem, 1.7vw, 1.2rem);
-    letter-spacing: 1.1px;
-    text-transform: uppercase;
-}
-.news-grid,
-.youtube-events-grid {
-    gap: clamp(14px, 1.8vw, 24px);
-}
-.instagram-news-card,
-.youtube-events-grid .poster-card {
-    border: 1px solid rgba(255,193,7,.19);
-    border-radius: 16px;
-    background: linear-gradient(155deg, #17150f 0%, #0d0d0c 42%, #090909 100%);
-    box-shadow: 0 12px 34px rgba(0,0,0,.28);
-}
-.instagram-news-card:hover,
-.youtube-events-grid .poster-card:hover {
-    border-color: rgba(255,193,7,.58);
-    box-shadow: 0 18px 42px rgba(0,0,0,.42), 0 0 26px rgba(255,193,7,.07);
-}
-.instagram-embed-wrap {
-    height: clamp(360px, 38vw, 470px);
-    background: #090909;
-    border-bottom: 1px solid rgba(255,193,7,.16);
-}
-.instagram-embed-wrap .instagram-media {
-    min-height: 100% !important;
-}
-.instagram-fallback {
-    min-height: 100%;
-    background:
-        radial-gradient(circle at 50% 34%, rgba(255,193,7,.15), transparent 48%),
-        linear-gradient(145deg, #17140b, #080808 72%);
-}
-.news-card-content {
-    padding: 17px 19px 19px;
-}
-.news-type {
-    background: rgba(255,193,7,.09);
-    border-color: rgba(255,193,7,.3);
-}
-.news-card-title {
-    font-size: 1.08rem;
-    letter-spacing: -.15px;
-}
-.news-card-description {
-    color: #aaa;
-    font-size: .87rem;
-}
-.news-card-link {
-    padding-top: 2px;
-    letter-spacing: .1px;
-}
-.youtube-events-grid .poster-card {
-    padding: 12px;
-}
-.youtube-events-grid .poster-video {
-    border-radius: 10px;
-}
-.youtube-events-grid .poster-title {
-    white-space: normal;
-    margin-top: 13px;
-    font-size: .95rem;
-}
-.youtube-events-grid .poster-year {
-    margin-top: 5px;
-}
-
-/* Mobile: turn the reel list into a compact editorial feed. */
-@media (max-width: 767px) {
-    .news-events-section {
-        padding: 2.5rem 0 3rem;
-    }
-    .news-events-section .container {
-        padding-left: 14px;
-        padding-right: 14px;
-    }
-    .news-heading-wrap {
-        margin-bottom: 2rem;
-        padding: 0 2px;
-    }
-    .news-heading-wrap .section-title {
-        font-size: clamp(1.9rem, 8vw, 2.45rem);
-    }
-    .news-intro {
-        font-size: .88rem;
-        line-height: 1.65;
-    }
-    .news-category-heading {
-        margin: 2rem 2px 1rem;
-        font-size: .95rem;
-        gap: 10px;
-    }
-    .instagram-news-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 12px !important;
-    }
-    .instagram-news-card {
-        border-radius: 13px;
-        overflow: hidden;
-        min-width: 0;
-    }
-    .instagram-embed-wrap {
-        display: none !important;
-    }
-    .ig-mobile-tile {
-        position: relative;
-        isolation: isolate;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        width: 100%;
-        aspect-ratio: 4 / 4.7;
-        padding: 11px;
-        overflow: hidden;
-        text-decoration: none;
-        background:
-            radial-gradient(ellipse at 50% 42%, rgba(255,193,7,.22), transparent 48%),
-            linear-gradient(145deg, #28200b 0%, #151208 42%, #080808 100%);
-    }
-    .ig-mobile-tile::before {
-        content: "C&C";
-        position: absolute;
-        z-index: -1;
-        left: 50%;
-        top: 48%;
-        transform: translate(-50%, -50%) rotate(-9deg);
-        color: rgba(255,255,255,.075);
-        font-size: clamp(3.8rem, 15vw, 6.2rem);
-        line-height: 1;
-        font-weight: 900;
-        letter-spacing: -5px;
-        white-space: nowrap;
-    }
-    .ig-mobile-tile::after {
-        content: "LATEST REEL  /  TAP TO WATCH";
-        position: absolute;
-        left: 11px;
-        bottom: 47px;
-        color: rgba(255,220,125,.72);
-        font-size: .48rem;
-        font-weight: 800;
-        letter-spacing: 1.05px;
-    }
-    .ig-mobile-top,
-    .ig-mobile-center-play,
-    .ig-mobile-tile-title {
-        position: relative;
-        z-index: 1;
-    }
-    .ig-mobile-top {
-        gap: 6px;
-    }
-    .ig-mobile-handle {
-        color: #f4c84d;
-        font-size: .62rem;
-        letter-spacing: .1px;
-    }
-    .ig-mobile-reel-badge {
-        width: 22px;
-        height: 22px;
-        background: #ffc107;
-        color: #17120a;
-        box-shadow: 0 3px 12px rgba(0,0,0,.25);
-    }
-    .ig-mobile-center-play {
-        width: 43px;
-        height: 43px;
-        align-self: center;
-        background: rgba(255,193,7,.17);
-        border: 1px solid rgba(255,193,7,.7);
-        color: #ffd45a;
-        font-size: 15px;
-        box-shadow: 0 0 24px rgba(255,193,7,.12);
-    }
-    .ig-mobile-tile-title {
-        font-size: clamp(.76rem, 3.2vw, .94rem);
-        line-height: 1.25;
-        font-weight: 850;
-        padding-top: 24px;
-        text-shadow: 0 2px 10px rgba(0,0,0,.7);
-    }
-    .instagram-news-card .news-card-content {
-        display: flex !important;
-        flex: 1;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: 10px;
-        padding: 11px 11px 13px;
-    }
-    .news-card-meta {
-        gap: 5px;
-        margin-bottom: 7px;
-    }
-    .news-type {
-        padding: 4px 7px;
-        font-size: .55rem;
-        letter-spacing: .55px;
-    }
-    .news-year {
-        font-size: .65rem;
-    }
-    .news-card-title {
-        font-size: .83rem;
-        line-height: 1.35;
-        margin-bottom: 6px;
-    }
-    .news-card-description {
-        font-size: .72rem;
-        line-height: 1.5;
-        margin-bottom: 10px;
-    }
-    .news-card-link {
-        font-size: .68rem;
-        gap: 5px;
-    }
-    .youtube-events-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 12px !important;
-    }
-    .youtube-events-grid .poster-card {
-        padding: 9px;
-        border-radius: 12px;
-    }
-    .youtube-events-grid .poster-title {
-        font-size: .78rem;
-        line-height: 1.35;
-        white-space: normal;
-    }
-    .youtube-events-grid .poster-year {
-        font-size: .68rem;
-    }
-}
-@media (max-width: 380px) {
-    .news-events-section .container {
-        padding-left: 10px;
-        padding-right: 10px;
-    }
-    .instagram-news-grid,
-    .youtube-events-grid {
-        gap: 8px !important;
-    }
-    .ig-mobile-tile {
-        padding: 8px;
-    }
-    .ig-mobile-handle {
-        font-size: .55rem;
-    }
-    .instagram-news-card .news-card-content {
-        padding: 9px;
-    }
-    .news-card-description {
-        font-size: .68rem;
-    }
-}
-@media (prefers-reduced-motion: reduce) {
-    .instagram-news-card,
-    .youtube-events-grid .poster-card,
-    .news-card-link {
-        transition: none !important;
-    }
-}
-
-/* =========================================================
-   FINAL MOBILE INSTAGRAM FIX — HORIZONTAL SIDE SCROLL
-   Shows the actual Instagram embed on mobile without squeezing
-   ========================================================= */
-@media (max-width: 767px) {
-    .ig-mobile-tile {
-        display: none !important;
-    }
-
-    .instagram-embed-wrap {
-        display: flex !important;
-        height: 440px;
-        width: 100%;
-    }
-
-    .instagram-news-grid {
-        display: flex !important;
-        flex-wrap: nowrap !important;
-        gap: 14px !important;
-        overflow-x: auto !important;
-        overflow-y: hidden !important;
-        padding: 4px 2px 16px !important;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: thin;
-        scrollbar-color: #ffc107 transparent;
-    }
-
-    .instagram-news-grid::-webkit-scrollbar {
-        height: 6px;
-    }
-
-    .instagram-news-grid::-webkit-scrollbar-thumb {
-        background: #ffc107;
-        border-radius: 10px;
-    }
-
-    .instagram-news-grid::-webkit-scrollbar-track {
-        background: transparent;
-    }
-
-    .instagram-news-card {
-        flex: 0 0 min(328px, 86vw) !important;
-        width: min(328px, 86vw) !important;
-        scroll-snap-align: start;
-        border-radius: 14px;
-        overflow: hidden;
-    }
-
-    .instagram-news-card .news-card-content {
-        display: flex !important;
-        flex: 1;
-        flex-direction: column;
-        justify-content: space-between;
-        padding: 14px 15px 16px;
-    }
-
-    .instagram-news-card .news-card-title {
-        display: block !important;
-        font-size: 0.98rem;
-        margin-bottom: 6px;
-    }
-
-    .instagram-news-card .news-card-description {
-        font-size: 0.82rem;
-        line-height: 1.55;
-        margin-bottom: 12px;
-    }
-
-    .instagram-news-card .news-card-link {
-        font-size: 0.78rem;
+    .shorts-card {
+        flex-basis: 68vw;
     }
 }
 
 </style>
 
 
-<!-- =========================================
-     HERO VIDEO
-     ========================================= -->
+<!-- =========================================================
+     HERO
+     ========================================================= -->
 
-<section id="homeCarousel"
-         class="carousel slide carousel-fade"
-         data-bs-ride="carousel"
-         data-bs-interval="7000">
-
+<section
+    id="homeCarousel"
+    class="carousel slide carousel-fade"
+    data-bs-ride="carousel"
+    data-bs-interval="7000"
+>
     <div class="carousel-inner">
-
         <div class="carousel-item active">
-
-            <video class="bg-video"
-                   autoplay muted loop playsinline
-                   preload="auto">
-
-                <source src="/static/images/motion_poster.mp4"
-                        type="video/mp4">
-
+            <video
+                class="bg-video"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+            >
+                <source
+                    src="/static/images/motion_poster.mp4"
+                    type="video/mp4"
+                >
+                Your browser does not support the video tag.
             </video>
 
             <div class="video-overlay"></div>
 
             <div class="custom-caption">
-                <!-- Add hero text here whenever needed -->
+                <!--
+                <h1>
+                    Dream. Craft. Showcase.
+                </h1>
+
+                <p>
+                    Empowering filmmakers to dream big.
+                </p>
+
+                <p>
+                    Dil Raju Dreams provides a vibrant
+                    platform for emerging talent to
+                    unleash their creativity and innovation.
+                </p>
+
+                <button
+                    class="watch-now-btn"
+                    onclick="openVideo(
+                        'https://www.youtube.com/watch?v=kzBoieupnV4'
+                    )"
+                >
+                    ▶ Watch
+                </button>
+                -->
             </div>
-
         </div>
-
     </div>
-
 </section>
 
 
-<!-- =========================================
-     VISION & MISSION
-     ========================================= -->
+<!-- =========================================================
+     VISION / MISSION
+     ========================================================= -->
 
 <section class="vision-mission-section text-light">
-
     <div class="container">
-
         <div class="vision-mission-grid">
 
+            <!-- VISION -->
             <div class="info-card">
-
                 <div class="info-card-content">
-
                     <h3>OUR VISION</h3>
-
                     <div class="info-line"></div>
-
                     <p>
                         Inspiring storytellers through bold
                         visuals and innovative techniques.
                     </p>
-
                 </div>
-
             </div>
 
-
+            <!-- MISSION -->
             <div class="info-card">
-
                 <div class="info-card-content">
-
                     <h3>OUR MISSION</h3>
-
                     <div class="info-line"></div>
-
                     <p>
                         Transforming passion into impact
                         by creating high-quality cinema.
                     </p>
-
                 </div>
-
             </div>
 
         </div>
-
     </div>
-
 </section>
 
 
-<!-- =========================================
+<!-- =========================================================
      MOVIES / PORTFOLIO
-     ========================================= -->
+     ========================================================= -->
 
 <section class="content-section">
-
     <div class="container">
 
+        <!-- FILTER -->
         <div class="filter-container">
-
-            <button class="filter-btn active"
-                    onclick="filterSelection('upcoming',this)">
+            <button
+                class="filter-btn"
+                onclick="filterSelection('upcoming', this)"
+            >
                 Upcoming
             </button>
 
-            <button class="filter-btn"
-                    onclick="filterSelection('released',this)">
+            <button
+                class="filter-btn"
+                onclick="filterSelection('released', this)"
+            >
                 Released
             </button>
-
         </div>
 
-
+        <!-- POSTERS -->
         <div class="poster-slider" id="portfolioSlider">
 
-
-            <!-- TRAILER -->
-
+            <!-- POSTER 0--TRAILER -->
             <div class="poster-card released">
-
-                <a href="https://www.youtube.com/watch?v=hD5gQwgFGJA"
-                   target="_blank"
-                   rel="noopener noreferrer">
-
-                    <img src="/static/images/trailer1.jpeg"
-                         alt="Official Trailer"
-                         class="poster-img"
-                         loading="lazy">
-
+                <a href="https://www.youtube.com/watch?v=hD5gQwgFGJA" target="_blank" rel="noopener noreferrer">
+                    <img
+                        src="/static/images/trailer1.jpeg"
+                        alt="Official Trailer"
+                        class="poster-img"
+                        loading="lazy"
+                    >
                 </a>
-
-                <div class="poster-title">
-                    OFFICIAL TRAILER
-                </div>
-
-                <div class="poster-year">
-                    Released
-                </div>
-
+                <div class="poster-title">OFFICIAL TRAILER</div>
+                <div class="poster-year">Released</div>
             </div>
 
-
-            <!-- OH MY FRIEND -->
-
+            <!-- POSTER 1 -->
             <div class="poster-card released">
-
-                <a href="https://www.youtube.com/watch?v=e9l3cRJWJyk"
-                   target="_blank"
-                   rel="noopener noreferrer">
-
-                    <img src="/static/images/songposter.jpeg"
-                         alt="Oh My Friend Lyrical Video"
-                         class="poster-img"
-                         loading="lazy">
-
+                <a href="https://www.youtube.com/watch?v=e9l3cRJWJyk" target="_blank" rel="noopener noreferrer">
+                    <img
+                        src="/static/images/songposter.jpeg"
+                        alt="Oh My Friend Lyrical Video"
+                        class="poster-img"
+                        loading="lazy"
+                    >
                 </a>
-
-                <div class="poster-title">
-                    OH MY FRIEND LYRICAL VIDEO
-                </div>
-
-                <div class="poster-year">
-                    Released
-                </div>
-
+                <div class="poster-title">OH MY FRIEND LYRICAL VIDEO</div>
+                <div class="poster-year">Released</div>
             </div>
 
-
-            <!-- MURIDHA MANASUGALU -->
-
+            <!-- POSTER 2 -->
             <div class="poster-card released">
-
-                <a href="https://www.youtube.com/watch?v=e9l3cRJWJyk"
-                   target="_blank"
-                   rel="noopener noreferrer">
-
-                    <img src="/static/images/muridhamanusagalu.jpeg"
-                         alt="Muridha Manasugalu"
-                         class="poster-img"
-                         loading="lazy">
-
+                <a href="https://www.youtube.com/watch?v=e9l3cRJWJyk" target="_blank" rel="noopener noreferrer">
+                    <img
+                        src="/static/images/muridhamanusagalu.jpeg"
+                        alt="Second Song"
+                        class="poster-img"
+                        loading="lazy"
+                    >
                 </a>
-
-                <div class="poster-title">
-                    MURIDHA MANASUGALU LYRICAL VIDEO
-                </div>
-
-                <div class="poster-year">
-                    Released
-                </div>
-
+                <div class="poster-title">MURIDHA MANASUGALU LYRICAL VIDEO</div>
+                <div class="poster-year">Released</div>
             </div>
 
-
-            <!-- C&C WEB SERIES -->
-
+            <!-- POSTER 3 -->
             <div class="poster-card upcoming">
-
-                <img src="/static/images/webseries poster.jpeg"
-                     alt="C&C Web Series"
-                     class="poster-img"
-                     loading="lazy">
-
-                <div class="poster-title">
-                    WEB SERIES - C&C
-                </div>
-
-                <div class="poster-year">
-                    Coming Soon
-                </div>
-
+                <img
+                    src="/static/images/webseries poster.jpeg"
+                    alt="Web Series"
+                    class="poster-img"
+                    loading="lazy"
+                >
+                <div class="poster-title">Web Series - C&C</div>
+                <div class="poster-year">Coming Soon</div>
             </div>
 
-                        <!-- OH MY FRIEND FIRST SINGLE GLIMPSE -->
-
+            <!-- POSTER 4 -->
             <div class="poster-card released">
-
-                <a href="https://www.youtube.com/watch?v=BYcDpDtxGqY"
-                   target="_blank"
-                   rel="noopener noreferrer">
-
-                    <img src="https://img.youtube.com/vi/BYcDpDtxGqY/hqdefault.jpg"
-                         alt="Oh My Friend First Single Glimpse"
-                         class="poster-img"
-                         loading="lazy">
-
+                <a href="https://www.youtube.com/watch?v=BYcDpDtxGqY" target="_blank" rel="noopener noreferrer">
+                    <img
+                        src="/static/images/glimpse.jpeg"
+                        alt="Glimpse"
+                        class="poster-img"
+                        loading="lazy"
+                    >
                 </a>
-
-                <div class="poster-title">
-                    OH MY FRIEND FIRST SINGLE GLIMPSE
-                </div>
-
-                <div class="poster-year">
-                    Released
-                </div>
-
+                <div class="poster-title">Oh My Friend First Single Glimpse</div>
+                <div class="poster-year">Released</div>
             </div>
 
-                        <!-- FRIENDSHIP DAY GLIMPSE -->
-
+            <!-- POSTER 5 -->
             <div class="poster-card released">
-
-                <a href="https://www.youtube.com/watch?v=xH6Oh2ZP894"
-                   target="_blank"
-                   rel="noopener noreferrer">
-
-                    <img src="https://img.youtube.com/vi/xH6Oh2ZP894/hqdefault.jpg"
-                         alt="Friendship Day Glimpse"
-                         class="poster-img"
-                         loading="lazy">
-
+                <a href="https://www.youtube.com/watch?v=xH6Oh2ZP894" target="_blank" rel="noopener noreferrer">
+                    <img
+                        src="/static/images/friendship.jpeg"
+                        alt="Friendship"
+                        class="poster-img"
+                        loading="lazy"
+                    >
                 </a>
-
-                <div class="poster-title">
-                    FRIENDSHIP DAY GLIMPSE
-                </div>
-
-                <div class="poster-year">
-                    Released
-                </div>
-
+                <div class="poster-title">Friendship Day Glimpse</div>
+                <div class="poster-year">Released</div>
             </div>
-
-
-
 
         </div>
-
     </div>
-
 </section>
 
+
+<!-- =========================================================
+     SECTION DIVIDER
+     ========================================================= -->
 
 <hr class="section-divider">
 
 
-<!-- =========================================
-     NEWS & EVENTS - INSTAGRAM REELS + YOUTUBE EVENTS
-     ========================================= -->
-<section class="news-events-section">
+<!-- =========================================================
+     NEWS & EVENTS (YOUTUBE SLIDER + INSTAGRAM REELS SLIDER)
+     ========================================================= -->
+
+<section class="content-section">
     <div class="container">
-        <div class="news-heading-wrap">
-            <div class="news-eyebrow">HOME ENTERTAINMENTS</div>
-            <h2 class="section-title">NEWS & EVENTS</h2>
-            <p class="news-intro">Explore our latest promotions, special moments and C&C updates shared on Instagram and YouTube.</p>
-        </div>
 
-        <h3 class="news-category-heading">PROMOTIONS & EVENTS</h3>
-        <div class="news-grid instagram-news-grid">
+        <h2 class="section-title">
+            NEWS & EVENTS
+        </h2>
 
-            <!-- =====================================
-                 NEW 9 REELS (LAST-TO-FIRST ORDER)
-                 ===================================== -->
+        <!-- ROW 1: YOUTUBE VIDEOS ONLY -->
+        <div class="poster-slider">
 
-            <article class="news-card instagram-news-card">
-                <a class="ig-mobile-tile" href="https://www.instagram.com/reel/Dg489JaumzV/" target="_blank" rel="noopener noreferrer">
-                    <div class="ig-mobile-top">
-                        <span class="ig-mobile-handle">@homeentertainments</span>
-                        <span class="ig-mobile-reel-badge">▶</span>
-                    </div>
-                    <span class="ig-mobile-center-play">▶</span>
-                    <span class="ig-mobile-tile-title">C&C Latest Highlight</span>
-                </a>
-                <div class="instagram-embed-wrap">
-                    <blockquote class="instagram-media"
-                        data-instgrm-permalink="https://www.instagram.com/reel/Dg489JaumzV/"
-                        data-instgrm-version="14"
-                        style="background:#000; border:0; border-radius:0; box-shadow:none; margin:0 auto; max-width:100%; min-width:0; width:100%;">
-                        <div class="instagram-fallback">
-                            <span class="instagram-fallback-icon">◎</span>
-                            <strong>C&C Latest Highlight</strong>
-                            <span>@homeentertainments</span>
-                            <a href="https://www.instagram.com/reel/Dg489JaumzV/" target="_blank" rel="noopener noreferrer">View this Reel on Instagram ↗</a>
-                        </div>
-                    </blockquote>
-                </div>
-                <div class="news-card-content">
-                    <div>
-                        <div class="news-card-meta">
-                            <span class="news-type">Instagram Reel</span>
-                            <span class="news-year">2026</span>
-                        </div>
-                        <h3 class="news-card-title">C&C Latest Highlight</h3>
-                        <p class="news-card-description">Watch this C&C promotional moment shared by @homeentertainments on Instagram.</p>
-                    </div>
-                    <a class="news-card-link" href="https://www.instagram.com/reel/Dg489JaumzV/" target="_blank" rel="noopener noreferrer">Watch on Instagram <span>↗</span></a>
-                </div>
-            </article>
-
-            <article class="news-card instagram-news-card">
-                <a class="ig-mobile-tile" href="https://www.instagram.com/reel/Dg2Trb0sDtS/" target="_blank" rel="noopener noreferrer">
-                    <div class="ig-mobile-top">
-                        <span class="ig-mobile-handle">@homeentertainments</span>
-                        <span class="ig-mobile-reel-badge">▶</span>
-                    </div>
-                    <span class="ig-mobile-center-play">▶</span>
-                    <span class="ig-mobile-tile-title">C&C Special Feature</span>
-                </a>
-                <div class="instagram-embed-wrap">
-                    <blockquote class="instagram-media"
-                        data-instgrm-permalink="https://www.instagram.com/reel/Dg2Trb0sDtS/"
-                        data-instgrm-version="14"
-                        style="background:#000; border:0; border-radius:0; box-shadow:none; margin:0 auto; max-width:100%; min-width:0; width:100%;">
-                        <div class="instagram-fallback">
-                            <span class="instagram-fallback-icon">◎</span>
-                            <strong>C&C Special Feature</strong>
-                            <span>@homeentertainments</span>
-                            <a href="https://www.instagram.com/reel/Dg2Trb0sDtS/" target="_blank" rel="noopener noreferrer">View this Reel on Instagram ↗</a>
-                        </div>
-                    </blockquote>
-                </div>
-                <div class="news-card-content">
-                    <div>
-                        <div class="news-card-meta">
-                            <span class="news-type">Instagram Reel</span>
-                            <span class="news-year">2026</span>
-                        </div>
-                        <h3 class="news-card-title">C&C Special Feature</h3>
-                        <p class="news-card-description">Watch this C&C promotional moment shared by @homeentertainments on Instagram.</p>
-                    </div>
-                    <a class="news-card-link" href="https://www.instagram.com/reel/Dg2Trb0sDtS/" target="_blank" rel="noopener noreferrer">Watch on Instagram <span>↗</span></a>
-                </div>
-            </article>
-
-            <article class="news-card instagram-news-card">
-                <a class="ig-mobile-tile" href="https://www.instagram.com/reel/DgsEvisOx3_/" target="_blank" rel="noopener noreferrer">
-                    <div class="ig-mobile-top">
-                        <span class="ig-mobile-handle">@homeentertainments</span>
-                        <span class="ig-mobile-reel-badge">▶</span>
-                    </div>
-                    <span class="ig-mobile-center-play">▶</span>
-                    <span class="ig-mobile-tile-title">C&C Audience Moments</span>
-                </a>
-                <div class="instagram-embed-wrap">
-                    <blockquote class="instagram-media"
-                        data-instgrm-permalink="https://www.instagram.com/reel/DgsEvisOx3_/"
-                        data-instgrm-version="14"
-                        style="background:#000; border:0; border-radius:0; box-shadow:none; margin:0 auto; max-width:100%; min-width:0; width:100%;">
-                        <div class="instagram-fallback">
-                            <span class="instagram-fallback-icon">◎</span>
-                            <strong>C&C Audience Moments</strong>
-                            <span>@homeentertainments</span>
-                            <a href="https://www.instagram.com/reel/DgsEvisOx3_/" target="_blank" rel="noopener noreferrer">View this Reel on Instagram ↗</a>
-                        </div>
-                    </blockquote>
-                </div>
-                <div class="news-card-content">
-                    <div>
-                        <div class="news-card-meta">
-                            <span class="news-type">Instagram Reel</span>
-                            <span class="news-year">2026</span>
-                        </div>
-                        <h3 class="news-card-title">C&C Audience Moments</h3>
-                        <p class="news-card-description">Watch this C&C promotional moment shared by @homeentertainments on Instagram.</p>
-                    </div>
-                    <a class="news-card-link" href="https://www.instagram.com/reel/DgsEvisOx3_/" target="_blank" rel="noopener noreferrer">Watch on Instagram <span>↗</span></a>
-                </div>
-            </article>
-
-            <article class="news-card instagram-news-card">
-                <a class="ig-mobile-tile" href="https://www.instagram.com/reel/DghtoBPOhzw/" target="_blank" rel="noopener noreferrer">
-                    <div class="ig-mobile-top">
-                        <span class="ig-mobile-handle">@homeentertainments</span>
-                        <span class="ig-mobile-reel-badge">▶</span>
-                    </div>
-                    <span class="ig-mobile-center-play">▶</span>
-                    <span class="ig-mobile-tile-title">C&C Event Spotlight</span>
-                </a>
-                <div class="instagram-embed-wrap">
-                    <blockquote class="instagram-media"
-                        data-instgrm-permalink="https://www.instagram.com/reel/DghtoBPOhzw/"
-                        data-instgrm-version="14"
-                        style="background:#000; border:0; border-radius:0; box-shadow:none; margin:0 auto; max-width:100%; min-width:0; width:100%;">
-                        <div class="instagram-fallback">
-                            <span class="instagram-fallback-icon">◎</span>
-                            <strong>C&C Event Spotlight</strong>
-                            <span>@homeentertainments</span>
-                            <a href="https://www.instagram.com/reel/DghtoBPOhzw/" target="_blank" rel="noopener noreferrer">View this Reel on Instagram ↗</a>
-                        </div>
-                    </blockquote>
-                </div>
-                <div class="news-card-content">
-                    <div>
-                        <div class="news-card-meta">
-                            <span class="news-type">Instagram Reel</span>
-                            <span class="news-year">2026</span>
-                        </div>
-                        <h3 class="news-card-title">C&C Event Spotlight</h3>
-                        <p class="news-card-description">Watch this C&C promotional moment shared by @homeentertainments on Instagram.</p>
-                    </div>
-                    <a class="news-card-link" href="https://www.instagram.com/reel/DghtoBPOhzw/" target="_blank" rel="noopener noreferrer">Watch on Instagram <span>↗</span></a>
-                </div>
-            </article>
-
-            <article class="news-card instagram-news-card">
-                <a class="ig-mobile-tile" href="https://www.instagram.com/reel/Dgcix-6TZeX/" target="_blank" rel="noopener noreferrer">
-                    <div class="ig-mobile-top">
-                        <span class="ig-mobile-handle">@homeentertainments</span>
-                        <span class="ig-mobile-reel-badge">▶</span>
-                    </div>
-                    <span class="ig-mobile-center-play">▶</span>
-                    <span class="ig-mobile-tile-title">C&C Screening Buzz</span>
-                </a>
-                <div class="instagram-embed-wrap">
-                    <blockquote class="instagram-media"
-                        data-instgrm-permalink="https://www.instagram.com/reel/Dgcix-6TZeX/"
-                        data-instgrm-version="14"
-                        style="background:#000; border:0; border-radius:0; box-shadow:none; margin:0 auto; max-width:100%; min-width:0; width:100%;">
-                        <div class="instagram-fallback">
-                            <span class="instagram-fallback-icon">◎</span>
-                            <strong>C&C Screening Buzz</strong>
-                            <span>@homeentertainments</span>
-                            <a href="https://www.instagram.com/reel/Dgcix-6TZeX/" target="_blank" rel="noopener noreferrer">View this Reel on Instagram ↗</a>
-                        </div>
-                    </blockquote>
-                </div>
-                <div class="news-card-content">
-                    <div>
-                        <div class="news-card-meta">
-                            <span class="news-type">Instagram Reel</span>
-                            <span class="news-year">2026</span>
-                        </div>
-                        <h3 class="news-card-title">C&C Screening Buzz</h3>
-                        <p class="news-card-description">Watch this C&C promotional moment shared by @homeentertainments on Instagram.</p>
-                    </div>
-                    <a class="news-card-link" href="https://www.instagram.com/reel/Dgcix-6TZeX/" target="_blank" rel="noopener noreferrer">Watch on Instagram <span>↗</span></a>
-                </div>
-            </article>
-
-            <article class="news-card instagram-news-card">
-                <a class="ig-mobile-tile" href="https://www.instagram.com/reel/DgVIJUwT6NW/" target="_blank" rel="noopener noreferrer">
-                    <div class="ig-mobile-top">
-                        <span class="ig-mobile-handle">@bhargavi.s.babu</span>
-                        <span class="ig-mobile-reel-badge">▶</span>
-                    </div>
-                    <span class="ig-mobile-center-play">▶</span>
-                    <span class="ig-mobile-tile-title">Bhargavi – C&C Feature</span>
-                </a>
-                <div class="instagram-embed-wrap">
-                    <blockquote class="instagram-media"
-                        data-instgrm-permalink="https://www.instagram.com/reel/DgVIJUwT6NW/"
-                        data-instgrm-version="14"
-                        style="background:#000; border:0; border-radius:0; box-shadow:none; margin:0 auto; max-width:100%; min-width:0; width:100%;">
-                        <div class="instagram-fallback">
-                            <span class="instagram-fallback-icon">◎</span>
-                            <strong>Bhargavi – C&C Feature</strong>
-                            <span>@bhargavi.s.babu</span>
-                            <a href="https://www.instagram.com/reel/DgVIJUwT6NW/" target="_blank" rel="noopener noreferrer">View this Reel on Instagram ↗</a>
-                        </div>
-                    </blockquote>
-                </div>
-                <div class="news-card-content">
-                    <div>
-                        <div class="news-card-meta">
-                            <span class="news-type">Instagram Reel</span>
-                            <span class="news-year">2026</span>
-                        </div>
-                        <h3 class="news-card-title">Bhargavi – C&C Feature</h3>
-                        <p class="news-card-description">Watch this C&C promotional moment shared by @bhargavi.s.babu on Instagram.</p>
-                    </div>
-                    <a class="news-card-link" href="https://www.instagram.com/reel/DgVIJUwT6NW/" target="_blank" rel="noopener noreferrer">Watch on Instagram <span>↗</span></a>
-                </div>
-            </article>
-
-            <article class="news-card instagram-news-card">
-                <a class="ig-mobile-tile" href="https://www.instagram.com/reel/DgIFhWROqas/" target="_blank" rel="noopener noreferrer">
-                    <div class="ig-mobile-top">
-                        <span class="ig-mobile-handle">@homeentertainments</span>
-                        <span class="ig-mobile-reel-badge">▶</span>
-                    </div>
-                    <span class="ig-mobile-center-play">▶</span>
-                    <span class="ig-mobile-tile-title">C&C Team Promo</span>
-                </a>
-                <div class="instagram-embed-wrap">
-                    <blockquote class="instagram-media"
-                        data-instgrm-permalink="https://www.instagram.com/reel/DgIFhWROqas/"
-                        data-instgrm-version="14"
-                        style="background:#000; border:0; border-radius:0; box-shadow:none; margin:0 auto; max-width:100%; min-width:0; width:100%;">
-                        <div class="instagram-fallback">
-                            <span class="instagram-fallback-icon">◎</span>
-                            <strong>C&C Team Promo</strong>
-                            <span>@homeentertainments</span>
-                            <a href="https://www.instagram.com/reel/DgIFhWROqas/" target="_blank" rel="noopener noreferrer">View this Reel on Instagram ↗</a>
-                        </div>
-                    </blockquote>
-                </div>
-                <div class="news-card-content">
-                    <div>
-                        <div class="news-card-meta">
-                            <span class="news-type">Instagram Reel</span>
-                            <span class="news-year">2026</span>
-                        </div>
-                        <h3 class="news-card-title">C&C Team Promo</h3>
-                        <p class="news-card-description">Watch this C&C promotional moment shared by @homeentertainments on Instagram.</p>
-                    </div>
-                    <a class="news-card-link" href="https://www.instagram.com/reel/DgIFhWROqas/" target="_blank" rel="noopener noreferrer">Watch on Instagram <span>↗</span></a>
-                </div>
-            </article>
-
-            <article class="news-card instagram-news-card">
-                <a class="ig-mobile-tile" href="https://www.instagram.com/reel/DgC7D5oO5As/" target="_blank" rel="noopener noreferrer">
-                    <div class="ig-mobile-top">
-                        <span class="ig-mobile-handle">@homeentertainments</span>
-                        <span class="ig-mobile-reel-badge">▶</span>
-                    </div>
-                    <span class="ig-mobile-center-play">▶</span>
-                    <span class="ig-mobile-tile-title">C&C Exclusive Clip</span>
-                </a>
-                <div class="instagram-embed-wrap">
-                    <blockquote class="instagram-media"
-                        data-instgrm-permalink="https://www.instagram.com/reel/DgC7D5oO5As/"
-                        data-instgrm-version="14"
-                        style="background:#000; border:0; border-radius:0; box-shadow:none; margin:0 auto; max-width:100%; min-width:0; width:100%;">
-                        <div class="instagram-fallback">
-                            <span class="instagram-fallback-icon">◎</span>
-                            <strong>C&C Exclusive Clip</strong>
-                            <span>@homeentertainments</span>
-                            <a href="https://www.instagram.com/reel/DgC7D5oO5As/" target="_blank" rel="noopener noreferrer">View this Reel on Instagram ↗</a>
-                        </div>
-                    </blockquote>
-                </div>
-                <div class="news-card-content">
-                    <div>
-                        <div class="news-card-meta">
-                            <span class="news-type">Instagram Reel</span>
-                            <span class="news-year">2026</span>
-                        </div>
-                        <h3 class="news-card-title">C&C Exclusive Clip</h3>
-                        <p class="news-card-description">Watch this C&C promotional moment shared by @homeentertainments on Instagram.</p>
-                    </div>
-                    <a class="news-card-link" href="https://www.instagram.com/reel/DgC7D5oO5As/" target="_blank" rel="noopener noreferrer">Watch on Instagram <span>↗</span></a>
-                </div>
-            </article>
-
-            <article class="news-card instagram-news-card">
-                <a class="ig-mobile-tile" href="https://www.instagram.com/reel/DemDuDbzz_0/" target="_blank" rel="noopener noreferrer">
-                    <div class="ig-mobile-top">
-                        <span class="ig-mobile-handle">@bhargavi.s.babu</span>
-                        <span class="ig-mobile-reel-badge">▶</span>
-                    </div>
-                    <span class="ig-mobile-center-play">▶</span>
-                    <span class="ig-mobile-tile-title">Bhargavi – C&C Series Promo</span>
-                </a>
-                <div class="instagram-embed-wrap">
-                    <blockquote class="instagram-media"
-                        data-instgrm-permalink="https://www.instagram.com/reel/DemDuDbzz_0/"
-                        data-instgrm-version="14"
-                        style="background:#000; border:0; border-radius:0; box-shadow:none; margin:0 auto; max-width:100%; min-width:0; width:100%;">
-                        <div class="instagram-fallback">
-                            <span class="instagram-fallback-icon">◎</span>
-                            <strong>Bhargavi – C&C Series Promo</strong>
-                            <span>@bhargavi.s.babu</span>
-                            <a href="https://www.instagram.com/reel/DemDuDbzz_0/" target="_blank" rel="noopener noreferrer">View this Reel on Instagram ↗</a>
-                        </div>
-                    </blockquote>
-                </div>
-                <div class="news-card-content">
-                    <div>
-                        <div class="news-card-meta">
-                            <span class="news-type">Instagram Reel</span>
-                            <span class="news-year">2026</span>
-                        </div>
-                        <h3 class="news-card-title">Bhargavi – C&C Series Promo</h3>
-                        <p class="news-card-description">Watch this C&C promotional moment shared by @bhargavi.s.babu on Instagram.</p>
-                    </div>
-                    <a class="news-card-link" href="https://www.instagram.com/reel/DemDuDbzz_0/" target="_blank" rel="noopener noreferrer">Watch on Instagram <span>↗</span></a>
-                </div>
-            </article>
-
-        </div>
-
-        <!-- =====================================
-             YOUTUBE EVENTS (AFTER INSTAGRAM REELS)
-             ===================================== -->
-        <h3 class="news-category-heading">YOUTUBE HIGHLIGHTS & EVENTS</h3>
-        <div class="youtube-events-grid">
-
+            <!-- =================================================
+                 EVENT 1 (YouTube)
+                 ================================================= -->
             <div class="poster-card">
-                <div class="poster-video">
-                    <iframe
-                        src="https://www.youtube.com/embed/PiP_4C0J_Bo?start=5"
-                        title="C&C Webseries Promotion | College Students Promotion"
-                        loading="lazy"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen
-                    ></iframe>
+                <a href="https://www.youtube.com/watch?v=PiP_4C0J_Bo" target="_blank" rel="noopener noreferrer" class="poster-video-link">
+                    <div class="poster-video">
+                        <img src="https://img.youtube.com/vi/PiP_4C0J_Bo/hqdefault.jpg" alt="C&C WEBSERIES – CHIRU & CHARU | COLLEGE STUDENTS PROMOTION" loading="lazy">
+                        <div class="youtube-play-overlay">
+                            <div class="youtube-play-icon">▶</div>
+                        </div>
+                    </div>
+                </a>
+                <div class="poster-title">
+                    C&C WEBSERIES – CHIRU & CHARU | COLLEGE STUDENTS PROMOTION
                 </div>
-                <div class="poster-title">C&C Webseries Promotion | College Students Promotion</div>
-                <div class="poster-year">Event - 2026</div>
+                <div class="poster-year">
+                    Event - 2026
+                </div>
             </div>
 
-            <!-- EVENT: C&C Webseries Promotion | HMT Ground banglore. -->
+            <!-- =================================================
+                 EVENT 2 (YouTube)
+                 ================================================= -->
             <div class="poster-card">
-                <div class="poster-video">
-                    <iframe
-                        src="https://www.youtube.com/embed/S4-51Cbc028"
-                        title="C&C Webseries Promotion | HMT Ground banglore."
-                        loading="lazy"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen
-                    ></iframe>
+                <a href="https://www.youtube.com/watch?v=S4-51Cbc028" target="_blank" rel="noopener noreferrer" class="poster-video-link">
+                    <div class="poster-video">
+                        <img src="https://img.youtube.com/vi/S4-51Cbc028/hqdefault.jpg" alt="C&C Webseries Promotion | HMT Ground banglore" loading="lazy">
+                        <div class="youtube-play-overlay">
+                            <div class="youtube-play-icon">▶</div>
+                        </div>
+                    </div>
+                </a>
+                <div class="poster-title">
+                    C&C Webseries Promotion | HMT Ground banglore
                 </div>
-                <div class="poster-title">C&C Webseries Promotion | HMT Ground banglore.</div>
-                <div class="poster-year">Event - 2026</div>
+                <div class="poster-year">
+                    Event - 2026
+                </div>
             </div>
 
-            <!-- EVENT: C&C Webseries Promotion | Charvi's Special Vlog! -->
+            <!-- =================================================
+                 EVENT 3 (YouTube)
+                 ================================================= -->
             <div class="poster-card">
-                <div class="poster-video">
-                    <iframe
-                        src="https://www.youtube.com/embed/oclxmQIHYOc"
-                        title="C&C Webseries Promotion | Charvi's Special Vlog!"
-                        loading="lazy"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen
-                    ></iframe>
+                <a href="https://www.youtube.com/watch?v=oclxmQIHYOc" target="_blank" rel="noopener noreferrer" class="poster-video-link">
+                    <div class="poster-video">
+                        <img src="https://img.youtube.com/vi/oclxmQIHYOc/hqdefault.jpg" alt="C&C Webseries Promotion | Charvi's Special Vlog!" loading="lazy">
+                        <div class="youtube-play-overlay">
+                            <div class="youtube-play-icon">▶</div>
+                        </div>
+                    </div>
+                </a>
+                <div class="poster-title">
+                    C&C Webseries Promotion | Charvi's Special Vlog!
                 </div>
-                <div class="poster-title">C&C Webseries Promotion | Charvi's Special Vlog!</div>
-                <div class="poster-year">Event - 2026</div>
+                <div class="poster-year">
+                    Event - 2026
+                </div>
             </div>
 
-            <!-- EVENT: C&C Web Series Ticket Booking Event at Ramaiah University -->
+            <!-- =================================================
+                 EVENT 4 (YouTube)
+                 ================================================= -->
             <div class="poster-card">
-                <div class="poster-video">
-                    <iframe
-                        src="https://www.youtube.com/embed/yMMaYjJpL1Y?start=57"
-                        title="C&C Web Series Ticket Booking Event at Ramaiah University"
-                        loading="lazy"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen
-                    ></iframe>
+                <a href="https://www.youtube.com/watch?v=yMMaYjJpL1Y" target="_blank" rel="noopener noreferrer" class="poster-video-link">
+                    <div class="poster-video">
+                        <img src="https://img.youtube.com/vi/yMMaYjJpL1Y/hqdefault.jpg" alt="C&C Web Series Ticket Booking Event at Ramaiah University" loading="lazy">
+                        <div class="youtube-play-overlay">
+                            <div class="youtube-play-icon">▶</div>
+                        </div>
+                    </div>
+                </a>
+                <div class="poster-title">
+                    C&C Web Series Ticket Booking Event at Ramaiah University
                 </div>
-                <div class="poster-title">C&C Web Series Ticket Booking Event at Ramaiah University</div>
-                <div class="poster-year">Event - 2026</div>
+                <div class="poster-year">
+                    Event - 2026
+                </div>
             </div>
 
-
-            <!-- EVENT 1 -->
+            <!-- =================================================
+                 EVENT 5 (YouTube)
+                 ================================================= -->
             <div class="poster-card">
                 <a href="https://www.youtube.com/watch?v=3fmcuLT0Zp0" target="_blank" rel="noopener noreferrer" class="poster-video-link">
                     <div class="poster-video">
@@ -1708,11 +913,17 @@ html, body {
                         </div>
                     </div>
                 </a>
-                <div class="poster-title">Dasara Event Glimpse</div>
-                <div class="poster-year">Event - 2026</div>
+                <div class="poster-title">
+                    Dasara Event Glimpse
+                </div>
+                <div class="poster-year">
+                    Event - 2026
+                </div>
             </div>
 
-            <!-- EVENT 2 -->
+            <!-- =================================================
+                 EVENT 6 (YouTube)
+                 ================================================= -->
             <div class="poster-card">
                 <a href="https://www.youtube.com/watch?v=7s0qqwjN3Mg" target="_blank" rel="noopener noreferrer" class="poster-video-link">
                     <div class="poster-video">
@@ -1722,26 +933,17 @@ html, body {
                         </div>
                     </div>
                 </a>
-                <div class="poster-title">Promotion - Anjanadri Betta</div>
-                <div class="poster-year">Event - 2026</div>
+                <div class="poster-title">
+                    Promotion - Anjanadri Betta
+                </div>
+                <div class="poster-year">
+                    Event - 2026
+                </div>
             </div>
 
-            <!-- EVENT 3 -->
-            <!-- <div class="poster-card">
-                <div class="poster-video">
-                    <iframe
-                        src="https://www.youtube.com/embed/xH6Oh2ZP894"
-                        title="Friendship Day Glimpse"
-                        loading="lazy"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen
-                    ></iframe>
-                </div>
-                <div class="poster-title">Friendship Day Glimpse</div>
-                <div class="poster-year">Event - 2026</div>
-            </div> -->
-
-            <!-- EVENT 4 -->
+            <!-- =================================================
+                 EVENT 7 (YouTube)
+                 ================================================= -->
             <div class="poster-card">
                 <div class="poster-video">
                     <iframe
@@ -1750,13 +952,20 @@ html, body {
                         loading="lazy"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         allowfullscreen
-                    ></iframe>
+                    >
+                    </iframe>
                 </div>
-                <div class="poster-title">Ramaiah College Promotion</div>
-                <div class="poster-year">Event - 2026</div>
+                <div class="poster-title">
+                    Ramaiah College Promotion
+                </div>
+                <div class="poster-year">
+                    Event - 2026
+                </div>
             </div>
 
-            <!-- EVENT 5 -->
+            <!-- =================================================
+                 EVENT 8 (YouTube)
+                 ================================================= -->
             <div class="poster-card">
                 <div class="poster-video">
                     <iframe
@@ -1765,13 +974,20 @@ html, body {
                         loading="lazy"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         allowfullscreen
-                    ></iframe>
+                    >
+                    </iframe>
                 </div>
-                <div class="poster-title">Soundarya College Promotion</div>
-                <div class="poster-year">Event - 2026</div>
+                <div class="poster-title">
+                    Soundarya College Promotion
+                </div>
+                <div class="poster-year">
+                    Event - 2026
+                </div>
             </div>
 
-            <!-- EVENT 6 -->
+            <!-- =================================================
+                 EVENT 9 (YouTube)
+                 ================================================= -->
             <div class="poster-card">
                 <div class="poster-video">
                     <iframe
@@ -1780,65 +996,221 @@ html, body {
                         loading="lazy"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         allowfullscreen
-                    ></iframe>
+                    >
+                    </iframe>
                 </div>
-                <div class="poster-title">St. Claret College Promotion</div>
-                <div class="poster-year">Event - 2026</div>
+                <div class="poster-title">
+                    St. Claret College Promotion
+                </div>
+                <div class="poster-year">
+                    Event - 2026
+                </div>
             </div>
 
-            <!-- EVENT 7 -->
-            <!-- <div class="poster-card">
-                <div class="poster-video">
-                    <iframe
-                        src="https://www.youtube.com/embed/BYcDpDtxGqY"
-                        title="Oh My Friend First Single Glimpse"
-                        loading="lazy"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen
-                    ></iframe>
+        </div>
+
+        <!-- ROW 2: INSTAGRAM REELS ONLY -->
+        <div class="poster-slider">
+
+            <!-- =================================================
+                 EVENT 10 (Instagram Reel 1)
+                 ================================================= -->
+            <div class="poster-card">
+                <a href="https://www.instagram.com/reel/Dg489JaumzV/" target="_blank" rel="noopener noreferrer" class="poster-video-link">
+                    <div class="poster-video">
+                        <img src="/static/images/instagram1.png" alt="C&C Latest Highlight" loading="lazy">
+                        <div class="youtube-play-overlay">
+                            <div class="instagram-play-icon">▶</div>
+                        </div>
+                    </div>
+                </a>
+                <div class="poster-title">
+                    C&C Latest Highlight
                 </div>
-                <div class="poster-title">Oh My Friend First Single Glimpse</div>
-                <div class="poster-year">Event - 2026</div>
-            </div> -->
+                <div class="poster-year">
+                    Instagram Reel - 2026
+                </div>
+            </div>
 
-                        <!-- EVENT: C&C WEBSERIES – CHIRU & CHARU | COLLEGE STUDENTS PROMOTION -->
+            <!-- =================================================
+                 EVENT 11 (Instagram Reel 2)
+                 ================================================= -->
+            <div class="poster-card">
+                <a href="https://www.instagram.com/reel/Dg2Trb0sDtS/" target="_blank" rel="noopener noreferrer" class="poster-video-link">
+                    <div class="poster-video">
+                        <img src="/static/images/instagram2.png" alt="C&C Special Feature" loading="lazy">
+                        <div class="youtube-play-overlay">
+                            <div class="instagram-play-icon">▶</div>
+                        </div>
+                    </div>
+                </a>
+                <div class="poster-title">
+                    C&C Special Feature
+                </div>
+                <div class="poster-year">
+                    Instagram Reel - 2026
+                </div>
+            </div>
 
+            <!-- =================================================
+                 EVENT 12 (Instagram Reel 3)
+                 ================================================= -->
+            <div class="poster-card">
+                <a href="https://www.instagram.com/reel/DgsEvisOx3_/" target="_blank" rel="noopener noreferrer" class="poster-video-link">
+                    <div class="poster-video">
+                        <img src="/static/images/instagram3.png" alt="C&C Audience Moments" loading="lazy">
+                        <div class="youtube-play-overlay">
+                            <div class="instagram-play-icon">▶</div>
+                        </div>
+                    </div>
+                </a>
+                <div class="poster-title">
+                    C&C Audience Moments
+                </div>
+                <div class="poster-year">
+                    Instagram Reel - 2026
+                </div>
+            </div>
+
+            <!-- =================================================
+                 EVENT 13 (Instagram Reel 4)
+                 ================================================= -->
+            <div class="poster-card">
+                <a href="https://www.instagram.com/reel/DghtoBPOhzw/" target="_blank" rel="noopener noreferrer" class="poster-video-link">
+                    <div class="poster-video">
+                        <img src="/static/images/instagram4.png" alt="C&C Event Spotlight" loading="lazy">
+                        <div class="youtube-play-overlay">
+                            <div class="instagram-play-icon">▶</div>
+                        </div>
+                    </div>
+                </a>
+                <div class="poster-title">
+                    C&C Event Spotlight
+                </div>
+                <div class="poster-year">
+                    Instagram Reel - 2026
+                </div>
+            </div>
+
+            <!-- =================================================
+                 EVENT 14 (Instagram Reel 5)
+                 ================================================= -->
+            <div class="poster-card">
+                <a href="https://www.instagram.com/reel/Dgcix-6TZeX/" target="_blank" rel="noopener noreferrer" class="poster-video-link">
+                    <div class="poster-video">
+                        <img src="/static/images/instagram5.png" alt="C&C Screening Buzz" loading="lazy">
+                        <div class="youtube-play-overlay">
+                            <div class="instagram-play-icon">▶</div>
+                        </div>
+                    </div>
+                </a>
+                <div class="poster-title">
+                    C&C Screening Buzz
+                </div>
+                <div class="poster-year">
+                    Instagram Reel - 2026
+                </div>
+            </div>
+
+            <!-- =================================================
+                 EVENT 15 (Instagram Reel 6)
+                 ================================================= -->
+            <div class="poster-card">
+                <a href="https://www.instagram.com/reel/DgVIJUwT6NW/" target="_blank" rel="noopener noreferrer" class="poster-video-link">
+                    <div class="poster-video">
+                        <img src="/static/images/instagram6.png" alt="Bhargavi – C&C Feature" loading="lazy">
+                        <div class="youtube-play-overlay">
+                            <div class="instagram-play-icon">▶</div>
+                        </div>
+                    </div>
+                </a>
+                <div class="poster-title">
+                    C&C Feature
+                </div>
+                <div class="poster-year">
+                    Instagram Reel - 2026
+                </div>
+            </div>
+
+            <!-- =================================================
+                 EVENT 16 (Instagram Reel 7)
+                 ================================================= -->
+            <div class="poster-card">
+                <a href="https://www.instagram.com/reel/DgIFhWROqas/" target="_blank" rel="noopener noreferrer" class="poster-video-link">
+                    <div class="poster-video">
+                        <img src="/static/images/instagram7.png" alt="C&C Team Promo" loading="lazy">
+                        <div class="youtube-play-overlay">
+                            <div class="instagram-play-icon">▶</div>
+                        </div>
+                    </div>
+                </a>
+                <div class="poster-title">
+                    C&C Team Promo
+                </div>
+                <div class="poster-year">
+                    Instagram Reel - 2026
+                </div>
+            </div>
+
+            <!-- =================================================
+                 EVENT 17 (Instagram Reel 8)
+                 ================================================= -->
+            <div class="poster-card">
+                <a href="https://www.instagram.com/reel/DgC7D5oO5As/" target="_blank" rel="noopener noreferrer" class="poster-video-link">
+                    <div class="poster-video">
+                        <img src="/static/images/instagram8.png" alt="C&C Exclusive Clip" loading="lazy">
+                        <div class="youtube-play-overlay">
+                            <div class="instagram-play-icon">▶</div>
+                        </div>
+                    </div>
+                </a>
+                <div class="poster-title">
+                    C&C Exclusive Clip
+                </div>
+                <div class="poster-year">
+                    Instagram Reel - 2026
+                </div>
+            </div>
+
+            <!-- =================================================
+                 EVENT 18 (Instagram Reel 9)
+                 ================================================= -->
+            <div class="poster-card">
+                <a href="https://www.instagram.com/reel/DemDuDbzz_0/" target="_blank" rel="noopener noreferrer" class="poster-video-link">
+                    <div class="poster-video">
+                        <img src="/static/images/instagram9.png" alt="Bhargavi – C&C Series Promo" loading="lazy">
+                        <div class="youtube-play-overlay">
+                            <div class="instagram-play-icon">▶</div>
+                        </div>
+                    </div>
+                </a>
+                <div class="poster-title">
+                    C&C Series Promo
+                </div>
+                <div class="poster-year">
+                    Instagram Reel - 2026
+                </div>
+            </div>
 
         </div>
+
     </div>
 </section>
-<script async src="https://www.instagram.com/embed.js"></script>
-<script>
-    // Process Instagram embeds after the page and embed script are available.
-    window.addEventListener('load', function () {
-        if (window.instgrm && window.instgrm.Embeds) {
-            window.instgrm.Embeds.process();
-        }
-    });
-</script>
-
-<hr class="section-divider">
 
 
-<!-- =========================================
+<!-- =========================================================
      JAVASCRIPT
-     ========================================= -->
+     ========================================================= -->
 
 <script>
 
-/* =========================================
-   PORTFOLIO FILTER
-   ========================================= */
+/* =========================================================
+   FILTER
+   ========================================================= */
 
 function filterSelection(category, clickedButton) {
-
-    const cards = document.querySelectorAll(
-        "#portfolioSlider .poster-card"
-    );
-
-    const buttons = document.querySelectorAll(
-        ".filter-btn"
-    );
+    const cards = document.querySelectorAll("#portfolioSlider .poster-card");
+    const buttons = document.querySelectorAll(".filter-btn");
 
     buttons.forEach(function(button) {
         button.classList.remove("active");
@@ -1849,69 +1221,52 @@ function filterSelection(category, clickedButton) {
     }
 
     cards.forEach(function(card) {
-
         if (card.classList.contains(category)) {
             card.style.display = "";
         } else {
             card.style.display = "none";
         }
-
     });
-
 }
 
 
-/* =========================================
+/* =========================================================
    OPEN VIDEO
-   ========================================= */
+   ========================================================= */
 
 function openVideo(videoUrl) {
-
     const frame = document.getElementById("videoFrame");
 
     if (frame) {
-
         const separator = videoUrl.includes("?") ? "&" : "?";
-
         frame.src = videoUrl + separator + "autoplay=1";
 
         const modalElement = document.getElementById("videoModal");
-
         if (modalElement) {
             const modal = new bootstrap.Modal(modalElement);
             modal.show();
         }
-
     } else {
-
         window.open(videoUrl, "_blank");
-
     }
-
 }
 
 
-/* =========================================
+/* =========================================================
    VIDEO MODAL CLEANUP
-   ========================================= */
+   ========================================================= */
 
 const videoModal = document.getElementById("videoModal");
 
 if (videoModal) {
-
     videoModal.addEventListener("hidden.bs.modal", function() {
-
         const frame = document.getElementById("videoFrame");
-
         if (frame) {
             frame.src = "";
         }
-
     });
-
 }
 
 </script>
-
 
 {% endblock %}
