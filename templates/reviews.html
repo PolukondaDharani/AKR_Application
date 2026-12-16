@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Audience Verdict | Home Entertainments{% endblock %}
+{% block title %}Audience Rating | Home Entertainments{% endblock %}
 
 {% block content %}
 
@@ -43,7 +43,7 @@ body {
 }
 
 .cinema-hero::before {
-    content: "VERDICT";
+    content: "RATING";
     position: absolute;
     font-size: clamp(90px, 16vw, 220px);
     font-weight: 1000;
@@ -130,16 +130,21 @@ body {
     background: rgba(245, 197, 24, 0.06);
 }
 
-/* HERO RATING BADGE */
+/* HERO INTERACTIVE RATING BADGE */
 .hero-rating-card {
-    max-width: 310px;
+    max-width: 330px;
     margin-left: auto;
-    padding: 22px 20px;
+    padding: 22px 18px;
     text-align: center;
     background: linear-gradient(155deg, rgba(32, 28, 16, 0.96), rgba(12, 12, 12, 0.98));
     border: 1px solid rgba(245, 197, 24, 0.35);
     border-radius: 16px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+    transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.hero-rating-card:hover {
+    border-color: rgba(245, 197, 24, 0.7);
 }
 
 .rating-overline {
@@ -154,7 +159,7 @@ body {
     font-weight: 1000;
     line-height: 1;
     color: #fff;
-    margin: 10px 0 6px;
+    margin: 10px 0 8px;
     letter-spacing: -2.5px;
 }
 
@@ -164,11 +169,37 @@ body {
     letter-spacing: 0;
 }
 
-.hero-stars {
-    color: var(--gold);
-    font-size: 17px;
-    letter-spacing: 3px;
+.hero-stars-interactive {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3px;
     margin-bottom: 6px;
+}
+
+.hero-star-btn {
+    background: transparent;
+    border: none;
+    padding: 2px;
+    color: var(--gold);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.hero-star-btn:hover {
+    transform: scale(1.22);
+    color: var(--gold-light);
+}
+
+.hero-rate-prompt {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--gold-light);
+    margin-bottom: 6px;
+    min-height: 16px;
+    letter-spacing: 0.3px;
 }
 
 .hero-total {
@@ -258,7 +289,7 @@ body {
 
 .h-scroll-track {
     display: flex;
-    gap: 16px;
+    gap: 14px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
@@ -289,11 +320,11 @@ body {
    1. OUR WORK HORIZONTAL SHOWCASE
 ===================================== */
 .work-card {
-    flex: 0 0 360px;
+    flex: 0 0 305px;
     scroll-snap-align: start;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 12px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -309,40 +340,34 @@ body {
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
+    min-height: 150px;
     background: #000;
-}
-
-.work-video-box iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
+    overflow: hidden;
 }
 
 .work-card-body {
-    padding: 14px 16px;
+    padding: 11px 13px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
 }
 
 .work-tag {
     display: inline-block;
-    font-size: 9px;
+    font-size: 8.5px;
     font-weight: 800;
     letter-spacing: 1px;
     text-transform: uppercase;
     color: var(--gold);
     background: var(--gold-dim);
-    padding: 3px 7px;
+    padding: 2px 6px;
     border-radius: 4px;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
 }
 
 .work-title {
-    font-size: 14.5px;
+    font-size: 13.5px;
     font-weight: 850;
     color: #fff;
     margin: 0;
@@ -352,12 +377,12 @@ body {
 .work-link {
     text-decoration: none;
     color: #bbb;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 800;
     white-space: nowrap;
-    padding: 6px 10px;
+    padding: 5px 9px;
     border-radius: 6px;
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(255, 255, 255, 0.05);
     transition: 0.2s;
 }
 
@@ -370,12 +395,12 @@ body {
    2. HORIZONTAL YOUTUBE SHORTS CAROUSEL
 ===================================== */
 .yt-short-card {
-    flex: 0 0 225px;
+    flex: 0 0 185px;
     scroll-snap-align: start;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 12px;
-    padding: 10px;
+    padding: 8px;
     transition: border-color 0.25s ease, transform 0.25s ease;
 }
 
@@ -388,29 +413,42 @@ body {
     position: relative;
     width: 100%;
     aspect-ratio: 9 / 16;
+    min-height: 280px;
     border-radius: 8px;
     overflow: hidden;
     background: #000;
 }
 
-.yt-short-frame iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
+.reviews-page .work-video-box iframe,
+.reviews-page .yt-short-frame iframe {
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    min-width: 100% !important;
+    min-height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    display: block !important;
+    object-fit: cover;
 }
 
 .yt-short-meta {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 9px;
+    margin-top: 8px;
     padding: 0 2px;
 }
 
 .yt-short-tag {
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 800;
     color: var(--gold);
     letter-spacing: 0.5px;
@@ -419,7 +457,7 @@ body {
 .yt-short-ext {
     text-decoration: none;
     color: #999;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
 }
 
@@ -428,46 +466,8 @@ body {
 }
 
 /* =====================================
-   3. HIGHLIGHTED GIVE REVIEW BANNER + HUB
+   3. REVIEW FORM + RATING INSIGHTS
 ===================================== */
-.give-review-spotlight {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
-    background: linear-gradient(95deg, rgba(245, 197, 24, 0.16), rgba(245, 197, 24, 0.04));
-    border: 1px solid rgba(245, 197, 24, 0.45);
-    border-left: 5px solid var(--gold);
-    border-radius: 12px;
-    padding: 16px 20px;
-    margin-bottom: 20px;
-}
-
-.spotlight-badge {
-    display: inline-block;
-    background: var(--gold);
-    color: #000;
-    font-size: 10px;
-    font-weight: 950;
-    letter-spacing: 1.5px;
-    padding: 3px 8px;
-    border-radius: 4px;
-    margin-bottom: 5px;
-}
-
-.give-review-spotlight h3 {
-    font-size: 19px;
-    font-weight: 950;
-    margin: 0 0 3px;
-}
-
-.give-review-spotlight p {
-    font-size: 12.5px;
-    color: #ccc;
-    margin: 0;
-}
-
 .review-hub {
     display: grid;
     grid-template-columns: 1.15fr 0.85fr;
@@ -483,6 +483,12 @@ body {
     box-shadow: 0 12px 40px rgba(245, 197, 24, 0.08);
     border-radius: 16px;
     padding: 24px 26px;
+    transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.write-panel.highlight-pulse {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 4px rgba(245, 197, 24, 0.22), 0 16px 45px rgba(245, 197, 24, 0.2);
 }
 
 .write-panel h3 {
@@ -538,20 +544,21 @@ body {
     resize: vertical;
 }
 
-/* 1-10 RATING PICKER */
+/* 10-STAR RATING PICKER */
 .rating-bar-picker {
     background: #080808;
     border: 1px solid rgba(245, 197, 24, 0.25);
     border-radius: 8px;
-    padding: 10px 12px;
-    margin-bottom: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
 }
 
 .rating-picker-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 8px;
+    gap: 10px;
+    margin-bottom: 10px;
 }
 
 .rating-picker-header > span {
@@ -566,64 +573,90 @@ body {
     font-weight: 900;
     color: #fff;
     background: var(--gold-dim);
-    padding: 2px 8px;
+    padding: 3px 8px;
     border-radius: 4px;
+    white-space: nowrap;
 }
 
-.rating-scale-10 {
-    display: grid;
-    grid-template-columns: repeat(10, minmax(0, 1fr));
-    gap: 5px;
+.rating-stars-10 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3px;
 }
 
-.rating-scale-10 input {
-    display: none;
+.rating-stars-10 input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
 }
 
-.rating-scale-10 label {
+.rating-stars-10 label {
     margin: 0;
-    padding: 8px 2px;
-    text-align: center;
-    font-size: 12px;
-    font-weight: 900;
-    color: #bbb;
-    background: #141414;
-    border: 1px solid #2b2b2b;
-    border-radius: 5px;
+    padding: 2px 0;
+    color: #555;
+    font-size: clamp(17px, 2.3vw, 25px);
+    line-height: 1.2;
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: color 0.15s ease, transform 0.15s ease;
 }
 
-.rating-scale-10 label:hover {
-    border-color: var(--gold);
+.rating-stars-10 label.active,
+.rating-stars-10 label:hover {
     color: var(--gold);
 }
 
-.rating-scale-10 input:checked + label {
-    background: var(--gold);
-    border-color: var(--gold);
-    color: #000;
-    transform: translateY(-1px);
+.rating-stars-10 label:hover {
+    transform: scale(1.12);
 }
 
+.rating-stars-10 input:focus-visible + label {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+/* ATTRACTIVE SUBMIT REVIEW BUTTON */
 .submit-review {
+    margin-top: 16px;
     width: 100%;
+    padding: 14px 22px;
     border: none;
-    background: linear-gradient(100deg, #d6a900, #ffe17a);
-    color: #080808;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #f5c518 0%, #ffe58a 50%, #e0a800 100%);
+    background-size: 200% auto;
+    color: #070707;
+    font-size: 13px;
     font-weight: 950;
-    font-size: 12px;
-    letter-spacing: 1.4px;
-    padding: 14px;
-    border-radius: 7px;
-    margin-top: 12px;
-    box-shadow: 0 6px 22px rgba(245, 197, 24, 0.25);
-    transition: 0.25s;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 8px 26px rgba(245, 197, 24, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    transition: all 0.25s ease;
 }
 
 .submit-review:hover {
-    background: #fff;
+    background-position: right center;
     transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(245, 197, 24, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.submit-review:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 14px rgba(245, 197, 24, 0.3);
+}
+
+.submit-review i {
+    transition: transform 0.25s ease;
+}
+
+.submit-review:hover i {
+    transform: translate(3px, -2px);
 }
 
 /* INSIGHTS SIDEBAR CARD */
@@ -923,13 +956,18 @@ body {
     }
 
     .hero-rating-card {
-        max-width: 270px;
-        padding: 18px 16px;
+        max-width: 300px;
+        padding: 18px 14px;
         margin-top: 20px;
     }
 
     .hero-score {
         font-size: 48px;
+    }
+
+    .hero-star-btn {
+        font-size: 16px;
+        padding: 1px;
     }
 
     .main-content {
@@ -940,12 +978,33 @@ body {
         margin-bottom: 42px;
     }
 
+    .h-scroll-track {
+        gap: 12px;
+        padding-bottom: 8px;
+    }
+
     .work-card {
-        flex: 0 0 295px;
+        flex: 0 0 270px;
+        width: 270px;
+    }
+
+    .work-video-box {
+        width: 270px;
+        height: 152px;
+        aspect-ratio: auto;
+        min-height: 152px;
     }
 
     .yt-short-card {
-        flex: 0 0 205px;
+        flex: 0 0 165px;
+        width: 165px;
+    }
+
+    .yt-short-frame {
+        width: 149px;
+        height: 265px;
+        aspect-ratio: auto;
+        min-height: 265px;
     }
 
     .audience-card {
@@ -955,8 +1014,7 @@ body {
     }
 
     .write-panel,
-    .insights-card,
-    .give-review-spotlight {
+    .insights-card {
         padding: 18px 16px;
     }
 
@@ -964,13 +1022,12 @@ body {
         grid-template-columns: 1fr;
     }
 
-    .rating-scale-10 {
-        gap: 3px;
+    .rating-stars-10 {
+        gap: 2px;
     }
 
-    .rating-scale-10 label {
-        padding: 7px 1px;
-        font-size: 11px;
+    .rating-stars-10 label {
+        font-size: clamp(16px, 5vw, 23px);
     }
 }
 </style>
@@ -1011,14 +1068,14 @@ body {
                     </div>
                     <h1 class="hero-title">
                         WATCH OUR WORK.
-                        <span>SHARE YOUR VERDICT.</span>
+                        <span>SHARE YOUR EXPERIENCE.</span>
                     </h1>
                     <p class="hero-description">
-                        Watch our originals, explore video reactions, read written reviews, or rate us on a 1 to 10 scale.
+                        Explore our work, read audience reviews, and share your experience with us.
                     </p>
                     <div class="hero-actions">
-                        <a href="#write-review" class="hero-btn hero-btn-primary">
-                            <i class="fas fa-star"></i> GIVE A REVIEW
+                        <a href="#review-form-box" class="hero-btn hero-btn-primary">
+                            <i class="fas fa-star"></i> WRITE A REVIEW
                         </a>
                         <a href="#our-work" class="hero-btn hero-btn-secondary">
                             <i class="fas fa-play"></i> WATCH ORIGINALS
@@ -1034,13 +1091,32 @@ body {
 
                 <div class="col-lg-5">
                     <div class="hero-rating-card">
-                        <div class="rating-overline">AUDIENCE VERDICT</div>
+                        <div class="rating-overline">AUDIENCE RATING</div>
                         <div class="hero-score">
                             {{ "%.1f"|format(average_rating|default(0)) }}<small>/10</small>
                         </div>
-                        <div class="hero-stars">★ 1 – 10 RATING SCALE</div>
+
+                        {% set avg = average_rating|default(0)|float %}
+                        <div class="hero-stars-interactive" id="heroQuickStars" data-avg="{{ avg }}" aria-label="Click a star from 1 to 10 to rate">
+                            {% for star in range(1, 11) %}
+                                <button type="button" class="hero-star-btn" data-score="{{ star }}" title="Rate {{ star }}/10" aria-label="Rate {{ star }} out of 10">
+                                    {% if avg >= star %}
+                                        <i class="fas fa-star"></i>
+                                    {% elif avg >= star - 0.5 %}
+                                        <i class="fas fa-star-half-alt"></i>
+                                    {% else %}
+                                        <i class="far fa-star"></i>
+                                    {% endif %}
+                                </button>
+                            {% endfor %}
+                        </div>
+
+                        <div class="hero-rate-prompt" id="heroRatePrompt">
+                            Tap a star to rate & review
+                        </div>
+
                         <div class="hero-total">
-                            Rated across <strong>{{ total }}</strong> audience reviews
+                            Based on <strong>{{ total }}</strong> audience reviews
                         </div>
                     </div>
                 </div>
@@ -1074,7 +1150,7 @@ body {
             <div class="h-scroll-track" id="workTrack">
                 <div class="work-card">
                     <div class="work-video-box">
-                        <iframe src="https://www.youtube.com/embed/hD5gQwgFGJA" title="Official Trailer" loading="lazy" allowfullscreen></iframe>
+                        <iframe src="https://www.youtube.com/embed/hD5gQwgFGJA" width="100%" height="100%" title="Official Trailer" loading="lazy" allowfullscreen></iframe>
                     </div>
                     <div class="work-card-body">
                         <div>
@@ -1087,7 +1163,7 @@ body {
 
                 <div class="work-card">
                     <div class="work-video-box">
-                        <iframe src="https://www.youtube.com/embed/e9l3cRJWJyk" title="OH MY FRIEND – C&C Web Series" loading="lazy" allowfullscreen></iframe>
+                        <iframe src="https://www.youtube.com/embed/e9l3cRJWJyk" width="100%" height="100%" title="OH MY FRIEND – C&C Web Series" loading="lazy" allowfullscreen></iframe>
                     </div>
                     <div class="work-card-body">
                         <div>
@@ -1100,7 +1176,7 @@ body {
 
                 <div class="work-card">
                     <div class="work-video-box">
-                        <iframe src="https://www.youtube.com/embed/UI5KfuKAG8U" title="MURIDHA MANASUGALU SONG" loading="lazy" allowfullscreen></iframe>
+                        <iframe src="https://www.youtube.com/embed/UI5KfuKAG8U" width="100%" height="100%" title="MURIDHA MANASUGALU SONG" loading="lazy" allowfullscreen></iframe>
                     </div>
                     <div class="work-card-body">
                         <div>
@@ -1144,7 +1220,7 @@ body {
                 {% for vid in yt_reviews %}
                 <div class="yt-short-card">
                     <div class="yt-short-frame">
-                        <iframe src="https://www.youtube.com/embed/{{ vid }}" title="Audience Video Review {{ loop.index }}" loading="lazy" allowfullscreen></iframe>
+                        <iframe src="https://www.youtube.com/embed/{{ vid }}" width="100%" height="100%" title="Audience Video Review {{ loop.index }}" loading="lazy" allowfullscreen></iframe>
                     </div>
                     <div class="yt-short-meta">
                         <span class="yt-short-tag"><i class="fab fa-youtube me-1"></i>VIDEO #{{ loop.index }}</span>
@@ -1156,25 +1232,14 @@ body {
         </section>
 
         <!-- =====================================
-             3. HIGHLIGHTED GIVE REVIEW + INSIGHTS
+             3. REVIEW FORM + RATING INSIGHTS
         ===================================== -->
         <section class="section-block" id="write-review">
-            <div class="give-review-spotlight">
-                <div>
-                    <span class="spotlight-badge"><i class="fas fa-bolt me-1"></i>YOUR TURN</span>
-                    <h3>Enjoyed What You Watched? Give Your Review!</h3>
-                    <p>Rate us out of 10 and share your honest feedback to help shape upcoming stories.</p>
-                </div>
-                <a href="#review-form-box" class="hero-btn hero-btn-primary">
-                    <i class="fas fa-pen-fancy"></i> GIVE REVIEW NOW
-                </a>
-            </div>
-
             <div class="review-hub">
                 <div class="write-panel" id="review-form-box">
-                    <div class="section-kicker">WE VALUE YOUR FEEDBACK</div>
-                    <h3>GIVE A <span>REVIEW</span></h3>
-                    <p>Pick a score from 1 to 10 and tell us what you loved about our trailer, songs, or shows.</p>
+                    <div class="section-kicker">YOUR VOICE MATTERS</div>
+                    <h3>SHARE YOUR <span>REVIEW</span></h3>
+                    <p>Rate our work and tell us what you think. Your feedback helps us create better stories.</p>
 
                     <form method="POST" action="{{ url_for('reviews') }}" class="review-form">
                         <div class="form-row-split">
@@ -1190,24 +1255,24 @@ body {
 
                         <div class="rating-bar-picker">
                             <div class="rating-picker-header">
-                                <span>RATING (1 – 10)</span>
-                                <span class="rating-selected-readout" id="selectedRatingLabel">Select score</span>
+                                <span>YOUR RATING</span>
+                                <span class="rating-selected-readout" id="selectedRatingLabel">Select stars</span>
                             </div>
-                            <div class="rating-scale-10">
+                            <div class="rating-stars-10" role="radiogroup" aria-label="Rate from 1 to 10 stars">
                                 {% for score in range(1, 11) %}
                                     <input type="radio" name="rating" id="score{{ score }}" value="{{ score }}" required>
-                                    <label for="score{{ score }}" title="{{ score }} out of 10">{{ score }}</label>
+                                    <label for="score{{ score }}" title="{{ score }} out of 10 stars" aria-label="{{ score }} out of 10 stars">★</label>
                                 {% endfor %}
                             </div>
                         </div>
 
                         <div>
-                            <label for="feedback">YOUR REVIEW</label>
-                            <textarea class="form-control" id="feedback" name="feedback" placeholder="Share your thoughts with us..." maxlength="2000" required></textarea>
+                            <label for="feedback">YOUR COMMENTS</label>
+                            <textarea class="form-control" id="feedback" name="feedback" placeholder="What did you enjoy? Share your honest thoughts..." maxlength="2000" required></textarea>
                         </div>
 
                         <button type="submit" class="submit-review">
-                            <i class="fas fa-paper-plane me-2"></i>SUBMIT MY REVIEW
+                            <i class="fas fa-paper-plane"></i> SUBMIT MY REVIEW
                         </button>
                     </form>
                 </div>
@@ -1215,8 +1280,8 @@ body {
                 <div class="insights-card">
                     <div>
                         <div class="section-kicker">THE NUMBERS SPEAK</div>
-                        <h4>Rating Breakdown (1–10)</h4>
-                        <p>Based on <strong>{{ total }}</strong> audience submissions.</p>
+                        <h4>Audience Ratings</h4>
+                        <p><strong>{{ total }}</strong> audience reviews so far.</p>
 
                         {% for score, count in [
                             (10, counts.ten),
@@ -1306,9 +1371,9 @@ body {
             {% else %}
                 <div class="empty-reviews">
                     <i class="fas fa-film"></i>
-                    <h4>BE THE FIRST TO GIVE A REVIEW</h4>
-                    <p class="text-muted mb-3">Watch our trailer above and share the very first audience verdict.</p>
-                    <a href="#write-review" class="hero-btn hero-btn-primary">GIVE A REVIEW</a>
+                    <h4>BE THE FIRST TO REVIEW</h4>
+                    <p class="text-muted mb-3">Watched our work? Share your thoughts with us.</p>
+                    <a href="#review-form-box" class="hero-btn hero-btn-primary">GIVE A REVIEW</a>
                 </div>
             {% endif %}
         </section>
@@ -1324,20 +1389,107 @@ document.addEventListener("DOMContentLoaded", () => {
             const track = document.getElementById(btn.getAttribute("data-target"));
             const dir = parseInt(btn.getAttribute("data-dir"), 10) || 1;
             if (track) {
-                track.scrollBy({ left: dir * 360, behavior: "smooth" });
+                track.scrollBy({ left: dir * 320, behavior: "smooth" });
             }
         });
     });
 
-    // Live readout for selected 1-10 rating
+    // Interactive 10-star rating picker in the form
     const readout = document.getElementById("selectedRatingLabel");
-    document.querySelectorAll('.rating-scale-10 input[name="rating"]').forEach(radio => {
+    const ratingInputs = document.querySelectorAll('.rating-stars-10 input[name="rating"]');
+    const ratingLabels = document.querySelectorAll(".rating-stars-10 label");
+
+    function paintFormStars(value) {
+        ratingLabels.forEach((label, index) => {
+            label.classList.toggle("active", index < value);
+        });
+    }
+
+    function setFormRating(value) {
+        const targetRadio = document.getElementById(`score${value}`);
+        if (targetRadio) {
+            targetRadio.checked = true;
+            paintFormStars(value);
+            if (readout) readout.textContent = `${value} / 10`;
+        }
+    }
+
+    ratingInputs.forEach(radio => {
         radio.addEventListener("change", () => {
-            if (readout) {
-                readout.textContent = `${radio.value} / 10`;
-            }
+            const value = parseInt(radio.value, 10);
+            paintFormStars(value);
+            if (readout) readout.textContent = `${value} / 10`;
         });
     });
+
+    ratingLabels.forEach((label, index) => {
+        label.addEventListener("mouseenter", () => paintFormStars(index + 1));
+    });
+
+    const starsContainer = document.querySelector(".rating-stars-10");
+    if (starsContainer) {
+        starsContainer.addEventListener("mouseleave", () => {
+            const selected = document.querySelector('.rating-stars-10 input[name="rating"]:checked');
+            paintFormStars(selected ? parseInt(selected.value, 10) : 0);
+        });
+    }
+
+    // Hero interactive stars -> preview on hover, click to jump to form & prefill rating
+    const heroStarsWrap = document.getElementById("heroQuickStars");
+    const heroPrompt = document.getElementById("heroRatePrompt");
+    const formPanel = document.getElementById("review-form-box");
+    const nameInput = document.getElementById("name");
+
+    if (heroStarsWrap) {
+        const avgVal = parseFloat(heroStarsWrap.getAttribute("data-avg")) || 0;
+        const heroBtns = heroStarsWrap.querySelectorAll(".hero-star-btn");
+
+        function renderHeroIcons(previewScore) {
+            heroBtns.forEach((btn, idx) => {
+                const starNum = idx + 1;
+                const icon = btn.querySelector("i");
+                if (!icon) return;
+
+                if (previewScore !== null) {
+                    icon.className = starNum <= previewScore ? "fas fa-star" : "far fa-star";
+                } else {
+                    if (avgVal >= starNum) {
+                        icon.className = "fas fa-star";
+                    } else if (avgVal >= starNum - 0.5) {
+                        icon.className = "fas fa-star-half-alt";
+                    } else {
+                        icon.className = "far fa-star";
+                    }
+                }
+            });
+        }
+
+        heroBtns.forEach(btn => {
+            const score = parseInt(btn.getAttribute("data-score"), 10);
+
+            btn.addEventListener("mouseenter", () => {
+                renderHeroIcons(score);
+                if (heroPrompt) heroPrompt.textContent = `Rate ${score}/10 — Click to write review`;
+            });
+
+            btn.addEventListener("click", () => {
+                setFormRating(score);
+                if (formPanel) {
+                    formPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+                    formPanel.classList.add("highlight-pulse");
+                    setTimeout(() => formPanel.classList.remove("highlight-pulse"), 1400);
+                }
+                if (nameInput) {
+                    setTimeout(() => nameInput.focus({ preventScroll: true }), 450);
+                }
+            });
+        });
+
+        heroStarsWrap.addEventListener("mouseleave", () => {
+            renderHeroIcons(null);
+            if (heroPrompt) heroPrompt.textContent = "Tap a star to rate & review";
+        });
+    }
 
     // Show "See more ..." only on cards whose text actually overflows 4 lines
     document.querySelectorAll("#reviewWallTrack .audience-card").forEach(card => {
