@@ -586,6 +586,97 @@ body {
     }
 }
 
+
+/* =========================================================
+   PUBLICITY POSTERS
+   ========================================================= */
+.publicity-section {
+    background: #000;
+    padding: 1rem 0 clamp(2rem, 5vw, 4rem);
+}
+.publicity-slider {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 10px 4px 20px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: #ffc107 transparent;
+}
+.publicity-card {
+    flex: 0 0 clamp(200px, 24vw, 300px);
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 12px;
+    overflow: hidden;
+    scroll-snap-align: start;
+    cursor: pointer;
+    padding: 0;
+    text-align: center;
+    color: #fff;
+    transition: transform .3s ease, border-color .3s ease;
+}
+.publicity-card:hover, .publicity-card:focus-visible {
+    transform: translateY(-5px);
+    border-color: #ffc107;
+}
+.publicity-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+    background: #111;
+}
+.publicity-title {
+    font-size: .95rem;
+    font-weight: 600;
+    padding: 12px 8px;
+}
+.publicity-preview {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 55px 15px 20px;
+    border: 0;
+    background: rgba(0, 0, 0, .95);
+    color: #fff;
+}
+.publicity-preview[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.publicity-preview::backdrop { background: #000; }
+.publicity-preview img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+}
+.publicity-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: #ffc107;
+    color: #000;
+    border: 0;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+@media (max-width: 768px) {
+    .publicity-slider { gap: 12px; }
+    .publicity-card { flex-basis: min(65vw, 240px); }
+    .publicity-title { font-size: .85rem; }
+}
+
 </style>
 
 
@@ -1199,6 +1290,122 @@ body {
 
 
 <!-- =========================================================
+     PUBLICITY POSTERS
+     ========================================================= -->
+<hr class="section-divider">
+<section class="publicity-section">
+    <div class="container">
+        <h2 class="section-title">PUBLICITY POSTERS</h2>
+        <div class="publicity-slider">
+            <!-- PUBLICITY POSTER 1 -->
+            <button type="button" class="publicity-card" data-poster-preview>
+                <img src="{{ url_for('static', filename='images/poster1.jpeg') }}"
+                     alt="C&C Official Poster" loading="lazy">
+                <div class="publicity-title">C&C Official Poster</div>
+            </button>
+            <!-- PUBLICITY POSTER 2 -->
+            <button type="button" class="publicity-card" data-poster-preview>
+                <img src="{{ url_for('static', filename='images/poster2.jpeg') }}"
+                     alt="C&C Character Poster" loading="lazy">
+                <div class="publicity-title">C&C Official Trailer Poster</div>
+            </button>
+            <!-- PUBLICITY POSTER 3 -->
+            <button type="button" class="publicity-card" data-poster-preview>
+                <img src="{{ url_for('static', filename='images/poster3.jpeg') }}"
+                     alt="C&C Promotional Poster" loading="lazy">
+                <div class="publicity-title">Official First Song Poster</div>
+            </button>
+            <!-- PUBLICITY POSTER 4 -->
+            <button type="button" class="publicity-card" data-poster-preview>
+                <img src="{{ url_for('static', filename='images/poster4.jpeg') }}"
+                     alt="C&C Promotional Poster" loading="lazy">
+                <div class="publicity-title">Official Second Song Poster</div>
+            </button>
+            <!-- PUBLICITY POSTER 5 -->
+            <button type="button" class="publicity-card" data-poster-preview>
+                <img src="{{ url_for('static', filename='images/poster5.jpeg') }}"
+                     alt="C&C Character Poster" loading="lazy">
+                <div class="publicity-title">C&C Character Poster</div>
+            </button>
+            <!-- PUBLICITY POSTER 6 -->
+            <button type="button" class="publicity-card" data-poster-preview>
+                <img src="{{ url_for('static', filename='images/poster6.jpeg') }}"
+                     alt="C&C Character Poster" loading="lazy">
+                <div class="publicity-title">C&C Character Poster</div>
+            </button>
+            <!-- PUBLICITY POSTER 7 -->
+            <button type="button" class="publicity-card" data-poster-preview>
+                <img src="{{ url_for('static', filename='images/poster7.jpeg') }}"
+                     alt="C&C Character Poster" loading="lazy">
+                <div class="publicity-title">C&C Character Poster</div>
+            </button>
+            <!-- PUBLICITY POSTER 8 -->
+            <button type="button" class="publicity-card" data-poster-preview>
+                <img src="{{ url_for('static', filename='images/poster8.jpeg') }}"
+                     alt="C&C Character Poster" loading="lazy">
+                <div class="publicity-title">C&C Character Poster</div>
+            </button>
+            <!-- PUBLICITY POSTER 8 -->
+            <button type="button" class="publicity-card" data-poster-preview>
+                <img src="{{ url_for('static', filename='images/poster9.jpeg') }}"
+                     alt="C&C Character Poster" loading="lazy">
+                <div class="publicity-title">C&C Character Poster</div>
+            </button>
+            <!-- PUBLICITY POSTER 8 -->
+            <button type="button" class="publicity-card" data-poster-preview>
+                <img src="{{ url_for('static', filename='images/poster10.jpeg') }}"
+                     alt="C&C Character Poster" loading="lazy">
+                <div class="publicity-title">C&C Character Poster</div>
+            </button>
+            <!-- PUBLICITY POSTER 9 -->
+            <button type="button" class="publicity-card" data-poster-preview>
+                <img src="{{ url_for('static', filename='images/poster18.jpeg') }}"
+                     alt="C&C Character Poster" loading="lazy">
+                <div class="publicity-title">C&C First Look Poster</div>
+            </button>
+            <!-- PUBLICITY POSTER 10 -->
+            <button type="button" class="publicity-card" data-poster-preview>
+                <img src="{{ url_for('static', filename='images/poster11.jpeg') }}"
+                     alt="C&C Publicity Poster 10" loading="lazy">
+                <div class="publicity-title">C&C Promotional Poster</div>
+            </button>
+            <!-- PUBLICITY POSTER 11 -->
+            <button type="button" class="publicity-card" data-poster-preview>
+                <img src="{{ url_for('static', filename='images/poster12.jpeg') }}"
+                     alt="C&C Publicity Poster 11" loading="lazy">
+                <div class="publicity-title">C&C Promotional Poster</div>
+            </button>
+            <button type="button" class="publicity-card" data-poster-preview>
+                <img src="{{ url_for('static', filename='images/poster13.jpeg') }}"
+                     alt="C&C Publicity Poster 11" loading="lazy">
+                <div class="publicity-title">C&C Promotional Poster</div>
+            </button>
+            <button type="button" class="publicity-card" data-poster-preview>
+                <img src="{{ url_for('static', filename='images/poster14.jpeg') }}"
+                     alt="C&C Publicity Poster 11" loading="lazy">
+                <div class="publicity-title">C&C Promotional Poster</div>
+            </button>
+            <button type="button" class="publicity-card" data-poster-preview>
+                <img src="{{ url_for('static', filename='images/poster15.jpeg') }}"
+                     alt="C&C Publicity Poster 11" loading="lazy">
+                <div class="publicity-title">C&C Promotional Poster</div>
+            </button>
+            <button type="button" class="publicity-card" data-poster-preview>
+                <img src="{{ url_for('static', filename='images/poster16.jpeg') }}"
+                     alt="C&C Publicity Poster 11" loading="lazy">
+                <div class="publicity-title">C&C Promotional Poster</div>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Full-size poster preview -->
+<dialog class="publicity-preview" id="publicityPreview" aria-label="Poster preview">
+    <button type="button" class="publicity-close" aria-label="Close poster">×</button>
+    <img id="previewPosterImage" alt="Poster preview">
+</dialog>
+
+<!-- =========================================================
      JAVASCRIPT
      ========================================================= -->
 
@@ -1266,6 +1473,36 @@ if (videoModal) {
         }
     });
 }
+
+
+/* =========================================================
+   PUBLICITY POSTER PREVIEW
+   ========================================================= */
+const publicityPreview = document.getElementById("publicityPreview");
+const previewPosterImage = document.getElementById("previewPosterImage");
+let previousBodyOverflow = "";
+
+document.querySelectorAll("[data-poster-preview]").forEach(function(card) {
+    card.addEventListener("click", function() {
+        const img = card.querySelector("img");
+        previewPosterImage.src = img.currentSrc || img.src;
+        previewPosterImage.alt = img.alt;
+        previousBodyOverflow = document.body.style.overflow;
+        publicityPreview.showModal();
+        document.body.style.overflow = "hidden";
+    });
+});
+
+publicityPreview.querySelector(".publicity-close").addEventListener("click", function() {
+    publicityPreview.close();
+});
+publicityPreview.addEventListener("click", function(event) {
+    if (event.target === publicityPreview) publicityPreview.close();
+});
+publicityPreview.addEventListener("close", function() {
+    document.body.style.overflow = previousBodyOverflow;
+    previewPosterImage.removeAttribute("src");
+});
 
 </script>
 
